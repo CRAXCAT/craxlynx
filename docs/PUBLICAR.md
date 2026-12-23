@@ -10,7 +10,7 @@ CamouBrowser (antes Camoufox) parece magia, pero son **tres capas** trabajando j
 
 Lo que ya tienes en el repositorio:
 
-- `site/` — landing + documentación en inglés, estática, lista para GitHub Pages / Cloudflare Pages / Netlify / Vercel.
+- `site/` — landing + documentación en inglés, estática, **ya publicada en GitHub Pages**: https://craxcat.github.io/proteus-browser/ (workflow `.github/workflows/pages.yml`). También puede desplegarse en Cloudflare Pages / Netlify / Vercel.
 - `LICENSE` (MIT), `.github/workflows/ci.yml` (tests en Windows y Linux), `package.json` preparado para npm (`files`, `bin`, `license`).
 - `src/config.js` guarda los datos en `~/.proteus` cuando se instala como paquete global y en `./data` cuando se ejecuta desde el repo.
 - Este documento y `docs/CHROMIUM.md` (cómo compilar tu propio Chromium).

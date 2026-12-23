@@ -5,7 +5,8 @@ Proteus es un proyecto desde cero para tener tu propio navegador con perfiles ai
 > **Estado:** MVP funcional y probado (13 tests automáticos + laboratorio de huella con 38 comprobaciones OK).
 > Usa Google Chrome / Chromium / Edge instalado en el sistema como motor y le aplica la capa anti-detección. La hoja de ruta para compilar tu propio Chromium parcheado en C++ está en [docs/CHROMIUM.md](docs/CHROMIUM.md).
 >
-> **Web pública y docs:** en `site/` (previsualiza con `npm run site`). **Para publicar el proyecto en GitHub, npm y un dominio**, sigue [docs/PUBLICAR.md](docs/PUBLICAR.md).
+> **Web pública y docs:** https://craxcat.github.io/proteus-browser/ (fuente en `site/`; previsualiza con `npm run site`).
+> **Repositorio:** https://github.com/CRAXCAT/proteus-browser · **Para publicar en npm y con dominio propio**, sigue [docs/PUBLICAR.md](docs/PUBLICAR.md).
 
 ---
 
