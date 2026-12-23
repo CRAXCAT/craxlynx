@@ -1,10 +1,10 @@
-# Proteus · Navegador anti-detección para Playwright (Python)
+# CraxLynx · Navegador anti-detección para Playwright (Python)
 
-Proteus es un navegador anti-detección open source (MIT) escrito **100 % en Python** para Playwright: perfiles aislados, huellas coherentes, proxies por perfil, laboratorio de verificación y dashboard local.
+CraxLynx es un navegador anti-detección open source (MIT) escrito **100 % en Python** para Playwright: perfiles aislados, huellas coherentes, proxies por perfil, laboratorio de verificación y dashboard local.
 
-> **Web y docs:** https://craxcat.github.io/proteus-browser/
-> **Repositorio:** https://github.com/CRAXCAT/proteus-browser
-> **Estado:** v0.3 · 22 tests automáticos (15 unitarios + 7 de integración) · laboratorio con 38 comprobaciones OK · Python 3.9+ · Playwright Python.
+> **Web y docs:** https://craxcat.github.io/craxlynx/
+> **Repositorio:** https://github.com/CRAXCAT/craxlynx
+> **Estado:** v0.4 · 22 tests automáticos (15 unitarios + 7 de integración) · laboratorio con 38 comprobaciones OK · Python 3.9+ · Playwright Python.
 > **Motor actual:** Chrome/Chromium/Edge instalado + capa stealth. El plan para compilar tu propio Chromium parcheado en C++ está en [docs/CHROMIUM.md](docs/CHROMIUM.md). La implementación anterior en Node.js se conserva en [`legacy/node/`](legacy/node/) solo como referencia.
 
 ---
@@ -15,16 +15,16 @@ Requisitos: **Python 3.9+**, Google Chrome (recomendado) o Chromium/Edge, y Play
 
 ```bash
 # Desde PyPI (cuando publiques el paquete; ver docs/PUBLICAR.md)
-pip install proteus-browser
+pip install craxlynx
 
 # O desde el repositorio
-git clone https://github.com/CRAXCAT/proteus-browser.git
-cd proteus-browser
+git clone https://github.com/CRAXCAT/craxlynx.git
+cd craxlynx
 pip install -e .
-proteus info
+craxlynx info
 ```
 
-> Si instalas como paquete, los perfiles se guardan en `~/.proteus`; ejecutando desde el repositorio se guardan en `./data`.
+> Si instalas como paquete, los perfiles se guardan en `~/.craxlynx`; ejecutando desde el repositorio se guardan en `./data`.
 
 ---
 
@@ -33,9 +33,9 @@ proteus info
 ### Síncrono
 
 ```python
-from proteus.sync_api import Proteus
+from craxlynx.sync_api import CraxLynx
 
-with Proteus(os="windows", locale="es-ES") as browser:
+with CraxLynx(os="windows", locale="es-ES") as browser:
     page = browser.new_page()
     page.goto("https://example.com")
     print(page.title())
@@ -45,10 +45,10 @@ with Proteus(os="windows", locale="es-ES") as browser:
 
 ```python
 import asyncio
-from proteus.async_api import AsyncProteus
+from craxlynx.async_api import AsyncCraxLynx
 
 async def main():
-    async with AsyncProteus(os="macos", locale="en-US") as browser:
+    async with AsyncCraxLynx(os="macos", locale="en-US") as browser:
         page = await browser.new_page()
         await page.goto("https://example.com")
         print(await page.title())
@@ -64,18 +64,18 @@ asyncio.run(main())
 
 ```python
 # Crear un perfil persistente desde Python
-with Proteus(os="windows", locale="es-ES", name="tienda-es", persist=True) as browser:
+with CraxLynx(os="windows", locale="es-ES", name="tienda-es", persist=True) as browser:
     profile_id = browser.profile["id"]
     page = browser.new_page()
     page.goto("https://example.com")
 
 # Reutilizarlo más tarde (mismas cookies, misma huella)
-with Proteus(profile=profile_id) as browser:
+with CraxLynx(profile=profile_id) as browser:
     page = browser.new_page()
     page.goto("https://example.com")
 ```
 
-### Parámetros de `Proteus` / `AsyncProteus`
+### Parámetros de `CraxLynx` / `AsyncCraxLynx`
 
 | Parámetro | Descripción |
 |---|---|
@@ -102,7 +102,7 @@ with Proteus(profile=profile_id) as browser:
 ### Lanzar sin el wrapper (API de librería)
 
 ```python
-from proteus import launch_profile, get_profile
+from craxlynx import launch_profile, get_profile
 
 run = launch_profile("tienda-es", headless=False, url="https://example.com")
 try:
@@ -116,35 +116,35 @@ finally:
 
 ## 3. CLI
 
-Cada comando funciona como `proteus …` o `python -m proteus …`. Un perfil se puede referenciar por id, nombre (sin distinguir mayúsculas) o prefijo único del id.
+Cada comando funciona como `craxlynx …` o `python -m craxlynx …`. Un perfil se puede referenciar por id, nombre (sin distinguir mayúsculas) o prefijo único del id.
 
 ```text
-proteus profile create <nombre> [--os=windows|macos|linux] [--locale=es-ES]
+craxlynx profile create <nombre> [--os=windows|macos|linux] [--locale=es-ES]
                                 [--timezone=Europe/Madrid] [--proxy=url] [--seed=texto] [--notes=texto]
-proteus profile list
-proteus profile show <perfil> [--json]
-proteus profile update <perfil> [--name=...] [--notes=...] [--proxy=url | --no-proxy]
-proteus profile delete <perfil>
+craxlynx profile list
+craxlynx profile show <perfil> [--json]
+craxlynx profile update <perfil> [--name=...] [--notes=...] [--proxy=url | --no-proxy]
+craxlynx profile delete <perfil>
 
-proteus launch <perfil> [--headless] [--url=https://...]
-proteus lab <perfil> [--headless]
-proteus check <perfil> [--json]
-proteus run <perfil> examples/scrape_demo.py [--headless] [--url=https://...]
-proteus dashboard [--port=4310] [--no-open]
-proteus info
+craxlynx launch <perfil> [--headless] [--url=https://...]
+craxlynx lab <perfil> [--headless]
+craxlynx check <perfil> [--json]
+craxlynx run <perfil> examples/scrape_demo.py [--headless] [--url=https://...]
+craxlynx dashboard [--port=4310] [--no-open]
+craxlynx info
 ```
 
 Ejemplos:
 
 ```bash
-proteus profile create tienda-es --os=windows --locale=es-ES --proxy=http://user:pass@203.0.113.10:8080
-proteus lab tienda-es
-proteus check tienda-es
-proteus run tienda-es examples/scrape_demo.py --headless
-proteus dashboard
+craxlynx profile create tienda-es --os=windows --locale=es-ES --proxy=http://user:pass@203.0.113.10:8080
+craxlynx lab tienda-es
+craxlynx check tienda-es
+craxlynx run tienda-es examples/scrape_demo.py --headless
+craxlynx dashboard
 ```
 
-Scripts con `proteus run`: el archivo debe definir `run(ctx)` (normal o `async`). `ctx` incluye `page`, `context`, `profile`, `fingerprint`, `browser` y `log`; lo que devuelva se imprime como JSON. Ver [examples/scrape_demo.py](examples/scrape_demo.py).
+Scripts con `craxlynx run`: el archivo debe definir `run(ctx)` (normal o `async`). `ctx` incluye `page`, `context`, `profile`, `fingerprint`, `browser` y `log`; lo que devuelva se imprime como JSON. Ver [examples/scrape_demo.py](examples/scrape_demo.py).
 
 ```python
 def run(ctx):
@@ -156,7 +156,7 @@ def run(ctx):
 ### Dashboard local
 
 ```bash
-proteus dashboard        # http://127.0.0.1:4310 (solo escucha en localhost)
+craxlynx dashboard        # http://127.0.0.1:4310 (solo escucha en localhost)
 ```
 
 Desde el dashboard puedes crear, editar, eliminar, **Abrir lab** (lanza el perfil en una ventana real), **Navegar**, **Verificar** (check headless con informe) y ver la lista de perfiles. La API es la misma que usa la web del dashboard.
@@ -165,8 +165,8 @@ Desde el dashboard puedes crear, editar, eliminar, **Abrir lab** (lanza el perfi
 
 ## 4. Laboratorio y verificación
 
-- `proteus lab <perfil>` sirve el laboratorio en un puerto local y lo abre dentro del navegador lanzado.
-- `proteus check <perfil>` lanza el perfil en headless, ejecuta el laboratorio y devuelve un informe en consola (`--json` para máquina). Sale con código `2` si hay incoherencias.
+- `craxlynx lab <perfil>` sirve el laboratorio en un puerto local y lo abre dentro del navegador lanzado.
+- `craxlynx check <perfil>` lanza el perfil en headless, ejecuta el laboratorio y devuelve un informe en consola (`--json` para máquina). Sale con código `2` si hay incoherencias.
 - En el dashboard, **Verificar** muestra el mismo informe en un diálogo.
 - `/lab` sin `?profile=` solo muestra datos informativos; si lo abres en un Chrome normal verás en rojo todo lo que un navegador sin modificar expone (`HeadlessChrome`, `webdriver: true`…). Es la mejor forma de comprobar que el laboratorio detecta incoherencias.
 
@@ -176,12 +176,12 @@ Comprueba 41 señales agrupadas en: identidad (webdriver, UA, plataforma, idioma
 
 ## 5. Cómo funciona la capa anti-detección
 
-Al lanzar un perfil (`src/proteus/launcher.py`):
+Al lanzar un perfil (`src/craxlynx/launcher.py`):
 
 1. **Contexto persistente de Playwright Python** (`launch_persistent_context`) con `user_agent`, `locale`, `timezone_id`, `viewport`, `screen`, `device_scale_factor`, `proxy`, `geolocation` y `chromium_sandbox=True`. El `user-data-dir` es exclusivo del perfil.
 2. **Argumentos de Chromium**: `--lang`, `--window-size`, `--no-first-run`, política WebRTC sin UDP fuera del proxy… Sin flags de la lista negra de Chrome (nada de `--no-sandbox` ni `--disable-blink-features=…`), para que no aparezcan infobars de «marca no admitida».
 3. **CDP `Network.setUserAgentOverride`** en cada página antes de navegar: fija `Sec-CH-UA`, `Sec-CH-UA-Platform`, `Sec-CH-UA-Mobile`, `Accept-Language`, `navigator.platform` y `navigator.userAgentData` a nivel nativo.
-4. **Init script** (`src/proteus/stealth.py` → `context.add_init_script`) en todos los frames antes de los scripts de la página:
+4. **Init script** (`src/craxlynx/stealth.py` → `context.add_init_script`) en todos los frames antes de los scripts de la página:
    - `navigator.webdriver = false`, `userAgent`, `platform`, `languages`, `hardwareConcurrency`, `deviceMemory`, `maxTouchPoints`, `vendor`…
    - `navigator.userAgentData` con `getHighEntropyValues()` coherente.
    - `navigator.plugins` / `navigator.mimeTypes` (visor PDF realista).
@@ -196,7 +196,7 @@ Al lanzar un perfil (`src/proteus/launcher.py`):
 ### Semilla y reproducibilidad
 
 ```python
-from proteus import generate_fingerprint
+from craxlynx import generate_fingerprint
 
 fp = generate_fingerprint(seed="mi-semilla", os="windows", locale="es-ES", browser_version="159.0.8154.108")
 # Misma semilla + mismos parámetros ⇒ exactamente la misma huella.
@@ -207,8 +207,8 @@ El generador es una portabilidad exacta del original: mismos seeds producen la m
 ### Proxy
 
 ```bash
-proteus profile update tienda-es --proxy=socks5://usuario:clave@host:1080
-proteus profile update tienda-es --no-proxy
+craxlynx profile update tienda-es --proxy=socks5://usuario:clave@host:1080
+craxlynx profile update tienda-es --no-proxy
 ```
 
 - Formatos: `http://user:pass@host:port`, `socks5://host:1080`, `host:port` (HTTP por defecto); en Python también `proxy={"server": ..., "username": ..., "password": ...}`.
@@ -223,7 +223,7 @@ proteus profile update tienda-es --no-proxy
 
 ```text
 BROWSER/
-├─ pyproject.toml              Paquete PyPI `proteus-browser` (bin `proteus`, MIT)
+├─ pyproject.toml              Paquete PyPI `craxlynx` (bin `craxlynx`, MIT)
 ├─ LICENSE
 ├─ README.md
 ├─ CONTRIBUTING.md
@@ -236,10 +236,10 @@ BROWSER/
 │  └─ PUBLICAR.md              Guía para publicar en PyPI, web y dominio
 ├─ site/                       Web pública y documentación (estática, en inglés)
 ├─ examples/
-│  └─ scrape_demo.py           Script de ejemplo para `proteus run`
-├─ src/proteus/
-│  ├─ sync_api.py              Proteus (API síncrona)
-│  ├─ async_api.py             AsyncProteus (API asíncrona)
+│  └─ scrape_demo.py           Script de ejemplo para `craxlynx run`
+├─ src/craxlynx/
+│  ├─ sync_api.py              CraxLynx (API síncrona)
+│  ├─ async_api.py             AsyncCraxLynx (API asíncrona)
 │  ├─ api_common.py            Sesión: perfil existente / efímero / persistente
 │  ├─ launcher.py              Lanzamiento Playwright, CDP, args, opciones
 │  ├─ stealth.py               Init script JS inyectado en cada frame
@@ -278,18 +278,18 @@ python -m unittest discover -s tests -v
 
 | Variable | Uso |
 |---|---|
-| `PROTEUS_DATA_DIR` | Directorio de datos (perfiles y user-data). |
-| `PROTEUS_BROWSER_PATH` | Ejecutable Chromium a usar (p. ej. tu build propio). |
-| `PROTEUS_PORT` | Puerto del dashboard. Por defecto `4310`. |
-| `PROTEUS_NO_SANDBOX=1` | Lanza sin sandbox (contenedores/CI). Reaparece el infobar de `--no-sandbox`. |
+| `CRAXLYNX_DATA_DIR` | Directorio de datos (perfiles y user-data). |
+| `CRAXLYNX_BROWSER_PATH` | Ejecutable Chromium a usar (p. ej. tu build propio). |
+| `CRAXLYNX_PORT` | Puerto del dashboard. Por defecto `4310`. |
+| `CRAXLYNX_NO_SANDBOX=1` | Lanza sin sandbox (contenedores/CI). Reaparece el infobar de `--no-sandbox`. |
 | `NO_COLOR` | Desactiva colores ANSI en la CLI. |
-| `PROTEUS_DEBUG=1` | Trazas de error y logs del servidor. |
+| `CRAXLYNX_DEBUG=1` | Trazas de error y logs del servidor. |
 
 ---
 
 ## 9. Limitaciones honestas (importante)
 
-Proteus cubre la capa JavaScript/red basada en Playwright Python, pero **no** es indetectable al 100 %:
+CraxLynx cubre la capa JavaScript/red basada en Playwright Python, pero **no** es indetectable al 100 %:
 
 - **Fuentes**: no se falsean las fuentes instaladas del host. Un fingerprint por fuentes puede delatar que un perfil "macOS" corre en Windows.
 - **Web Workers**: los init scripts de Playwright no se ejecutan dentro de workers; `navigator.platform`/`hardwareConcurrency` en un `Worker` pueden reflejar el host. Las cabeceras de red del worker sí usan el UA override.
@@ -309,10 +309,10 @@ Para eliminar las limitaciones de fuentes, workers, popups y parches visibles de
 
 - **Web y docs:** `site/` ya está desplegada en GitHub Pages (workflow `pages.yml`). Para previsualizarla: `python -m http.server 4320 --directory site`.
 - **PyPI:** el workflow `publish-python.yml` publica en PyPI con Trusted Publishing al crear una Release. Solo falta configurar el Trusted Publisher en PyPI (gratis, sin tokens) — pasos en [docs/PUBLICAR.md](docs/PUBLICAR.md).
-- **Motor propio:** compila Chromium con tus parches ([docs/CHROMIUM.md](docs/CHROMIUM.md)), publícalo en GitHub Releases y úsalo con `executable_path` / `PROTEUS_BROWSER_PATH`.
+- **Motor propio:** compila Chromium con tus parches ([docs/CHROMIUM.md](docs/CHROMIUM.md)), publícalo en GitHub Releases y úsalo con `executable_path` / `CRAXLYNX_BROWSER_PATH`.
 
 ---
 
 ## 11. Uso responsable
 
-Usa Proteus solo con cuentas y sitios para los que tengas autorización, respetando sus términos de servicio y la legislación aplicable (protección de datos, propiedad intelectual, acceso no autorizado). Un navegador con huellas configurables no debe usarse para fraude, evasión de controles de seguridad, spam ni manipulación de plataformas.
+Usa CraxLynx solo con cuentas y sitios para los que tengas autorización, respetando sus términos de servicio y la legislación aplicable (protección de datos, propiedad intelectual, acceso no autorizado). Un navegador con huellas configurables no debe usarse para fraude, evasión de controles de seguridad, spam ni manipulación de plataformas.

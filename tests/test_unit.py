@@ -1,4 +1,4 @@
-"""Tests unitarios de Proteus (sin navegador)."""
+"""Tests unitarios de CraxLynx (sin navegador)."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from proteus.api_common import normalize_os
-from proteus.generator import (
+from craxlynx.api_common import normalize_os
+from craxlynx.generator import (
     LOCALES,
     OS_LIST,
     FingerprintError,
@@ -18,15 +18,15 @@ from proteus.generator import (
     generate_fingerprint,
     generate_seed,
 )
-from proteus.launcher import sync_fingerprint_version
-from proteus.proxy import (
+from craxlynx.launcher import sync_fingerprint_version
+from craxlynx.proxy import (
     ProxyError,
     mask_proxy,
     parse_proxy,
     proxy_to_url,
     to_playwright_proxy,
 )
-from proteus.store import (
+from craxlynx.store import (
     ProfileError,
     create_profile,
     delete_profile,
@@ -264,7 +264,7 @@ class StoreTests(unittest.TestCase):
         self.assertFalse((self.root / "profiles" / p1["id"]).exists())
 
     def test_data_dir_env_var_is_honored(self):
-        with mock.patch.dict(os.environ, {"PROTEUS_DATA_DIR": str(self.root / "envdata")}):
+        with mock.patch.dict(os.environ, {"CRAXLYNX_DATA_DIR": str(self.root / "envdata")}):
             profile = create_profile("env-profile", os="linux", seed="env", browser_version="159.0.0.0")
             self.assertTrue((self.root / "envdata" / "profiles" / profile["id"] / "profile.json").is_file())
             self.assertEqual(len(list_profiles()), 1)

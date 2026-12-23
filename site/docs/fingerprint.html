@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fingerprint &amp; verification · Proteus Docs</title>
-  <meta name="description" content="How Proteus builds coherent device identities, what it patches and how the verification lab checks it.">
+  <title>Verification Lab · CraxLynx Docs</title>
+  <meta name="description" content="How CraxLynx builds coherent device identities and how the 41-check verification lab proves it.">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -12,33 +12,38 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""> Proteus</a>
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""> CraxLynx <span class="docs-pill">Docs</span></a>
     <nav class="nav-links">
       <a href="../index.html">Home</a>
-      <a href="../index.html#features">Features</a>
       <a href="index.html" class="active">Docs</a>
-      <a href="../index.html#surfaces">Coverage</a>
+      <a href="../index.html#features">Features</a>
       <a href="../index.html#roadmap">Roadmap</a>
-      <a class="nav-cta" href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="nav-cta" href="https://github.com/CRAXCAT/craxlynx" target="_blank" rel="noreferrer">GitHub ↗</a>
     </nav>
   </div>
 </header>
 
 <div class="docs-layout">
   <aside class="sidebar">
-    <span class="group">Documentation</span>
+    <span class="group">GETTING STARTED</span>
     <a href="index.html">Introduction</a>
     <a href="installation.html">Installation</a>
+    <span class="group">PYTHON INTERFACE</span>
     <a href="usage.html">Usage</a>
-    <a href="fingerprint.html" class="active">Fingerprint &amp; verification</a>
+    <span class="group">UNDER THE HOOD</span>
+    <a href="stealth.html">Stealth Overview</a>
+    <a href="features.html">Features List</a>
+    <a href="fingerprint.html" class="active">Verification Lab</a>
+    <span class="group">PROJECT</span>
     <a href="roadmap.html">Roadmap</a>
     <div class="sep"></div>
     <a href="../index.html">← Back to site</a>
-    <a href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
+    <a href="https://github.com/CRAXCAT/craxlynx/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Developer guide ↗</a>
+    <a href="https://github.com/CRAXCAT/craxlynx" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
   </aside>
 
   <article class="doc">
-    <h1>Fingerprint &amp; verification</h1>
+    <h1>Verification Lab</h1>
     <p class="doc-lead">One seed, one consistent device. And a lab that checks every value instead of asking you to trust it.</p>
 
     <h2>Seeded identities</h2>
@@ -49,7 +54,7 @@
       produce the same fingerprint.
     </p>
     <div class="code-card">
-<pre><code><span class="tok-k">from</span> proteus <span class="tok-k">import</span> generate_fingerprint
+<pre><code><span class="tok-k">from</span> craxlynx <span class="tok-k">import</span> generate_fingerprint
 
 fp = <span class="tok-f">generate_fingerprint</span>(
     seed=<span class="tok-s">"my-seed-001"</span>,
@@ -88,7 +93,7 @@ fp[<span class="tok-s">"userAgent"</span>]  <span class="tok-c"># consistent wit
           </tr>
           <tr>
             <td>Init script</td>
-            <td><code>add_init_script</code> (<code>src/proteus/stealth.py</code>) in every frame before page scripts</td>
+            <td><code>add_init_script</code> (<code>src/craxlynx/stealth.py</code>) in every frame before page scripts</td>
             <td><code>navigator.webdriver</code>, plugins/MIME, WebGL, screen &amp; outer window, canvas, audio, media devices, notification permissions, fallback for every navigator value.</td>
           </tr>
         </tbody>
@@ -98,7 +103,7 @@ fp[<span class="tok-s">"userAgent"</span>]  <span class="tok-c"># consistent wit
     <h2>Canvas and audio noise</h2>
     <p>
       Fingerprinters hash the pixels returned by <code>toDataURL()</code>, <code>getImageData()</code> or
-      <code>toBlob()</code>. Proteus perturbs 8–20 random pixels by ±1 on their RGB channels, choosing
+      <code>toBlob()</code>. CraxLynx perturbs 8–20 random pixels by ±1 on their RGB channels, choosing
       them from a PRNG seeded with the profile's canvas seed and a hash of the original pixels. The
       same image always yields the same output, so the fingerprint is stable inside the profile but
       differs from a stock browser and from other profiles. The original canvas is never modified.
@@ -114,14 +119,14 @@ fp[<span class="tok-s">"userAgent"</span>]  <span class="tok-c"># consistent wit
       <li><strong>Fonts</strong> — host fonts remain visible to font fingerprinting. Solving this properly requires patching the font manager in C++ or shipping per-OS font sets.</li>
       <li><strong>Workers</strong> — Playwright init scripts do not run inside dedicated workers. Network headers in workers use the overridden UA, but JavaScript patches do not apply there.</li>
       <li><strong>First request of popups</strong> — a window opened with <code>window.open</code> can start loading before CDP attaches; the init script still applies to its DOM.</li>
-      <li><strong>CDP / automation behaviour</strong> — Playwright Python still drives the browser via CDP. Advanced anti-bot systems may detect that. Proteus does not solve CAPTCHAs or claim a pass rate against anti-bot vendors.</li>
+      <li><strong>CDP / automation behaviour</strong> — Playwright Python still drives the browser via CDP. Advanced anti-bot systems may detect that. CraxLynx does not solve CAPTCHAs or claim a pass rate against anti-bot vendors.</li>
       <li><strong>TCP/TLS vs claimed OS</strong> — the network stack is genuine Chrome on your host OS, not the claimed one.</li>
     </ul>
 
     <h2>Verification lab</h2>
     <p>
-      Open <code>proteus lab &lt;profile&gt;</code> to see the report inside the launched browser, or run
-      <code>proteus check &lt;profile&gt;</code> for the same checks headless. The lab compares the live
+      Open <code>craxlynx lab &lt;profile&gt;</code> to see the report inside the launched browser, or run
+      <code>craxlynx check &lt;profile&gt;</code> for the same checks headless. The lab compares the live
       browser against the profile and groups 41 checks:
     </p>
     <ul>
@@ -139,14 +144,14 @@ fp[<span class="tok-s">"userAgent"</span>]  <span class="tok-c"># consistent wit
     </div>
 
     <nav class="doc-next">
-      <a href="usage.html"><span>← Previous</span>Usage</a>
+      <a href="features.html"><span>← Previous</span>Features List</a>
       <a class="right" href="roadmap.html"><span>Next</span>Roadmap →</a>
     </nav>
   </article>
 </div>
 
 <footer class="footer">
-  <div class="wrap"><small style="color:#6f789c">© 2026 Proteus contributors · MIT License · Not affiliated with Google, Chromium, Mozilla or Firefox.</small></div>
+  <div class="wrap"><small style="color:#6f789c">© 2026 CraxLynx contributors · MIT License · Not affiliated with Google, Chromium, Mozilla or Firefox.</small></div>
 </footer>
 <script src="../assets/site.js"></script>
 </body>

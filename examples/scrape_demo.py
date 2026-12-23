@@ -1,4 +1,4 @@
-"""Script de ejemplo para `proteus run <perfil> examples/scrape_demo.py [--headless] [--url=https://...]`.
+"""Script de ejemplo para `craxlynx run <perfil> examples/scrape_demo.py [--headless] [--url=https://...]`.
 
 Playwright te entrega `ctx.page` y `ctx.context` ya inicializados con el perfil
 (cookies aisladas, proxy, huella aplicada). Usa cualquier API de Playwright con normalidad.

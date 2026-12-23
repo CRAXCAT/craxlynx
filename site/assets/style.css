@@ -1,4 +1,4 @@
-/* Proteus · web pública y docs (estática, sin dependencias) */
+/* CraxLynx · web pública y docs (estática, sin dependencias) */
 :root {
   --bg: #07070c;
   --bg-soft: #0d0e18;
@@ -450,3 +450,47 @@ h2:hover .anchor-link, h3:hover .anchor-link { opacity: 1; text-decoration: none
   .hero-art .ring, .hero-art .ring-rev { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ------------------------------------------------- docs: brand pill & intro */
+.docs-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 3px 9px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #d6ceff;
+  background: rgba(124, 92, 255, 0.18);
+  border: 1px solid rgba(124, 92, 255, 0.32);
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.sidebar .group:not(:first-child) { margin-top: 16px; }
+.sidebar .sep + .group { margin-top: 0; }
+.intro-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 6px 0 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.intro-hero img { width: 92px; height: 92px; display: block; filter: drop-shadow(0 16px 36px rgba(124, 92, 255, 0.35)); }
+.intro-brand { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+.intro-tag { color: #c3c9e4; font-size: 1.05rem; max-width: 640px; line-height: 1.55; }
+.intro-sub { color: var(--muted); font-size: 0.84rem; }
+.doc .feature-list { list-style: none; padding-left: 0; }
+.doc .feature-list > li {
+  margin: 14px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.doc .feature-list > li > strong { color: #fff; font-size: 1rem; }
+.doc .feature-list ul { margin: 8px 0 0; }
+.doc .feature-list ul li { color: var(--muted); font-size: 0.92rem; }
+.doc hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }

@@ -3,8 +3,8 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "proteus-browser"
-version = "0.3.0"
+name = "craxlynx"
+version = "0.4.0"
 description = "Anti-detect automation browser for Playwright: isolated profiles, coherent fingerprints, per-profile proxies and a verification lab. Pure Python."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -27,13 +27,13 @@ dependencies = [
 dev = ["pytest>=8", "build>=1.2"]
 
 [project.scripts]
-proteus = "proteus.cli:main"
+craxlynx = "craxlynx.cli:main"
 
 [project.urls]
-Homepage = "https://craxcat.github.io/proteus-browser/"
-Repository = "https://github.com/CRAXCAT/proteus-browser"
-Issues = "https://github.com/CRAXCAT/proteus-browser/issues"
-Documentation = "https://craxcat.github.io/proteus-browser/docs/usage.html"
+Homepage = "https://craxcat.github.io/craxlynx/"
+Repository = "https://github.com/CRAXCAT/craxlynx"
+Issues = "https://github.com/CRAXCAT/craxlynx/issues"
+Documentation = "https://craxcat.github.io/craxlynx/docs/usage.html"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
@@ -42,4 +42,4 @@ package-dir = { "" = "src" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-proteus = ["py.typed", "server/static/*"]
+craxlynx = ["py.typed", "server/static/*"]

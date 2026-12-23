@@ -1,4 +1,4 @@
-# De Proteus (Playwright) a tu propio Chromium parcheado
+# De CraxLynx (Playwright) a tu propio Chromium parcheado
 
 Este documento explica cómo pasar del MVP actual (Chrome instalado + capa stealth de Playwright) a un **navegador propio compilado desde el código fuente de Chromium**, que es lo que hacen Multilogin, AdsPower, GoLogin, Dolphin Anty y compañía.
 
@@ -67,16 +67,16 @@ autoninja -C out\Release chrome
 
 Necesitas que el motor lea la configuración del perfil. Dos opciones:
 
-- **Rápida (prototipo):** pasar parámetros por línea de comandos, por ejemplo `--proteus-profile=C:\...\profile.json` o flags sueltos (`--proteus-platform=MacIntel`, `--proteus-seed=...`). En el renderer se leen con `base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(...)`. Es fácil de implementar y no lo expone JavaScript, aunque la línea de comandos es inspeccionable por el usuario local (no por la web).
+- **Rápida (prototipo):** pasar parámetros por línea de comandos, por ejemplo `--craxlynx-profile=C:\...\profile.json` o flags sueltos (`--craxlynx-platform=MacIntel`, `--craxlynx-seed=...`). En el renderer se leen con `base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(...)`. Es fácil de implementar y no lo expone JavaScript, aunque la línea de comandos es inspeccionable por el usuario local (no por la web).
 - **Limpia (producto):** un `KeyedService` en el proceso browser que carga el JSON y lo envía a renderers/GPU/network por **Mojo**. Más trabajo, pero permite cambiarlo en caliente y separar bien los procesos.
 
 El launcher ya permite añadir argumentos por perfil: edita `data/profiles/<id>/profile.json` →
 
 ```json
-"launch": { "extraArgs": ["--proteus-profile=C:/ruta/profile.json"] }
+"launch": { "extraArgs": ["--craxlynx-profile=C:/ruta/profile.json"] }
 ```
 
-o amplía `build_launch_args()` en `src/proteus/launcher.py` (en Python también puedes pasar `Proteus(extra_args=[...])`).
+o amplía `build_launch_args()` en `src/craxlynx/launcher.py` (en Python también puedes pasar `CraxLynx(extra_args=[...])`).
 
 ### 4.2. Mapa de parches por característica
 
@@ -98,9 +98,9 @@ o amplía `build_launch_args()` en `src/proteus/launcher.py` (en Python también
 | `enumerateDevices` | `third_party/blink/renderer/modules/mediastream/media_devices.cc`, `content/browser/media/media_device_service_impl.cc` | Dispositivos e IDs estables por perfil. |
 | Fuentes | `third_party/blink/renderer/platform/fonts/`, `SkFontMgr`/`font_accessor` del SO, `content/browser/font_access/` (Local Font Access API) | Lo más complejo: filtrar familias del host y simular las del SO del perfil, o inyectar un paquete de fuentes por SO. |
 | WebRTC | `content/browser/renderer_host/p2p/`, `services/network/p2p/`, política `webrtc.ip_handling_policy` | Forzar `disable_non_proxied_udp` con proxy y filtrar candidatos. |
-| `window.chrome`, detalles varios | Blink / `chrome/renderer/` | Lo que ya simula `STEALTH_FUNCTION` (`src/proteus/stealth.py`) deja de ser necesario cuando está en C++. |
+| `window.chrome`, detalles varios | Blink / `chrome/renderer/` | Lo que ya simula `STEALTH_FUNCTION` (`src/craxlynx/stealth.py`) deja de ser necesario cuando está en C++. |
 
-Consejo: crea una carpeta `proteus/` dentro de `src/` con la lógica propia (carga de perfil, generador de ruido, helpers) y deja en los archivos de Chromium solo *hooks* pequeños. Así puedes rebasar tus parches a cada nueva versión de Chromium con menos dolor. Guarda los cambios como serie de commits o `git format-patch` por milestone.
+Consejo: crea una carpeta `craxlynx/` dentro de `src/` con la lógica propia (carga de perfil, generador de ruido, helpers) y deja en los archivos de Chromium solo *hooks* pequeños. Así puedes rebasar tus parches a cada nueva versión de Chromium con menos dolor. Guarda los cambios como serie de commits o `git format-patch` por milestone.
 
 ### 4.3. Lo que se gana al pasar a C++
 
@@ -116,18 +116,18 @@ Consejo: crea una carpeta `proteus/` dentro de `src/` con la lógica propia (car
 
 1. Compila una vez por versión de Chromium (por ejemplo `159.0.8154.x`).
 2. Comprime la carpeta de salida (`chrome.exe`, DLLs, `locales/`, recursos) y publícala en tu servidor/almacenamiento interno.
-3. El launcher descarga/actualiza el build y lo pasa como `executable_path` (o `PROTEUS_BROWSER_PATH`).
-4. **Compatibilidad con Playwright:** Playwright habla CDP con el navegador. No elimines ni rompas el soporte de DevTools. Lo más seguro es partir de una revisión de Chromium cercana a la que soporta tu versión de Playwright Python (o usar builds basados en Chrome estable) y validar con `proteus check <perfil>` tras cada compilación.
+3. El launcher descarga/actualiza el build y lo pasa como `executable_path` (o `CRAXLYNX_BROWSER_PATH`).
+4. **Compatibilidad con Playwright:** Playwright habla CDP con el navegador. No elimines ni rompas el soporte de DevTools. Lo más seguro es partir de una revisión de Chromium cercana a la que soporta tu versión de Playwright Python (o usar builds basados en Chrome estable) y validar con `craxlynx check <perfil>` tras cada compilación.
 5. Firma el ejecutable y distribúyelo por HTTPS; un navegador sin firmar levanta sospechas en Windows SmartScreen.
 
 ---
 
-## 6. Integración con Proteus
+## 6. Integración con CraxLynx
 
 El código actual ya está preparado para cambiar de motor:
 
-- `proteus profile show <perfil> --json` → añade `browser.executablePath` apuntando a tu `chrome.exe` (o exporta `PROTEUS_BROWSER_PATH`).
-- `Proteus(executable_path="C:/ruta/chrome.exe")` (o `launch_profile(ref, executable_path=...)`) usa ese binario y el resto (perfil, proxy, args, CDP, init scripts) sigue funcionando.
+- `craxlynx profile show <perfil> --json` → añade `browser.executablePath` apuntando a tu `chrome.exe` (o exporta `CRAXLYNX_BROWSER_PATH`).
+- `CraxLynx(executable_path="C:/ruta/chrome.exe")` (o `launch_profile(ref, executable_path=...)`) usa ese binario y el resto (perfil, proxy, args, CDP, init scripts) sigue funcionando.
 - Cuando lleves los parches a C++, puedes desactivar la capa JS por perfil (por ejemplo con un flag `fingerprint.nativePatches: true` en el perfil) para no parchear dos veces.
 - `lab`/`check` miden exactamente las mismas señales, así que te sirven de test de regresión al actualizar tu build.
 
@@ -135,7 +135,7 @@ El código actual ya está preparado para cambiar de motor:
 
 ## 7. Orden de ataque recomendado
 
-1. **Checkout + build limpio** de `chrome` sin cambios y lanzarlo con `PROTEUS_BROWSER_PATH`.
+1. **Checkout + build limpio** de `chrome` sin cambios y lanzarlo con `CRAXLYNX_BROWSER_PATH`.
 2. **Flags del perfil + `navigator.webdriver` + UA/UA-CH + plataforma + idiomas + timezone** en C++ (es lo que más se comprueba).
 3. **Pantalla, hardware y WebGL**.
 4. **Canvas y audio** deterministas con semilla por perfil.

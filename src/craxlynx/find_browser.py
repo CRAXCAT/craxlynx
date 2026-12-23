@@ -146,9 +146,9 @@ def detect_browser_version(executable_path: str) -> Optional[dict[str, Any]]:
 def find_browser(preferred_path: Optional[str] = None) -> dict[str, Any]:
     """Localiza un Chromium utilizable.
 
-    Prioridad: ``PROTEUS_BROWSER_PATH`` > ``preferred_path`` > Chrome > Chromium > Edge > caché de Playwright.
+    Prioridad: ``CRAXLYNX_BROWSER_PATH`` > ``preferred_path`` > Chrome > Chromium > Edge > caché de Playwright.
     """
-    explicit = os.environ.get("PROTEUS_BROWSER_PATH") or preferred_path
+    explicit = os.environ.get("CRAXLYNX_BROWSER_PATH") or preferred_path
     if explicit:
         if not Path(explicit).is_file():
             raise BrowserNotFoundError(f"No se encontró el navegador indicado: {explicit}")
@@ -163,5 +163,5 @@ def find_browser(preferred_path: Optional[str] = None) -> dict[str, Any]:
 
     raise BrowserNotFoundError(
         "No se encontró ningún navegador Chromium (Chrome, Chromium, Edge o caché de Playwright). "
-        "Instala Google Chrome o define PROTEUS_BROWSER_PATH con la ruta del ejecutable."
+        "Instala Google Chrome o define CRAXLYNX_BROWSER_PATH con la ruta del ejecutable."
     )

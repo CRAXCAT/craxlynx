@@ -1,9 +1,9 @@
-"""API síncrona de Proteus para Playwright Python (100 % Python, sin Node).
+"""API síncrona de CraxLynx para Playwright Python (100 % Python, sin Node).
 
 Uso:
-    from proteus.sync_api import Proteus
+    from craxlynx.sync_api import CraxLynx
 
-    with Proteus(os="windows", locale="es-ES") as browser:
+    with CraxLynx(os="windows", locale="es-ES") as browser:
         page = browser.new_page()
         page.goto("https://example.com")
 """
@@ -21,12 +21,12 @@ from .stealth import build_stealth_source
 from .store import get_user_data_dir
 
 
-class Proteus:
-    """Navegador anti-detección de Proteus para Playwright (síncrono).
+class CraxLynx:
+    """Navegador anti-detección de CraxLynx para Playwright (síncrono).
 
     - Con ``profile="mi-perfil"`` reutiliza un perfil existente (cookies y huella persistentes).
     - Sin ``profile``, crea un perfil efímero con los parámetros indicados y lo borra al cerrar.
-    - Con ``persist=True`` el perfil nuevo se guarda en el directorio de datos de Proteus.
+    - Con ``persist=True`` el perfil nuevo se guarda en el directorio de datos de CraxLynx.
     """
 
     def __init__(
@@ -81,9 +81,9 @@ class Proteus:
         self.ephemeral: bool = False
 
     # ------------------------------------------------------------------ inicio
-    def start(self) -> "Proteus":
+    def start(self) -> "CraxLynx":
         if self._started:
-            raise RuntimeError("Proteus ya está iniciado.")
+            raise RuntimeError("CraxLynx ya está iniciado.")
         prep = prepare_session(
             self._requested_profile,
             os=self._os,
@@ -160,7 +160,7 @@ class Proteus:
     def new_page(self, **kwargs: Any) -> Any:
         """Abre una nueva pestaña en el contexto persistente del perfil y devuelve la Page de Playwright."""
         if self._context is None:
-            raise RuntimeError("Proteus no está iniciado. Usa 'with Proteus(...) as browser:' o llama a start().")
+            raise RuntimeError("CraxLynx no está iniciado. Usa 'with CraxLynx(...) as browser:' o llama a start().")
         page = self._context.new_page(**kwargs)
         self._apply_profile_cdp(page)
         return page
@@ -210,7 +210,7 @@ class Proteus:
         self._started = False
         self._cleanup_ephemeral()
 
-    def __enter__(self) -> "Proteus":
+    def __enter__(self) -> "CraxLynx":
         return self.start()
 
     def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> bool:

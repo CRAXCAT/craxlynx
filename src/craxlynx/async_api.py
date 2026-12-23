@@ -1,9 +1,9 @@
-"""API asíncrona de Proteus para Playwright Python (100 % Python, sin Node).
+"""API asíncrona de CraxLynx para Playwright Python (100 % Python, sin Node).
 
 Uso:
-    from proteus.async_api import AsyncProteus
+    from craxlynx.async_api import AsyncCraxLynx
 
-    async with AsyncProteus(os="macos", locale="en-US") as browser:
+    async with AsyncCraxLynx(os="macos", locale="en-US") as browser:
         page = await browser.new_page()
         await page.goto("https://example.com")
 """
@@ -22,8 +22,8 @@ from .stealth import build_stealth_source
 from .store import get_user_data_dir
 
 
-class AsyncProteus:
-    """Navegador anti-detección de Proteus para Playwright (asíncrono)."""
+class AsyncCraxLynx:
+    """Navegador anti-detección de CraxLynx para Playwright (asíncrono)."""
 
     def __init__(
         self,
@@ -77,9 +77,9 @@ class AsyncProteus:
         self.ephemeral: bool = False
 
     # ------------------------------------------------------------------ inicio
-    async def start(self) -> "AsyncProteus":
+    async def start(self) -> "AsyncCraxLynx":
         if self._started:
-            raise RuntimeError("AsyncProteus ya está iniciado.")
+            raise RuntimeError("AsyncCraxLynx ya está iniciado.")
         prep = prepare_session(
             self._requested_profile,
             os=self._os,
@@ -163,7 +163,7 @@ class AsyncProteus:
     async def new_page(self, **kwargs: Any) -> Any:
         """Abre una nueva pestaña en el contexto persistente del perfil y devuelve la Page de Playwright."""
         if self._context is None:
-            raise RuntimeError("AsyncProteus no está iniciado. Usa 'async with AsyncProteus(...) as browser:'.")
+            raise RuntimeError("AsyncCraxLynx no está iniciado. Usa 'async with AsyncCraxLynx(...) as browser:'.")
         page = await self._context.new_page(**kwargs)
         await self._apply_profile_cdp(page)
         return page
@@ -214,7 +214,7 @@ class AsyncProteus:
         self._started = False
         self._cleanup_ephemeral()
 
-    async def __aenter__(self) -> "AsyncProteus":
+    async def __aenter__(self) -> "AsyncCraxLynx":
         return await self.start()
 
     async def __aexit__(self, exc_type: Any, exc: Any, tb: Any) -> bool:

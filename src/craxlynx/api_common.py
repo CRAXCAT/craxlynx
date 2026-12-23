@@ -67,7 +67,7 @@ def prepare_session(
     cleanup_dir: Optional[str] = None
     data_root: Optional[str] = None
     if not persist:
-        cleanup_dir = tempfile.mkdtemp(prefix="proteus-py-")
+        cleanup_dir = tempfile.mkdtemp(prefix="craxlynx-py-")
         data_root = cleanup_dir
 
     try:

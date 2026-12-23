@@ -1,4 +1,4 @@
-/* Proteus Lab · ejecuta comprobaciones de coherencia de la huella en el navegador */
+/* CraxLynx Lab · ejecuta comprobaciones de coherencia de la huella en el navegador */
 (async () => {
   'use strict';
 
@@ -98,7 +98,7 @@
       ctx.fillRect(0, 0, 240, 64);
       ctx.fillStyle = '#ffffff';
       ctx.font = '600 22px "Segoe UI", Arial, sans-serif';
-      ctx.fillText('Proteus Lab', 14, 40);
+      ctx.fillText('CraxLynx Lab', 14, 40);
       ctx.beginPath();
       ctx.arc(210, 32, 16, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(255,255,255,0.35)';

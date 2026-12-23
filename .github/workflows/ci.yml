@@ -35,11 +35,11 @@ jobs:
         run: python -m pip install -e .
 
       # En runners de Linux el sandbox de Chrome no está disponible; los tests
-      # de integración usan PROTEUS_NO_SANDBOX=1 (ver src/proteus/launcher.py).
+      # de integración usan CRAXLYNX_NO_SANDBOX=1 (ver src/craxlynx/launcher.py).
       - name: Run tests
         run: python -m unittest discover -s tests -v
         env:
-          PROTEUS_NO_SANDBOX: '1'
+          CRAXLYNX_NO_SANDBOX: '1'
           NO_COLOR: '1'
 
   build:

@@ -1,11 +1,11 @@
-/* Proteus · Dashboard (JS sin dependencias) */
+/* CraxLynx · Dashboard (JS sin dependencias) */
 (() => {
   'use strict';
 
   const state = {
     meta: null,
     profiles: [],
-    headless: localStorage.getItem('proteus.headless') === '1',
+    headless: localStorage.getItem('craxlynx.headless') === '1',
     editingId: null,
   };
 
@@ -347,7 +347,7 @@
   els.headlessToggle.checked = state.headless;
   els.headlessToggle.addEventListener('change', () => {
     state.headless = els.headlessToggle.checked;
-    localStorage.setItem('proteus.headless', state.headless ? '1' : '0');
+    localStorage.setItem('craxlynx.headless', state.headless ? '1' : '0');
   });
 
   els.refreshBtn.addEventListener('click', async () => {

@@ -1,17 +1,17 @@
-"""Proteus · Anti-detect automation browser for Playwright (Python).
+"""CraxLynx · Anti-detect automation browser for Playwright (Python).
 
 Uso síncrono:
-    from proteus.sync_api import Proteus
+    from craxlynx.sync_api import CraxLynx
 
-    with Proteus(os="windows", locale="es-ES") as browser:
+    with CraxLynx(os="windows", locale="es-ES") as browser:
         page = browser.new_page()
         page.goto("https://example.com")
 
 Uso asíncrono:
-    from proteus.async_api import AsyncProteus
+    from craxlynx.async_api import AsyncCraxLynx
 """
 
-from .async_api import AsyncProteus
+from .async_api import AsyncCraxLynx
 from .config import VERSION as __version__
 from .find_browser import find_browser
 from .generator import LOCALES, OS_LIST, generate_fingerprint, generate_seed
@@ -27,11 +27,11 @@ from .store import (
     public_profile,
     update_profile,
 )
-from .sync_api import Proteus
+from .sync_api import CraxLynx
 
 __all__ = [
-    "Proteus",
-    "AsyncProteus",
+    "CraxLynx",
+    "AsyncCraxLynx",
     "__version__",
     "launch_profile",
     "build_launch_options",

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Installation · Proteus Docs</title>
-  <meta name="description" content="Requirements, installation and troubleshooting for Proteus (Python).">
+  <title>Installation · CraxLynx Docs</title>
+  <meta name="description" content="Requirements, installation and troubleshooting for CraxLynx (Python).">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -12,29 +12,34 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""> Proteus</a>
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""> CraxLynx <span class="docs-pill">Docs</span></a>
     <nav class="nav-links">
       <a href="../index.html">Home</a>
-      <a href="../index.html#features">Features</a>
       <a href="index.html" class="active">Docs</a>
-      <a href="../index.html#surfaces">Coverage</a>
+      <a href="../index.html#features">Features</a>
       <a href="../index.html#roadmap">Roadmap</a>
-      <a class="nav-cta" href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="nav-cta" href="https://github.com/CRAXCAT/craxlynx" target="_blank" rel="noreferrer">GitHub ↗</a>
     </nav>
   </div>
 </header>
 
 <div class="docs-layout">
   <aside class="sidebar">
-    <span class="group">Documentation</span>
+    <span class="group">GETTING STARTED</span>
     <a href="index.html">Introduction</a>
     <a href="installation.html" class="active">Installation</a>
+    <span class="group">PYTHON INTERFACE</span>
     <a href="usage.html">Usage</a>
-    <a href="fingerprint.html">Fingerprint &amp; verification</a>
+    <span class="group">UNDER THE HOOD</span>
+    <a href="stealth.html">Stealth Overview</a>
+    <a href="features.html">Features List</a>
+    <a href="fingerprint.html">Verification Lab</a>
+    <span class="group">PROJECT</span>
     <a href="roadmap.html">Roadmap</a>
     <div class="sep"></div>
     <a href="../index.html">← Back to site</a>
-    <a href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
+    <a href="https://github.com/CRAXCAT/craxlynx/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Developer guide ↗</a>
+    <a href="https://github.com/CRAXCAT/craxlynx" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
   </aside>
 
   <article class="doc">
@@ -45,41 +50,41 @@
     <ul>
       <li><strong>Python 3.9 or newer</strong> (tested on 3.10, 3.12 and 3.13).</li>
       <li><strong>Google Chrome</strong> recommended; Chromium or Microsoft Edge also work. On Windows, Chrome is detected automatically in <code>Program Files</code>; on macOS and Linux in the standard locations.</li>
-      <li><strong>Playwright for Python</strong> — installed automatically as a dependency of <code>proteus-browser</code>. You do not need to download Playwright's bundled browsers: Proteus drives your installed Chrome.</li>
+      <li><strong>Playwright for Python</strong> — installed automatically as a dependency of <code>craxlynx</code>. You do not need to download Playwright's bundled browsers: CraxLynx drives your installed Chrome.</li>
       <li>Any desktop OS (Windows, macOS, Linux). The browser runs on your host OS while the profile can claim Windows, macOS or Linux.</li>
     </ul>
 
     <h2>From PyPI</h2>
     <div class="code-card">
-<pre><code>pip install --upgrade proteus-browser
+<pre><code>pip install --upgrade craxlynx
 
-proteus info
-proteus profile create demo --os=windows --locale=es-ES
-proteus check demo</code></pre>
+craxlynx info
+craxlynx profile create demo --os=windows --locale=es-ES
+craxlynx check demo</code></pre>
     </div>
     <p>Using a virtual environment is recommended: <code>python -m venv .venv</code> and activate it before installing.</p>
 
     <h2>From source (latest changes)</h2>
     <div class="code-card">
-<pre><code>git clone https://github.com/CRAXCAT/proteus-browser.git
-cd proteus-browser
+<pre><code>git clone https://github.com/CRAXCAT/craxlynx.git
+cd craxlynx
 pip install -e .
 
 <span class="tok-c"># check what was detected</span>
-proteus info
+craxlynx info
 
 <span class="tok-c"># run the test suite (22 tests)</span>
 python -m unittest discover -s tests -v
 
 <span class="tok-c"># start the local dashboard</span>
-proteus dashboard        <span class="tok-c"># → http://127.0.0.1:4310</span></code></pre>
+craxlynx dashboard        <span class="tok-c"># → http://127.0.0.1:4310</span></code></pre>
     </div>
 
     <h2>Where your data lives</h2>
     <ul>
       <li>Running from the repository: <code>./data</code> (profiles in <code>data/profiles/&lt;id&gt;/</code>).</li>
-      <li>Installed as a package: <code>~/.proteus</code> (on Windows <code>%USERPROFILE%\.proteus</code>).</li>
-      <li>Override either with <code>PROTEUS_DATA_DIR</code>.</li>
+      <li>Installed as a package: <code>~/.craxlynx</code> (on Windows <code>%USERPROFILE%\.craxlynx</code>).</li>
+      <li>Override either with <code>CRAXLYNX_DATA_DIR</code>.</li>
     </ul>
 
     <h2>Environment variables</h2>
@@ -87,12 +92,12 @@ proteus dashboard        <span class="tok-c"># → http://127.0.0.1:4310</span><
       <table>
         <thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
         <tbody>
-          <tr><td><code>PROTEUS_DATA_DIR</code></td><td>Directory for profiles and user-data.</td></tr>
-          <tr><td><code>PROTEUS_BROWSER_PATH</code></td><td>Path to the Chromium executable to use (for example your own engine-level build).</td></tr>
-          <tr><td><code>PROTEUS_PORT</code></td><td>Dashboard port. Default <code>4310</code>.</td></tr>
-          <tr><td><code>PROTEUS_NO_SANDBOX=1</code></td><td>Launches without the Chromium sandbox, for containers/CI where the sandbox is unavailable. Chrome will show an “unsupported flag” infobar.</td></tr>
+          <tr><td><code>CRAXLYNX_DATA_DIR</code></td><td>Directory for profiles and user-data.</td></tr>
+          <tr><td><code>CRAXLYNX_BROWSER_PATH</code></td><td>Path to the Chromium executable to use (for example your own engine-level build).</td></tr>
+          <tr><td><code>CRAXLYNX_PORT</code></td><td>Dashboard port. Default <code>4310</code>.</td></tr>
+          <tr><td><code>CRAXLYNX_NO_SANDBOX=1</code></td><td>Launches without the Chromium sandbox, for containers/CI where the sandbox is unavailable. Chrome will show an “unsupported flag” infobar.</td></tr>
           <tr><td><code>NO_COLOR</code></td><td>Disables ANSI colours in CLI output.</td></tr>
-          <tr><td><code>PROTEUS_DEBUG=1</code></td><td>Prints stack traces and server logs for troubleshooting.</td></tr>
+          <tr><td><code>CRAXLYNX_DEBUG=1</code></td><td>Prints stack traces and server logs for troubleshooting.</td></tr>
         </tbody>
       </table>
     </div>
@@ -108,27 +113,27 @@ proteus dashboard        <span class="tok-c"># → http://127.0.0.1:4310</span><
 
     <h2>Troubleshooting</h2>
     <h3>“No se encontró ningún navegador Chromium”</h3>
-    <p>Install Google Chrome, or point <code>PROTEUS_BROWSER_PATH</code> to any Chromium executable:</p>
+    <p>Install Google Chrome, or point <code>CRAXLYNX_BROWSER_PATH</code> to any Chromium executable:</p>
     <div class="code-card">
 <pre><code><span class="tok-c"># PowerShell</span>
-$env:PROTEUS_BROWSER_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-proteus info
+$env:CRAXLYNX_BROWSER_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+craxlynx info
 
 <span class="tok-c"># bash</span>
-PROTEUS_BROWSER_PATH=/usr/bin/google-chrome proteus info</code></pre>
+CRAXLYNX_BROWSER_PATH=/usr/bin/google-chrome craxlynx info</code></pre>
     </div>
 
     <h3>The browser does not start in Docker or CI</h3>
-    <p>Use <code>PROTEUS_NO_SANDBOX=1</code>. The browser will show a warning infobar about <code>--no-sandbox</code>; that is expected in those environments.</p>
+    <p>Use <code>CRAXLYNX_NO_SANDBOX=1</code>. The browser will show a warning infobar about <code>--no-sandbox</code>; that is expected in those environments.</p>
 
     <h3>Port 4310 is already in use</h3>
-    <p>Start the dashboard on another port: <code>proteus dashboard --port 4311</code>.</p>
+    <p>Start the dashboard on another port: <code>craxlynx dashboard --port 4311</code>.</p>
 
     <h3>Chrome showed a “command line flag is not supported” infobar</h3>
-    <p>That happens when blacklisted flags such as <code>--no-sandbox</code> or <code>--disable-blink-features</code> reach Chrome. Proteus avoids them by default; if you add your own flags through <code>Proteus(extra_args=[...])</code> or <code>launch.extraArgs</code> in a profile, do not use flags from Chrome's bad-flags list.</p>
+    <p>That happens when blacklisted flags such as <code>--no-sandbox</code> or <code>--disable-blink-features</code> reach Chrome. CraxLynx avoids them by default; if you add your own flags through <code>CraxLynx(extra_args=[...])</code> or <code>launch.extraArgs</code> in a profile, do not use flags from Chrome's bad-flags list.</p>
 
-    <h3>“No module named proteus”</h3>
-    <p>Make sure you installed the package in the same Python environment you are running: <code>python -m pip install -e .</code> (or <code>pip install proteus-browser</code>).</p>
+    <h3>“No module named craxlynx”</h3>
+    <p>Make sure you installed the package in the same Python environment you are running: <code>python -m pip install -e .</code> (or <code>pip install craxlynx</code>).</p>
 
     <nav class="doc-next">
       <a href="index.html"><span>← Previous</span>Introduction</a>
@@ -138,7 +143,7 @@ PROTEUS_BROWSER_PATH=/usr/bin/google-chrome proteus info</code></pre>
 </div>
 
 <footer class="footer">
-  <div class="wrap"><small style="color:#6f789c">© 2026 Proteus contributors · MIT License · Not affiliated with Google, Chromium, Mozilla or Firefox.</small></div>
+  <div class="wrap"><small style="color:#6f789c">© 2026 CraxLynx contributors · MIT License · Not affiliated with Google, Chromium, Mozilla or Firefox.</small></div>
 </footer>
 <script src="../assets/site.js"></script>
 </body>

@@ -1,4 +1,4 @@
-"""Permite `python -m proteus ...`."""
+"""Permite `python -m craxlynx ...`."""
 
 import sys
 

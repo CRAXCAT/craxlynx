@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Features List · CraxLynx Docs</title>
+  <meta name="description" content="What CraxLynx hides today, what is partial and what is not covered yet: the complete feature matrix of the launcher layer.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""> CraxLynx <span class="docs-pill">Docs</span></a>
+    <nav class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="index.html" class="active">Docs</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#roadmap">Roadmap</a>
+      <a class="nav-cta" href="https://github.com/CRAXCAT/craxlynx" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-layout">
+  <aside class="sidebar">
+    <span class="group">GETTING STARTED</span>
+    <a href="index.html">Introduction</a>
+    <a href="installation.html">Installation</a>
+    <span class="group">PYTHON INTERFACE</span>
+    <a href="usage.html">Usage</a>
+    <span class="group">UNDER THE HOOD</span>
+    <a href="stealth.html">Stealth Overview</a>
+    <a href="features.html" class="active">Features List</a>
+    <a href="fingerprint.html">Verification Lab</a>
+    <span class="group">PROJECT</span>
+    <a href="roadmap.html">Roadmap</a>
+    <div class="sep"></div>
+    <a href="../index.html">← Back to site</a>
+    <a href="https://github.com/CRAXCAT/craxlynx/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Developer guide ↗</a>
+    <a href="https://github.com/CRAXCAT/craxlynx" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
+  </aside>
+
+  <article class="doc">
+    <h1>Features List</h1>
+    <p class="doc-lead">What the launcher layer hides today, what is partial and what the planned engine layer will add. No asterisks, no inflated claims.</p>
+
+    <div class="callout">
+      <div>◈</div>
+      <div>
+        <span class="pill pill-yes">Yes</span> implemented and exercised by the verification lab &nbsp;
+        <span class="pill pill-partial">Partial</span> works with known limits &nbsp;
+        <span class="pill pill-no">Not yet</span> not covered by the launcher layer
+      </div>
+    </div>
+
+    <h2>Identity</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Surface</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>User agent &amp; navigator identity</td><td><span class="pill pill-yes">Yes</span></td><td><code>userAgent</code>, <code>appVersion</code>, <code>vendor</code>, <code>product</code>, <code>platform</code> and <code>languages</code> come from the profile.</td></tr>
+          <tr><td><code>navigator.webdriver</code></td><td><span class="pill pill-yes">Yes</span></td><td>Patched to <code>false</code> in every frame; no blacklisted Chrome flags are used.</td></tr>
+          <tr><td>Client Hints (HTTP headers)</td><td><span class="pill pill-yes">Yes</span></td><td><code>Sec-CH-UA</code>, <code>Sec-CH-UA-Platform</code>, <code>Sec-CH-UA-Mobile</code> and <code>Accept-Language</code> via CDP.</td></tr>
+          <tr><td><code>navigator.userAgentData</code></td><td><span class="pill pill-yes">Yes</span></td><td>Brands, full version list, platform, platform version, architecture, bitness, model, WOW64.</td></tr>
+          <tr><td>Hardware</td><td><span class="pill pill-yes">Yes</span></td><td><code>hardwareConcurrency</code>, <code>deviceMemory</code> and <code>maxTouchPoints</code>.</td></tr>
+          <tr><td>Plugins &amp; MIME types</td><td><span class="pill pill-yes">Yes</span></td><td>Five PDF viewer plugins and <code>application/pdf</code>, <code>text/pdf</code>.</td></tr>
+          <tr><td>Windows, macOS &amp; Linux identities</td><td><span class="pill pill-yes">Yes</span></td><td>Can be simulated on any host OS; GPU template and UA-CH architecture follow the claimed OS.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Screen &amp; window</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Surface</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Screen resolution &amp; available area</td><td><span class="pill pill-yes">Yes</span></td><td><code>width</code>, <code>height</code>, <code>availWidth</code>, <code>availHeight</code>, <code>availTop/Left</code>.</td></tr>
+          <tr><td>Window metrics</td><td><span class="pill pill-yes">Yes</span></td><td><code>outerWidth/outerHeight</code>, <code>screenX/Y</code>, <code>screenLeft/Top</code>.</td></tr>
+          <tr><td>Viewport &amp; pixel ratio</td><td><span class="pill pill-yes">Yes</span></td><td>Emulated viewport; DPR 2× on Retina Mac templates. Headful viewport may vary ±1–2 px due to OS window rounding.</td></tr>
+          <tr><td>Colour depth</td><td><span class="pill pill-yes">Yes</span></td><td>24-bit colour and pixel depth.</td></tr>
+          <tr><td>Screen orientation</td><td><span class="pill pill-partial">Partial</span></td><td>Reports <code>landscape-primary</code> / angle 0, matching desktop templates.</td></tr>
+          <tr><td>Multi-monitor APIs</td><td><span class="pill pill-no">Not yet</span></td><td>Window Management / screen details APIs still reflect the host.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Graphics, canvas &amp; audio</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Surface</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>WebGL vendor &amp; renderer</td><td><span class="pill pill-yes">Yes</span></td><td>Masked and unmasked (<code>WEBGL_debug_renderer_info</code>) values from the GPU template, WebGL 1 and 2.</td></tr>
+          <tr><td>Canvas readback noise</td><td><span class="pill pill-yes">Yes</span></td><td>Deterministic ±1 perturbation on 8–20 pixels for <code>getImageData</code>, <code>toDataURL</code>, <code>toBlob</code> and OffscreenCanvas (<code>convertToBlob</code>).</td></tr>
+          <tr><td>Audio noise</td><td><span class="pill pill-yes">Yes</span></td><td>Deterministic ~1e-5 noise on <code>AudioBuffer.getChannelData</code> and analyser reads.</td></tr>
+          <tr><td>WebGL extensions &amp; full parameter set</td><td><span class="pill pill-no">Not yet</span></td><td>Only vendor/renderer are patched; the rest is the host GPU. Needs native engine patches.</td></tr>
+          <tr><td>Fonts</td><td><span class="pill pill-no">Not yet</span></td><td>Host fonts remain visible to font fingerprinting. Requires a native font manager patch or bundled per-OS fonts.</td></tr>
+          <tr><td>Speech voices &amp; media codecs</td><td><span class="pill pill-no">Not yet</span></td><td>Host lists are exposed unchanged.</td></tr>
+          <tr><td>WebGPU</td><td><span class="pill pill-no">Not yet</span></td><td>Not covered by the launcher layer.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Locale, time &amp; geolocation</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Surface</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Timezone</td><td><span class="pill pill-yes">Yes</span></td><td>Playwright timezone override; <code>Date</code> and <code>Intl</code> agree.</td></tr>
+          <tr><td>Locale &amp; languages</td><td><span class="pill pill-yes">Yes</span></td><td>16 locales with matching timezone, <code>navigator.languages</code>, <code>Intl</code> and <code>Accept-Language</code>.</td></tr>
+          <tr><td>Geolocation</td><td><span class="pill pill-partial">Partial</span></td><td>Applied when the profile fingerprint defines <code>geolocation</code>; not automatic from the IP or exposed as a constructor argument yet.</td></tr>
+          <tr><td>Automatic GeoIP from proxy</td><td><span class="pill pill-no">Not yet</span></td><td>Choose <code>locale</code> and <code>timezone</code> manually to match the proxy's country.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Network, media &amp; WebRTC</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Surface</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Per-profile proxy</td><td><span class="pill pill-yes">Yes</span></td><td>HTTP, HTTPS, SOCKS5, SOCKS4. Credentials for HTTP/HTTPS proxies; Chrome does not support SOCKS5 auth.</td></tr>
+          <tr><td>WebRTC non-proxied UDP blocked</td><td><span class="pill pill-yes">Yes</span></td><td><code>--force-webrtc-ip-handling-policy=disable_non_proxied_udp</code> when a proxy is configured.</td></tr>
+          <tr><td>TLS / HTTP/2 fingerprint</td><td><span class="pill pill-yes">Yes</span></td><td>Genuine Chrome network stack.</td></tr>
+          <tr><td>Media devices</td><td><span class="pill pill-yes">Yes</span></td><td><code>enumerateDevices()</code> returns stable fake devices and IDs.</td></tr>
+          <tr><td>WebRTC candidate filtering</td><td><span class="pill pill-partial">Partial</span></td><td>Non-proxied UDP is blocked with a proxy; full candidate control needs native patches.</td></tr>
+          <tr><td>TCP/IP stack matching the claimed OS</td><td><span class="pill pill-partial">Partial</span></td><td>Traffic leaves through your host OS network stack.</td></tr>
+          <tr><td>HTTP/3 over proxied UDP</td><td><span class="pill pill-no">Not yet</span></td><td>Requires UDP-capable proxying at the engine/proxy layer.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Automation, profiles &amp; verification</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Surface</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Sync &amp; async Python API</td><td><span class="pill pill-yes">Yes</span></td><td><code>CraxLynx</code> and <code>AsyncCraxLynx</code> on Playwright Python. Real Playwright <code>Page</code> objects.</td></tr>
+          <tr><td>Isolated profiles</td><td><span class="pill pill-yes">Yes</span></td><td>Ephemeral per launch, persistent with <code>persist=True</code>, or named profiles reused across sessions.</td></tr>
+          <tr><td>Deterministic seeds</td><td><span class="pill pill-yes">Yes</span></td><td>The same seed reproduces the same identity.</td></tr>
+          <tr><td>Verification lab &amp; CLI check</td><td><span class="pill pill-yes">Yes</span></td><td>41 checks against the live browser; headless report with exit code 2 on failures.</td></tr>
+          <tr><td>Local dashboard</td><td><span class="pill pill-yes">Yes</span></td><td><code>127.0.0.1:4310</code>: create, edit, launch, verify and delete profiles.</td></tr>
+          <tr><td>Web Workers</td><td><span class="pill pill-partial">Partial</span></td><td>Worker network headers use the overridden UA; JavaScript patches do not run inside workers.</td></tr>
+          <tr><td>Popup first request</td><td><span class="pill pill-partial">Partial</span></td><td>A <code>window.open</code> popup can issue its first request before CDP attaches; its DOM still receives the init script.</td></tr>
+          <tr><td>CDP automation detection</td><td><span class="pill pill-partial">Partial</span></td><td>Playwright still drives the browser over CDP; advanced anti-bot vendors may detect it.</td></tr>
+          <tr><td>CAPTCHA solving</td><td><span class="pill pill-no">Not a goal</span></td><td>Out of scope for the open-source core.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Tests &amp; tooling</h2>
+    <ul>
+      <li>22 automated tests: 15 unit tests + 7 integration tests against real Chrome in headless mode (Windows, macOS and Linux identities, headers, canvas/audio, cookies, lab, sync and async APIs).</li>
+      <li>CI on Windows and Linux for Python 3.10, 3.12 and 3.13, plus sdist/wheel build checks.</li>
+      <li>Every surface marked <span class="pill pill-yes">Yes</span> is checked by the <a href="fingerprint.html">Verification Lab</a>.</li>
+    </ul>
+
+    <nav class="doc-next">
+      <a href="stealth.html"><span>← Previous</span>Stealth Overview</a>
+      <a class="right" href="fingerprint.html"><span>Next</span>Verification Lab →</a>
+    </nav>
+  </article>
+</div>
+
+<footer class="footer">
+  <div class="wrap"><small style="color:#6f789c">© 2026 CraxLynx contributors · MIT License · Not affiliated with Google, Chromium, Mozilla or Firefox.</small></div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

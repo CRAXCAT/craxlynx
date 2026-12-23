@@ -1,4 +1,4 @@
-"""Interfaz de línea de comandos de Proteus (100 % Python)."""
+"""Interfaz de línea de comandos de CraxLynx (100 % Python)."""
 
 from __future__ import annotations
 
@@ -148,17 +148,17 @@ def _wait_for_close(run: Any) -> None:
 # ------------------------------------------------------------------ parser
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="proteus",
+        prog="craxlynx",
         description=f"◈ {APP_NAME} · navegador anti-detección para Playwright (Python)",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "EJEMPLOS\n"
-            "  proteus profile create tienda-es --os=windows --locale=es-ES --proxy=http://user:pass@1.2.3.4:8080\n"
-            "  proteus launch tienda-es --url=https://example.com\n"
-            "  proteus lab tienda-es\n"
-            "  proteus check tienda-es\n"
-            "  proteus run tienda-es examples/scrape_demo.py --headless\n"
-            "  proteus dashboard\n"
+            "  craxlynx profile create tienda-es --os=windows --locale=es-ES --proxy=http://user:pass@1.2.3.4:8080\n"
+            "  craxlynx launch tienda-es --url=https://example.com\n"
+            "  craxlynx lab tienda-es\n"
+            "  craxlynx check tienda-es\n"
+            "  craxlynx run tienda-es examples/scrape_demo.py --headless\n"
+            "  craxlynx dashboard\n"
         ),
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
@@ -229,7 +229,7 @@ def build_parser() -> argparse.ArgumentParser:
 def _cmd_profile(args: argparse.Namespace) -> int:
     sub = args.profile_command
     if not sub:
-        print("Uso: proteus profile {create|list|show|update|delete} …")
+        print("Uso: craxlynx profile {create|list|show|update|delete} …")
         print("  create <nombre> [--os=windows|macos|linux] [--locale=es-ES] [--timezone=Europe/Madrid]")
         print("                  [--proxy=http://user:pass@host:port] [--seed=texto] [--notes=texto]")
         return 0
@@ -248,14 +248,14 @@ def _cmd_profile(args: argparse.Namespace) -> int:
         _print_summary(profile)
         print("")
         pid = profile["id"]
-        print("  Laboratorio:  " + cyan(f"proteus lab {pid}"))
-        print("  Automatizar:  " + cyan(f"proteus run {pid} examples/scrape_demo.py --headless"))
+        print("  Laboratorio:  " + cyan(f"craxlynx lab {pid}"))
+        print("  Automatizar:  " + cyan(f"craxlynx run {pid} examples/scrape_demo.py --headless"))
         return 0
 
     if sub == "list":
         profiles = list_profiles()
         if not profiles:
-            print("No hay perfiles todavía. Crea uno con: proteus profile create <nombre>")
+            print("No hay perfiles todavía. Crea uno con: craxlynx profile create <nombre>")
             return 0
         rows = []
         for p in profiles:
@@ -372,7 +372,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     print("")
 
     try:
-        module_name = f"proteus_user_script_{os.getpid()}_{int(time.time() * 1000)}"
+        module_name = f"craxlynx_user_script_{os.getpid()}_{int(time.time() * 1000)}"
         spec = importlib.util.spec_from_file_location(module_name, str(script_path))
         if spec is None or spec.loader is None:
             raise UsageError(f"No se pudo cargar el script: {script_path}")
@@ -411,7 +411,7 @@ def _cmd_dashboard(args: argparse.Namespace) -> int:
     try:
         dashboard = start_dashboard(port=port)
     except OSError as exc:
-        raise UsageError(f"El puerto {port} está ocupado. Prueba con otro: proteus dashboard --port={port + 1}") from exc
+        raise UsageError(f"El puerto {port} está ocupado. Prueba con otro: craxlynx dashboard --port={port + 1}") from exc
     print(f"{violet('◈')} {APP_NAME} dashboard: {cyan(dashboard.url)}")
     print(dim("Pulsa Ctrl+C para detener el servidor."))
     if not args.no_open:
@@ -471,11 +471,11 @@ def _main(argv: Optional[Sequence[str]]) -> int:
         return _cmd_dashboard(args)
     if command == "info":
         return _cmd_info()
-    raise UsageError(f'Comando desconocido: "{command}". Ejecuta "proteus --help".')
+    raise UsageError(f'Comando desconocido: "{command}". Ejecuta "craxlynx --help".')
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    """Punto de entrada de la CLI (console script ``proteus``)."""
+    """Punto de entrada de la CLI (console script ``craxlynx``)."""
     _configure_stdio()
     try:
         return _main(argv)
@@ -490,7 +490,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 130
     except Exception as exc:  # noqa: BLE001
         print(f"{red('✗ Error:')} {exc}", file=sys.stderr)
-        if os.environ.get("PROTEUS_DEBUG"):
+        if os.environ.get("CRAXLYNX_DEBUG"):
             traceback.print_exc()
         return 1
 

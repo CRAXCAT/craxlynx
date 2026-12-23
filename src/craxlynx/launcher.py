@@ -98,7 +98,7 @@ def build_launch_options(
         "color_scheme": "light",
         "accept_downloads": True,
         # Playwright añade --no-sandbox por defecto; con Chrome de marca eso muestra un infobar.
-        "chromium_sandbox": os.environ.get("PROTEUS_NO_SANDBOX") != "1",
+        "chromium_sandbox": os.environ.get("CRAXLYNX_NO_SANDBOX") != "1",
         "timeout": timeout_ms,
     }
     if profile.get("proxy"):

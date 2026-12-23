@@ -3,7 +3,7 @@ name: Publish to PyPI
 # Publica en PyPI cuando se crea una Release en GitHub (o a mano desde Actions).
 # Requiere configurar una vez el "Trusted Publisher" en PyPI:
 #   https://pypi.org/manage/account/publishing/
-#   Proyecto: proteus-browser · Propietario: CRAXCAT · Repositorio: proteus-browser
+#   Proyecto: craxlynx · Propietario: CRAXCAT · Repositorio: craxlynx
 #   Workflow: publish-python.yml · Entorno: pypi
 # No hacen falta tokens ni secretos: PyPI confía en GitHub Actions vía OIDC.
 
@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/proteus-browser
+      url: https://pypi.org/p/craxlynx
     permissions:
       id-token: write
     steps:

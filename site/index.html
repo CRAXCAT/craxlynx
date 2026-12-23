@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Proteus · Anti-detect automation browser for Playwright</title>
-  <meta name="description" content="Proteus gives every Playwright launch its own isolated profile and a coherent device identity: OS, locale, timezone, screen, GPU, canvas and network headers. Open source, MIT.">
-  <meta property="og:title" content="Proteus · Anti-detect automation browser for Playwright">
+  <title>CraxLynx · Anti-detect automation browser for Playwright</title>
+  <meta name="description" content="CraxLynx gives every Playwright launch its own isolated profile and a coherent device identity: OS, locale, timezone, screen, GPU, canvas and network headers. Open source, MIT.">
+  <meta property="og:title" content="CraxLynx · Anti-detect automation browser for Playwright">
   <meta property="og:description" content="Isolated profiles, coherent fingerprints and a verification lab for Playwright. Open source. Engine-level build in progress.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -15,14 +15,14 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img src="assets/logo.svg" alt=""> Proteus</a>
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt=""> CraxLynx</a>
     <nav class="nav-links">
       <a href="index.html" class="active">Home</a>
       <a href="#features">Features</a>
       <a href="docs/index.html">Docs</a>
       <a href="#surfaces">Coverage</a>
       <a href="#roadmap">Roadmap</a>
-      <a class="nav-cta" href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="nav-cta" href="https://github.com/CRAXCAT/craxlynx" target="_blank" rel="noreferrer">GitHub ↗</a>
     </nav>
   </div>
 </header>
@@ -32,16 +32,16 @@
   <section class="hero">
     <div class="hero-inner">
       <div>
-        <span class="eyebrow"><span class="dot"></span> Open source · MIT · v0.3 · Python</span>
+        <span class="eyebrow"><span class="dot"></span> Open source · MIT · v0.4 · Python</span>
         <h1>Anti-detect automation,<br><em>built in Python.</em></h1>
         <p class="lead">
-          Proteus gives every Playwright launch its own isolated profile and a coherent device
+          CraxLynx gives every Playwright launch its own isolated profile and a coherent device
           identity — OS, locale, timezone, screen, GPU, canvas and network headers — plus a lab
           that proves it, check by check. Pure Python, sync or async.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="docs/index.html">Read the docs</a>
-          <a class="btn btn-ghost" href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/CRAXCAT/craxlynx" target="_blank" rel="noreferrer">View on GitHub ↗</a>
         </div>
         <p class="hero-note">Current engine: Chrome/Chromium with a stealth layer. Engine-level C++ builds are next on the roadmap.</p>
       </div>
@@ -131,7 +131,7 @@
         <div class="feature">
           <span class="tag">python</span>
           <h3>Python-native API</h3>
-          <p><code>with Proteus(os="windows") as browser:</code> gives you real Playwright Python pages. Sync and async, locators, downloads and expect exactly as you already do.</p>
+          <p><code>with CraxLynx(os="windows") as browser:</code> gives you real Playwright Python pages. Sync and async, locators, downloads and expect exactly as you already do.</p>
         </div>
         <div class="feature">
           <span class="tag">verify</span>
@@ -159,30 +159,30 @@
         </div>
 
         <div class="code-pane" data-pane="python">
-<pre><code><span class="tok-k">from</span> proteus.sync_api <span class="tok-k">import</span> Proteus
+<pre><code><span class="tok-k">from</span> craxlynx.sync_api <span class="tok-k">import</span> CraxLynx
 
-<span class="tok-k">with</span> <span class="tok-f">Proteus</span>(os=<span class="tok-s">"windows"</span>, locale=<span class="tok-s">"es-ES"</span>) <span class="tok-k">as</span> browser:
+<span class="tok-k">with</span> <span class="tok-f">CraxLynx</span>(os=<span class="tok-s">"windows"</span>, locale=<span class="tok-s">"es-ES"</span>) <span class="tok-k">as</span> browser:
     page = browser.<span class="tok-f">new_page</span>()
     page.<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
     <span class="tok-f">print</span>(page.<span class="tok-f">title</span>())</code></pre>
         </div>
 
         <div class="code-pane" data-pane="cli">
-<pre><code><span class="tok-c"># Package + CLI (the `proteus` command is installed with pip)</span>
-pip install proteus-browser
+<pre><code><span class="tok-c"># Package + CLI (the `craxlynx` command is installed with pip)</span>
+pip install craxlynx
 
-proteus profile create tienda-es --os=windows --locale=es-ES
-proteus lab tienda-es
-proteus check tienda-es --json
-proteus dashboard        <span class="tok-c"># → http://127.0.0.1:4310</span></code></pre>
+craxlynx profile create tienda-es --os=windows --locale=es-ES
+craxlynx lab tienda-es
+craxlynx check tienda-es --json
+craxlynx dashboard        <span class="tok-c"># → http://127.0.0.1:4310</span></code></pre>
         </div>
 
         <div class="code-pane" data-pane="source">
-<pre><code>git clone https://github.com/CRAXCAT/proteus-browser.git
-cd proteus-browser
+<pre><code>git clone https://github.com/CRAXCAT/craxlynx.git
+cd craxlynx
 pip install -e .
 python -m unittest discover -s tests -v   <span class="tok-c"># 22 tests</span>
-proteus dashboard                         <span class="tok-c"># → http://127.0.0.1:4310</span></code></pre>
+craxlynx dashboard                         <span class="tok-c"># → http://127.0.0.1:4310</span></code></pre>
         </div>
       </div>
     </div>
@@ -235,15 +235,15 @@ proteus dashboard                         <span class="tok-c"># → http://127.0
           <div class="num">PHASE 01</div>
           <div>
             <h3>Python launcher &amp; stealth layer</h3>
-            <p>Pure-Python package with sync <code>Proteus</code> and async <code>AsyncProteus</code>: persistent or ephemeral profiles, seeded fingerprints for 3 OS identities, per-profile proxies, canvas/audio noise, verification lab, local dashboard and 22 automated tests.</p>
+            <p>Pure-Python package with sync <code>CraxLynx</code> and async <code>AsyncCraxLynx</code>: persistent or ephemeral profiles, seeded fingerprints for 3 OS identities, per-profile proxies, canvas/audio noise, verification lab, local dashboard and 22 automated tests.</p>
           </div>
-          <span class="pill pill-yes">Done · v0.3</span>
+          <span class="pill pill-yes">Done · v0.4</span>
         </div>
         <div class="phase">
           <div class="num">PHASE 02</div>
           <div>
             <h3>Distribution</h3>
-            <p>Documentation site live on GitHub Pages, CI on Windows and Linux (Python 3.10–3.13), wheel/sdist build and a PyPI Trusted Publishing workflow ready to ship <code>pip install proteus-browser</code>.</p>
+            <p>Documentation site live on GitHub Pages, CI on Windows and Linux (Python 3.10–3.13), wheel/sdist build and a PyPI Trusted Publishing workflow ready to ship <code>pip install craxlynx</code>.</p>
           </div>
           <span class="pill pill-partial">In progress</span>
         </div>
@@ -278,7 +278,7 @@ proteus dashboard                         <span class="tok-c"># → http://127.0
         <a class="card" href="docs/index.html" style="color:inherit;text-decoration:none">
           <div class="ico">◈</div>
           <h3>Introduction</h3>
-          <p>What Proteus is, how the layers fit together and what “engine-level” means for this project.</p>
+          <p>What CraxLynx is, how the layers fit together and what “engine-level” means for this project.</p>
         </a>
         <a class="card" href="docs/installation.html" style="color:inherit;text-decoration:none">
           <div class="ico">↓</div>
@@ -288,7 +288,7 @@ proteus dashboard                         <span class="tok-c"># → http://127.0
         <a class="card" href="docs/usage.html" style="color:inherit;text-decoration:none">
           <div class="ico">▶</div>
           <h3>Usage</h3>
-          <p>CLI commands, the JavaScript API, automation scripts, proxies and the dashboard.</p>
+          <p>The sync and async Python API, ephemeral and persistent profiles, CLI commands, proxies and the dashboard.</p>
         </a>
       </div>
     </div>
@@ -300,13 +300,13 @@ proteus dashboard                         <span class="tok-c"># → http://127.0
       <div class="cta-band">
         <div>
           <h2>Free and open source.<br>Bring your own Playwright.</h2>
-          <p>Proteus is MIT-licensed and runs locally. Install it, create a profile and open the lab to see exactly what a site sees.</p>
+          <p>CraxLynx is MIT-licensed and runs locally. Install it, create a profile and open the lab to see exactly what a site sees.</p>
         </div>
         <div class="code-card">
 <pre><code><span class="tok-c"># Try it in under a minute</span>
-pip install proteus-browser
-proteus profile create demo --os=windows --locale=es-ES
-proteus check demo</code></pre>
+pip install craxlynx
+craxlynx profile create demo --os=windows --locale=es-ES
+craxlynx check demo</code></pre>
         </div>
       </div>
     </div>
@@ -316,9 +316,9 @@ proteus check demo</code></pre>
 <footer class="footer">
   <div class="wrap footer-inner">
     <div>
-      <a class="brand" href="index.html"><img src="assets/logo.svg" alt=""> Proteus</a>
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt=""> CraxLynx</a>
       <small>
-        Proteus is an independent open-source project, not affiliated with Google, Chromium, Mozilla or Firefox.
+        CraxLynx is an independent open-source project, not affiliated with Google, Chromium, Mozilla or Firefox.
         Use it only with accounts and sites you are authorised to automate, and follow their terms and applicable law.
       </small>
     </div>
@@ -326,12 +326,14 @@ proteus check demo</code></pre>
       <a href="docs/index.html">Docs</a>
       <a href="docs/installation.html">Installation</a>
       <a href="docs/usage.html">Usage</a>
-      <a href="docs/fingerprint.html">Fingerprint</a>
+      <a href="docs/stealth.html">Stealth Overview</a>
+      <a href="docs/features.html">Features List</a>
+      <a href="docs/fingerprint.html">Verification Lab</a>
       <a href="docs/roadmap.html">Roadmap</a>
-      <a href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a href="https://github.com/CRAXCAT/craxlynx" target="_blank" rel="noreferrer">GitHub ↗</a>
     </div>
   </div>
-  <div class="wrap"><small style="display:block;margin-top:22px;color:#6f789c">© 2026 Proteus contributors · MIT License</small></div>
+  <div class="wrap"><small style="display:block;margin-top:22px;color:#6f789c">© 2026 CraxLynx contributors · MIT License</small></div>
 </footer>
 
 <script src="assets/site.js"></script>

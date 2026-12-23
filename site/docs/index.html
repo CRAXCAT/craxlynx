@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Introduction · Proteus Docs</title>
-  <meta name="description" content="What Proteus is, how the Python API, profiles, fingerprint engine and verification lab fit together.">
+  <title>Introduction · CraxLynx Docs</title>
+  <meta name="description" content="CraxLynx is a free and open source anti-detect browser for Python and Playwright: isolated profiles, coherent fingerprints, proxies and a verification lab.">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -12,109 +12,213 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""> Proteus</a>
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""> CraxLynx <span class="docs-pill">Docs</span></a>
     <nav class="nav-links">
       <a href="../index.html">Home</a>
-      <a href="../index.html#features">Features</a>
       <a href="index.html" class="active">Docs</a>
-      <a href="../index.html#surfaces">Coverage</a>
+      <a href="../index.html#features">Features</a>
       <a href="../index.html#roadmap">Roadmap</a>
-      <a class="nav-cta" href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="nav-cta" href="https://github.com/CRAXCAT/craxlynx" target="_blank" rel="noreferrer">GitHub ↗</a>
     </nav>
   </div>
 </header>
 
 <div class="docs-layout">
   <aside class="sidebar">
-    <span class="group">Documentation</span>
+    <span class="group">GETTING STARTED</span>
     <a href="index.html" class="active">Introduction</a>
     <a href="installation.html">Installation</a>
+    <span class="group">PYTHON INTERFACE</span>
     <a href="usage.html">Usage</a>
-    <a href="fingerprint.html">Fingerprint &amp; verification</a>
+    <span class="group">UNDER THE HOOD</span>
+    <a href="stealth.html">Stealth Overview</a>
+    <a href="features.html">Features List</a>
+    <a href="fingerprint.html">Verification Lab</a>
+    <span class="group">PROJECT</span>
     <a href="roadmap.html">Roadmap</a>
     <div class="sep"></div>
     <a href="../index.html">← Back to site</a>
-    <a href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
+    <a href="https://github.com/CRAXCAT/craxlynx/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Developer guide ↗</a>
+    <a href="https://github.com/CRAXCAT/craxlynx" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
   </aside>
 
   <article class="doc">
     <h1>Introduction</h1>
-    <p class="doc-lead">
-      Proteus is an open-source anti-detect browser for automation, written in Python: it gives every
-      Playwright launch its own isolated profile and a coherent device identity, and ships a lab to verify it.
+
+    <div class="intro-hero">
+      <img src="../assets/logo.svg" alt="CraxLynx logo">
+      <div class="intro-brand">CraxLynx</div>
+      <p class="intro-tag">A free and open source anti-detect browser for Python and Playwright: one isolated, coherent device identity per launch.</p>
+      <p class="intro-sub">v0.4 · Beta · Python 3.9+ · Chromium engine with a stealth layer</p>
+    </div>
+
+    <p>
+      <strong>CraxLynx</strong> gives every Playwright launch a new, realistic device identity and its own
+      isolated profile. OS, user agent, Client Hints, locale, timezone, screen, hardware, GPU, canvas,
+      audio and network headers are generated together from a seed — so they agree with each other —
+      instead of being random values that contradict one another.
+    </p>
+    <p>
+      It runs your existing <a href="https://playwright.dev/python/" target="_blank" rel="noreferrer">Playwright Python</a>
+      code, synchronously or asynchronously, and stays on your machine: no SaaS account, no cloud
+      dashboard, no telemetry.
     </p>
 
-    <h2>What it is</h2>
-    <p>
-      Anti-detect browsers such as the commercial “multi-account” suites let you run many isolated
-      browser profiles, each looking like a different, consistent real device. Proteus brings that
-      model to Playwright Python, fully local, pure Python and MIT-licensed.
-    </p>
-    <p>It is built in two layers:</p>
-    <ul>
-      <li><strong>Launcher layer (available today).</strong> A pure-Python package with sync and async APIs, a CLI and a local dashboard that launch Chrome/Chromium/Edge through Playwright Python with persistent profiles, proxies and a stealth layer made of Playwright context options, CDP overrides and an init script.</li>
-      <li><strong>Engine layer (planned).</strong> A patched Chromium compiled from source where the same values are set in C++ inside the engine. This removes the gaps of any JavaScript layer: fonts, workers, popups and header/JS timing mismatches.</li>
-    </ul>
+    <div class="code-card">
+<pre><code><span class="tok-k">from</span> craxlynx.sync_api <span class="tok-k">import</span> CraxLynx
+
+<span class="tok-k">with</span> <span class="tok-f">CraxLynx</span>(os=<span class="tok-s">"windows"</span>, locale=<span class="tok-s">"es-ES"</span>) <span class="tok-k">as</span> browser:
+    page = browser.<span class="tok-f">new_page</span>()
+    page.<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
+    <span class="tok-f">print</span>(page.<span class="tok-f">title</span>())</code></pre>
+    </div>
 
     <div class="callout">
       <div>◈</div>
-      <div><strong>Be honest about the status.</strong> Today Proteus hides a large set of JavaScript and network signals, but it is not an engine-level fork yet. The <a href="fingerprint.html">Fingerprint &amp; verification</a> page lists exactly what is covered and what is not.</div>
+      <div><strong>Two layers, one roadmap.</strong> Today CraxLynx is a <em>launcher layer</em>: it drives your installed Chrome/Chromium/Edge through Playwright Python and applies the identity with context options, CDP and an init script. The <em>engine layer</em> — a patched Chromium compiled in C++ where those values are native — is the next phase. See <a href="roadmap.html">Roadmap</a> and the honest <a href="features.html">Features List</a>.</div>
     </div>
 
-    <h2>How a launch works</h2>
-    <ol>
-      <li><strong>Profile.</strong> A JSON file plus a private <code>user-data</code> directory hold cookies, storage and cache.</li>
-      <li><strong>Fingerprint.</strong> A deterministic generator derives OS identity, UA, Client Hints, locale, timezone, screen, hardware, GPU, canvas and audio seeds from the profile seed.</li>
-      <li><strong>Launch.</strong> Playwright Python starts a persistent context with the matching locale, timezone, viewport, screen, device scale factor and proxy.</li>
-      <li><strong>Native headers.</strong> A CDP session applies <code>Network.setUserAgentOverride</code> before navigation, so <code>Sec-CH-UA*</code>, <code>Accept-Language</code> and <code>navigator.platform</code> are set natively.</li>
-      <li><strong>Stealth script.</strong> <code>add_init_script</code> runs in every frame before page scripts and fills the remaining surfaces: WebGL, screen/outer window, plugins, canvas and audio noise, media devices, permissions.</li>
-      <li><strong>Verification.</strong> The built-in lab compares what the browser exposes against the profile — in a real window or headless in CI.</li>
-    </ol>
+    <hr>
 
-    <h2>Try it in 30 seconds</h2>
-    <div class="code-card">
-<pre><code><span class="tok-c"># Python (pip install proteus-browser, or pip install -e . from the repo)</span>
-<span class="tok-k">from</span> proteus.sync_api <span class="tok-k">import</span> Proteus
-
-<span class="tok-k">with</span> <span class="tok-f">Proteus</span>(os=<span class="tok-s">"windows"</span>, locale=<span class="tok-s">"es-ES"</span>) <span class="tok-k">as</span> browser:
-    page = browser.<span class="tok-f">new_page</span>()
-    page.<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
-    <span class="tok-f">print</span>(page.<span class="tok-f">title</span>())
-
-<span class="tok-c"># Or with the CLI</span>
-proteus profile create demo --os=windows --locale=es-ES
-proteus check demo</code></pre>
-    </div>
-    <p>
-      The <code>check</code> command launches the profile headless, serves the lab on a local port,
-      waits for the browser to run every check and prints a report. Exit code is <code>2</code> when
-      any check fails.
-    </p>
-
-    <h2>Design principles</h2>
-    <ul>
-      <li><strong>Local first.</strong> Profiles never leave your machine; the dashboard only listens on <code>127.0.0.1</code>.</li>
-      <li><strong>Coherence over randomness.</strong> A random value is easy; a set of values that agree with each other (UA ↔ Client Hints ↔ platform ↔ GPU ↔ screen) is what survives scrutiny.</li>
-      <li><strong>Deterministic.</strong> The same seed always produces the same identity, so a profile keeps its fingerprint across sessions.</li>
-      <li><strong>Verifiable.</strong> Every claim should be reproducible with <code>proteus check</code>.</li>
-      <li><strong>Python-native.</strong> No Node.js, no external services. <code>pip install</code> and Playwright Python are all you need.</li>
-      <li><strong>No false promises.</strong> No CAPTCHA solving, no “100 % undetectable” marketing. Advanced anti-bot vendors may still detect Playwright/CDP.</li>
+    <h2>Features</h2>
+    <ul class="feature-list">
+      <li>
+        <strong>Python-native, sync and async</strong>
+        <ul>
+          <li><code>CraxLynx</code> and <code>AsyncCraxLynx</code> on top of Playwright Python — no Node.js required.</li>
+          <li>Works with your existing Playwright code: locators, <code>expect</code>, downloads, multiple pages.</li>
+          <li>Ephemeral profiles (new identity per launch, auto-cleaned), persistent profiles and reuse of named profiles.</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Coherent identities, generated from a seed</strong>
+        <ul>
+          <li>Windows, macOS (Apple Silicon or Intel) and Linux identities, even on a different host OS.</li>
+          <li>User agent, Grease + Chrome + Chromium Client Hints, <code>navigator.platform</code>, languages, timezone and locale.</li>
+          <li>Screen, available area, viewport, outer window, colour depth and device pixel ratio.</li>
+          <li>Hardware concurrency, device memory, WebGL vendor/renderer and media devices.</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Anti graphical fingerprinting</strong>
+        <ul>
+          <li>WebGL vendor and renderer masked and unmasked, per OS and GPU template.</li>
+          <li>Deterministic canvas noise: ±1 on a few pixels, bound to the content hash, stable inside the profile.</li>
+          <li>Deterministic audio noise on <code>AudioBuffer</code> and <code>AnalyserNode</code> reads.</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Network &amp; proxies</strong>
+        <ul>
+          <li>Per-profile HTTP, HTTPS, SOCKS5 or SOCKS4 proxy, with credentials for HTTP proxies.</li>
+          <li>WebRTC stopped from leaking your real IP while a proxy is active.</li>
+          <li>Real Chromium TLS/HTTP2 stack; locale and timezone chosen by you to match the proxy's country.</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Verification built in</strong>
+        <ul>
+          <li>41-check lab that compares live JS, Client Hints, navigation headers, screen, WebGL, canvas and audio against the profile.</li>
+          <li><code>craxlynx lab</code>, <code>craxlynx check</code> (headless, exit code 2 on failures) and one-click <em>Verificar</em> in the dashboard.</li>
+          <li>22 automated tests (unit + integration with real Chrome, sync + async) and CI on Windows and Linux.</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Quality of life</strong>
+        <ul>
+          <li>CLI (<code>craxlynx</code>) and a local dashboard on <code>127.0.0.1:4310</code> to create, edit, launch and verify profiles.</li>
+          <li>Profile data stays local: <code>~/.craxlynx</code> when installed, <code>./data</code> in the repository.</li>
+          <li>Deterministic seeds, so the same identity can be reproduced on demand.</li>
+        </ul>
+      </li>
     </ul>
 
-    <div class="callout warn">
-      <div>⚖</div>
-      <div>Use Proteus only with accounts and sites you are authorised to automate, respecting their terms of service and applicable privacy and data-protection law.</div>
+    <p>See the <a href="features.html">full features list</a> for the status of every surface.</p>
+
+    <hr>
+
+    <h2>Launcher layer or engine layer?</h2>
+    <p>
+      Both use the same Python API and the same fingerprint model. The difference is where the identity
+      is applied — and therefore which surfaces can be covered.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Launcher layer (today)</th><th>Engine layer (planned)</th></tr></thead>
+        <tbody>
+          <tr><td>Engine</td><td>Installed Google Chrome / Chromium / Edge</td><td>Patched Chromium compiled from source</td></tr>
+          <tr><td>Where values are set</td><td>Playwright context + CDP + init script</td><td>C++ inside the browser and network stack</td></tr>
+          <tr><td>Automation protocol</td><td>CDP, as stock Playwright Python uses it</td><td>CDP, unchanged for Playwright compatibility</td></tr>
+          <tr><td>Identity, Client Hints, screen, WebGL, canvas, audio</td><td>Covered (JavaScript + network layer)</td><td>Native, including workers and popups</td></tr>
+          <tr><td>Fonts, speech voices, codecs</td><td>Not yet — host values remain visible</td><td>Bundled per-OS fonts and controlled lists</td></tr>
+          <tr><td>Platforms</td><td>Windows, macOS, Linux (host OS)</td><td>Windows, Linux (build targets)</td></tr>
+          <tr><td>Maturity</td><td>Beta, tested</td><td>Planned</td></tr>
+          <tr><td>Package</td><td><code>craxlynx</code> on PyPI</td><td>Same launcher, <code>executable_path</code> pointed at the build</td></tr>
+        </tbody>
+      </table>
     </div>
+    <p>
+      <strong>Use the launcher layer</strong> today for automation, QA, multi-account work you are
+      authorised to run and privacy-focused browsing. <strong>The engine layer</strong> is what closes the
+      gaps in fonts, workers and popups; the Python API will not change when it arrives.
+    </p>
+
+    <h2>Design and implementation</h2>
+    <p>CraxLynx is built around four principles:</p>
+    <ol>
+      <li><strong>Local and private.</strong> Profiles, cookies and fingerprints never leave your machine. The dashboard only listens on localhost.</li>
+      <li><strong>Coherent over random.</strong> A value is easy to fake; a set of values that agree with each other (UA ↔ Client Hints ↔ platform ↔ GPU ↔ screen ↔ timezone) is what survives scrutiny.</li>
+      <li><strong>Deterministic and verifiable.</strong> The same seed always yields the same identity, and every claim can be reproduced with <code>craxlynx check</code>.</li>
+      <li><strong>Honest.</strong> No CAPTCHA solving and no “100 % undetectable” marketing. Advanced anti-bot systems may still detect Playwright/CDP; the <a href="fingerprint.html">Verification Lab</a> shows exactly what a page can see.</li>
+    </ol>
+
+    <h3>Why Chromium?</h3>
+    <p>
+      Playwright Python drives Chromium through CDP, the best-known and best-tested automation path, and
+      Chrome is the browser most users already have installed. That makes the launcher layer reliable on
+      every desktop OS. A native engine build is planned on Chromium first; Firefox/Juggler is not on the
+      roadmap right now.
+    </p>
+
+    <h3>Is CraxLynx open source?</h3>
+    <p>
+      Yes. The launcher, fingerprint generator, stealth layer, lab, dashboard and documentation are
+      licensed under the MIT License. The source is in
+      <a href="https://github.com/CRAXCAT/craxlynx" target="_blank" rel="noreferrer">CRAXCAT/craxlynx</a>.
+      When the engine layer arrives, the Chromium patches will follow Chromium's BSD license.
+    </p>
+
+    <h3>Does it work with my existing Playwright code?</h3>
+    <p>
+      Yes. <code>browser.new_page()</code> returns a standard Playwright <code>Page</code>, and
+      <code>browser.context</code> is the standard <code>BrowserContext</code>. If you prefer, skip the
+      wrapper and call <code>launch_profile(...)</code> directly.
+    </p>
+
+    <h3>Can I use my own Chromium build?</h3>
+    <p>
+      Yes. Point <code>CraxLynx(executable_path="...")</code> or the <code>CRAXLYNX_BROWSER_PATH</code>
+      environment variable at any Chromium executable. The repository includes a build guide
+      (<code>docs/CHROMIUM.md</code>) with the Chromium source locations for each patch.
+    </p>
+
+    <h3>Is CraxLynx undetectable?</h3>
+    <p>
+      No — and any project claiming to be “100 % undetectable” should be treated with suspicion. CraxLynx
+      removes many JavaScript and network inconsistencies and gives you a lab to measure the result, but
+      Playwright still drives the browser over CDP and advanced anti-bot vendors may detect that. It is
+      not a CAPTCHA-solving service.
+    </p>
 
     <nav class="doc-next">
-      <span></span>
-      <a class="right" href="installation.html"><span>Next</span>Installation →</a>
+      <a href="installation.html"><span>Next</span>Installation →</a>
+      <a class="right" href="stealth.html"><span>Then</span>Stealth Overview →</a>
     </nav>
   </article>
 </div>
 
 <footer class="footer">
-  <div class="wrap"><small style="color:#6f789c">© 2026 Proteus contributors · MIT License · Not affiliated with Google, Chromium, Mozilla or Firefox.</small></div>
+  <div class="wrap"><small style="color:#6f789c">© 2026 CraxLynx contributors · MIT License · Not affiliated with Google, Chromium, Mozilla or Firefox.</small></div>
 </footer>
 <script src="../assets/site.js"></script>
 </body>

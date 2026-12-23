@@ -1,4 +1,4 @@
-"""Rutas, puertos y variables de entorno de Proteus."""
+"""Rutas, puertos y variables de entorno de CraxLynx."""
 
 from __future__ import annotations
 
@@ -6,8 +6,8 @@ import os
 from pathlib import Path
 from typing import Optional
 
-APP_NAME = "Proteus"
-VERSION = "0.3.0"
+APP_NAME = "CraxLynx"
+VERSION = "0.4.0"
 ROOT_DIR = Path(__file__).resolve().parents[2]
 PACKAGE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = PACKAGE_DIR / "server" / "static"
@@ -24,18 +24,18 @@ def data_dir(data_root: Optional[os.PathLike | str] = None) -> Path:
     """Directorio de datos (perfiles y user-data).
 
     - ``data_root`` explícito tiene prioridad (lo usa la API para perfiles efímeros).
-    - Variable de entorno ``PROTEUS_DATA_DIR``.
+    - Variable de entorno ``CRAXLYNX_DATA_DIR``.
     - Ejecutando desde el repositorio: ``<repo>/data``.
-    - Instalado como paquete: ``~/.proteus``.
+    - Instalado como paquete: ``~/.craxlynx``.
     """
     if data_root is not None:
         return Path(data_root).expanduser().resolve()
-    env = os.environ.get("PROTEUS_DATA_DIR")
+    env = os.environ.get("CRAXLYNX_DATA_DIR")
     if env:
         return Path(env).expanduser().resolve()
     if _is_repo_checkout():
         return ROOT_DIR / "data"
-    return Path.home() / ".proteus"
+    return Path.home() / ".craxlynx"
 
 
 def profiles_dir(data_root: Optional[os.PathLike | str] = None) -> Path:
@@ -43,7 +43,7 @@ def profiles_dir(data_root: Optional[os.PathLike | str] = None) -> Path:
 
 
 def dashboard_port() -> int:
-    raw = os.environ.get("PROTEUS_PORT")
+    raw = os.environ.get("CRAXLYNX_PORT")
     try:
         port = int(raw) if raw else DEFAULT_DASHBOARD_PORT
     except ValueError:

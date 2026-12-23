@@ -1,4 +1,4 @@
-/* Proteus site · interacciones mínimas sin dependencias */
+/* CraxLynx site · interacciones mínimas sin dependencias */
 (() => {
   'use strict';
 

@@ -1,4 +1,4 @@
-"""Dashboard local de Proteus: API HTTP + UI estática + laboratorio (/lab). Solo escucha en localhost."""
+"""Dashboard local de CraxLynx: API HTTP + UI estática + laboratorio (/lab). Solo escucha en localhost."""
 
 from __future__ import annotations
 
@@ -75,8 +75,8 @@ def _browser_status() -> dict:
 
 
 def _launch_detached(profile_id: str, url: str, headless: bool) -> None:
-    """Lanza `python -m proteus launch <id> --url=...` en un proceso independiente."""
-    command = [sys.executable, "-m", "proteus", "launch", profile_id, f"--url={url}"]
+    """Lanza `python -m craxlynx launch <id> --url=...` en un proceso independiente."""
+    command = [sys.executable, "-m", "craxlynx", "launch", profile_id, f"--url={url}"]
     if headless:
         command.append("--headless")
 
@@ -108,17 +108,17 @@ class _DashboardServer(ThreadingHTTPServer):
 
     def handle_error(self, request: Any, client_address: Any) -> None:
         # Los navegadores cierran conexiones keep-alive de golpe (ConnectionResetError,
-        # BrokenPipeError…). No son errores del servidor: se silencian salvo PROTEUS_DEBUG.
+        # BrokenPipeError…). No son errores del servidor: se silencian salvo CRAXLYNX_DEBUG.
         exc = sys.exc_info()[1]
         if isinstance(exc, (ConnectionError, TimeoutError)):
             return
-        if os.environ.get("PROTEUS_DEBUG"):
+        if os.environ.get("CRAXLYNX_DEBUG"):
             super().handle_error(request, client_address)
 
 
 class _Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
-    server_version = "Proteus"
+    server_version = "CraxLynx"
 
     # ------------------------------------------------------------------ salida
     def _send_json(self, status: int, payload: Any) -> None:
@@ -165,8 +165,8 @@ class _Handler(BaseHTTPRequestHandler):
         return data
 
     def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
-        # Silencia el log por defecto (el servidor es local); actívalo con PROTEUS_DEBUG=1.
-        if os.environ.get("PROTEUS_DEBUG"):
+        # Silencia el log por defecto (el servidor es local); actívalo con CRAXLYNX_DEBUG=1.
+        if os.environ.get("CRAXLYNX_DEBUG"):
             super().log_message(format, *args)
 
     # ------------------------------------------------------------------ método
@@ -313,7 +313,7 @@ class Dashboard:
         self.port = self._server.server_address[1]
         self.url = f"http://{host}:{self.port}"
         self._thread = threading.Thread(
-            target=self._server.serve_forever, kwargs={"poll_interval": 0.2}, daemon=True, name="proteus-dashboard"
+            target=self._server.serve_forever, kwargs={"poll_interval": 0.2}, daemon=True, name="craxlynx-dashboard"
         )
         self._thread.start()
 

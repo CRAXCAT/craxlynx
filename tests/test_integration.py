@@ -17,13 +17,13 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from proteus import config
-from proteus.async_api import AsyncProteus
-from proteus.find_browser import BrowserNotFoundError, find_browser
-from proteus.lab_check import run_lab_check
-from proteus.launcher import launch_profile
-from proteus.store import ProfileError, create_profile, delete_profile, get_profile
-from proteus.sync_api import Proteus
+from craxlynx import config
+from craxlynx.async_api import AsyncCraxLynx
+from craxlynx.find_browser import BrowserNotFoundError, find_browser
+from craxlynx.lab_check import run_lab_check
+from craxlynx.launcher import launch_profile
+from craxlynx.store import ProfileError, create_profile, delete_profile, get_profile
+from craxlynx.sync_api import CraxLynx
 
 FULL_JS = """async () => {
   const glInfo = (() => {
@@ -65,7 +65,7 @@ FULL_JS = """async () => {
     const gr = x.createLinearGradient(0, 0, 200, 50);
     gr.addColorStop(0, '#f60'); gr.addColorStop(1, '#06c');
     x.fillStyle = gr; x.fillRect(0, 0, 200, 50);
-    x.fillStyle = '#fff'; x.font = '18px sans-serif'; x.fillText('Proteus', 10, 30);
+    x.fillStyle = '#fff'; x.font = '18px sans-serif'; x.fillText('CraxLynx', 10, 30);
     return c.toDataURL();
   };
   const scene1 = scene(), scene2 = scene();
@@ -130,7 +130,7 @@ class EchoHandler(BaseHTTPRequestHandler):
             self.wfile.write(body)
             return
         EchoHandler.last_headers = headers
-        body = b"<!doctype html><html><head><title>Proteus Test</title></head><body><h1>ok</h1></body></html>"
+        body = b"<!doctype html><html><head><title>CraxLynx Test</title></head><body><h1>ok</h1></body></html>"
         self.send_response(200)
         self.send_header("content-type", "text/html; charset=utf-8")
         self.send_header("content-length", str(len(body)))
@@ -149,9 +149,9 @@ class IntegrationTests(unittest.TestCase):
         except BrowserNotFoundError as exc:
             raise unittest.SkipTest(f"No hay Chrome/Chromium instalado: {exc}")
 
-        cls._prev_data_env = os.environ.get("PROTEUS_DATA_DIR")
-        cls._tmp_data = tempfile.mkdtemp(prefix="proteus-test-data-")
-        os.environ["PROTEUS_DATA_DIR"] = cls._tmp_data
+        cls._prev_data_env = os.environ.get("CRAXLYNX_DATA_DIR")
+        cls._tmp_data = tempfile.mkdtemp(prefix="craxlynx-test-data-")
+        os.environ["CRAXLYNX_DATA_DIR"] = cls._tmp_data
 
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), EchoHandler)
         cls.base = f"http://127.0.0.1:{cls.server.server_address[1]}"
@@ -165,9 +165,9 @@ class IntegrationTests(unittest.TestCase):
             cls.server.server_close()
         finally:
             if cls._prev_data_env is None:
-                os.environ.pop("PROTEUS_DATA_DIR", None)
+                os.environ.pop("CRAXLYNX_DATA_DIR", None)
             else:
-                os.environ["PROTEUS_DATA_DIR"] = cls._prev_data_env
+                os.environ["CRAXLYNX_DATA_DIR"] = cls._prev_data_env
             for _ in range(5):
                 try:
                     shutil.rmtree(cls._tmp_data)
@@ -267,11 +267,11 @@ class IntegrationTests(unittest.TestCase):
             self.assertIs(first["webdriver"], False)
             self.assertEqual(first["screen"]["dpr"], fp["screen"]["deviceScaleFactor"])
 
-            run.page.evaluate("() => localStorage.setItem('proteus-test', 'persistente')")
+            run.page.evaluate("() => localStorage.setItem('craxlynx-test', 'persistente')")
             # Las cookies persistentes (con caducidad) sobreviven al cierre; las de sesión
             # sin expires las descarta Chrome al reiniciar, igual que en Chrome normal.
             run.context.add_cookies([{
-                "name": "proteus_cookie", "value": "ok", "url": self.base,
+                "name": "craxlynx_cookie", "value": "ok", "url": self.base,
                 "expires": time.time() + 3600,
             }])
             time.sleep(0.4)
@@ -281,12 +281,12 @@ class IntegrationTests(unittest.TestCase):
         run = launch_profile(get_profile(pid), headless=True, url=f"{self.base}/")
         try:
             second = run.page.evaluate("""() => ({
-              ls: localStorage.getItem('proteus-test'), cookie: document.cookie,
+              ls: localStorage.getItem('craxlynx-test'), cookie: document.cookie,
               webdriver: navigator.webdriver, platform: navigator.platform,
               tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
             })""")
             self.assertEqual(second["ls"], "persistente")
-            self.assertIn("proteus_cookie=ok", second["cookie"])
+            self.assertIn("craxlynx_cookie=ok", second["cookie"])
             self.assertIs(second["webdriver"], False)
             self.assertEqual(second["platform"], "MacIntel")
             self.assertEqual(second["tz"], "America/New_York")
@@ -305,7 +305,7 @@ class IntegrationTests(unittest.TestCase):
 
     # ------------------------------------------------------------------ API síncrona
     def test_sync_api_ephemeral_profile_is_removed(self):
-        with Proteus(os="macos", locale="en-US", timezone="America/New_York") as browser:
+        with CraxLynx(os="macos", locale="en-US", timezone="America/New_York") as browser:
             fp = browser.fingerprint
             self.assertTrue(browser.ephemeral)
             self.assertEqual(fp["os"], "macos")
@@ -319,7 +319,7 @@ class IntegrationTests(unittest.TestCase):
 
             page = browser.new_page()
             page.goto(self.base + "/", wait_until="domcontentloaded")
-            self.assertEqual(page.title(), "Proteus Test")
+            self.assertEqual(page.title(), "CraxLynx Test")
 
             h = EchoHandler.last_headers
             self.assertEqual(h.get("user-agent"), fp["userAgent"])
@@ -362,30 +362,30 @@ class IntegrationTests(unittest.TestCase):
         name = f"py-test-{uuid.uuid4().hex[:8]}"
         profile_id = None
         try:
-            with Proteus(os="windows", locale="es-ES", name=name, persist=True) as browser:
+            with CraxLynx(os="windows", locale="es-ES", name=name, persist=True) as browser:
                 profile_id = browser.profile["id"]
                 fp1 = browser.fingerprint
                 self.assertFalse(browser.ephemeral)
                 page = browser.new_page()
                 page.goto(self.base + "/", wait_until="domcontentloaded")
                 browser.context.add_cookies([{
-                    "name": "proteus_py", "value": "ok", "url": self.base,
+                    "name": "craxlynx_py", "value": "ok", "url": self.base,
                     "expires": time.time() + 3600,
                 }])
-                page.evaluate("() => localStorage.setItem('proteus_py', 'persistente')")
+                page.evaluate("() => localStorage.setItem('craxlynx_py', 'persistente')")
                 time.sleep(0.4)
 
             self.assertTrue((config.data_dir() / "profiles" / profile_id / "profile.json").is_file())
 
-            with Proteus(profile=profile_id) as browser2:
+            with CraxLynx(profile=profile_id) as browser2:
                 self.assertEqual(browser2.profile["id"], profile_id)
                 self.assertEqual(browser2.fingerprint["userAgent"], fp1["userAgent"])
                 self.assertEqual(browser2.fingerprint["seed"], fp1["seed"])
                 page2 = browser2.new_page()
                 page2.goto(self.base + "/", wait_until="domcontentloaded")
-                state = page2.evaluate("() => ({ ls: localStorage.getItem('proteus_py'), cookie: document.cookie, webdriver: navigator.webdriver, platform: navigator.platform })")
+                state = page2.evaluate("() => ({ ls: localStorage.getItem('craxlynx_py'), cookie: document.cookie, webdriver: navigator.webdriver, platform: navigator.platform })")
                 self.assertEqual(state["ls"], "persistente")
-                self.assertIn("proteus_py=ok", state["cookie"])
+                self.assertIn("craxlynx_py=ok", state["cookie"])
                 self.assertIs(state["webdriver"], False)
                 self.assertEqual(state["platform"], "Win32")
         finally:
@@ -397,23 +397,23 @@ class IntegrationTests(unittest.TestCase):
 
     def test_python_api_validation_errors(self):
         with self.assertRaises(ValueError):
-            Proteus(os="amiga")
+            CraxLynx(os="amiga")
         with self.assertRaises(ValueError):
-            Proteus(profile="demo", locale="es-ES")
+            CraxLynx(profile="demo", locale="es-ES")
         with self.assertRaises(ProfileError):
-            with Proteus(profile="perfil-que-no-existe-xyz"):
+            with CraxLynx(profile="perfil-que-no-existe-xyz"):
                 pass
 
     # ------------------------------------------------------------------ API asíncrona
     def test_async_api_linux_identity(self):
         async def scenario():
-            async with AsyncProteus(os="linux", locale="pt-BR") as browser:
+            async with AsyncCraxLynx(os="linux", locale="pt-BR") as browser:
                 fp = browser.fingerprint
                 self.assertEqual(fp["platform"], "Linux x86_64")
                 self.assertTrue(browser.ephemeral)
                 page = await browser.new_page()
                 await page.goto(self.base + "/", wait_until="domcontentloaded")
-                self.assertEqual(await page.title(), "Proteus Test")
+                self.assertEqual(await page.title(), "CraxLynx Test")
 
                 h = EchoHandler.last_headers
                 self.assertEqual(h.get("sec-ch-ua-platform"), '"Linux"')

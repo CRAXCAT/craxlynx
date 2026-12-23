@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Usage · Proteus Docs</title>
-  <meta name="description" content="Python API (sync and async), CLI reference, proxies, dashboard and automation scripts for Proteus.">
+  <title>Usage · CraxLynx Docs</title>
+  <meta name="description" content="Python API (sync and async), CLI reference, proxies, dashboard and automation scripts for CraxLynx.">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -12,29 +12,34 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""> Proteus</a>
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""> CraxLynx <span class="docs-pill">Docs</span></a>
     <nav class="nav-links">
       <a href="../index.html">Home</a>
-      <a href="../index.html#features">Features</a>
       <a href="index.html" class="active">Docs</a>
-      <a href="../index.html#surfaces">Coverage</a>
+      <a href="../index.html#features">Features</a>
       <a href="../index.html#roadmap">Roadmap</a>
-      <a class="nav-cta" href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="nav-cta" href="https://github.com/CRAXCAT/craxlynx" target="_blank" rel="noreferrer">GitHub ↗</a>
     </nav>
   </div>
 </header>
 
 <div class="docs-layout">
   <aside class="sidebar">
-    <span class="group">Documentation</span>
+    <span class="group">GETTING STARTED</span>
     <a href="index.html">Introduction</a>
     <a href="installation.html">Installation</a>
+    <span class="group">PYTHON INTERFACE</span>
     <a href="usage.html" class="active">Usage</a>
-    <a href="fingerprint.html">Fingerprint &amp; verification</a>
+    <span class="group">UNDER THE HOOD</span>
+    <a href="stealth.html">Stealth Overview</a>
+    <a href="features.html">Features List</a>
+    <a href="fingerprint.html">Verification Lab</a>
+    <span class="group">PROJECT</span>
     <a href="roadmap.html">Roadmap</a>
     <div class="sep"></div>
     <a href="../index.html">← Back to site</a>
-    <a href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
+    <a href="https://github.com/CRAXCAT/craxlynx/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Developer guide ↗</a>
+    <a href="https://github.com/CRAXCAT/craxlynx" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
   </aside>
 
   <article class="doc">
@@ -44,9 +49,9 @@
     <h2>Python API</h2>
     <p>Synchronous, the shortest path:</p>
     <div class="code-card">
-<pre><code><span class="tok-k">from</span> proteus.sync_api <span class="tok-k">import</span> Proteus
+<pre><code><span class="tok-k">from</span> craxlynx.sync_api <span class="tok-k">import</span> CraxLynx
 
-<span class="tok-k">with</span> <span class="tok-f">Proteus</span>(os=<span class="tok-s">"windows"</span>, locale=<span class="tok-s">"es-ES"</span>) <span class="tok-k">as</span> browser:
+<span class="tok-k">with</span> <span class="tok-f">CraxLynx</span>(os=<span class="tok-s">"windows"</span>, locale=<span class="tok-s">"es-ES"</span>) <span class="tok-k">as</span> browser:
     page = browser.<span class="tok-f">new_page</span>()
     page.<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
     <span class="tok-f">print</span>(page.<span class="tok-f">title</span>())</code></pre>
@@ -54,10 +59,10 @@
     <p>Asynchronous, with the same options:</p>
     <div class="code-card">
 <pre><code><span class="tok-k">import</span> asyncio
-<span class="tok-k">from</span> proteus.async_api <span class="tok-k">import</span> AsyncProteus
+<span class="tok-k">from</span> craxlynx.async_api <span class="tok-k">import</span> AsyncCraxLynx
 
 <span class="tok-k">async def</span> <span class="tok-f">main</span>():
-    <span class="tok-k">async with</span> <span class="tok-f">AsyncProteus</span>(os=<span class="tok-s">"macos"</span>, locale=<span class="tok-s">"en-US"</span>) <span class="tok-k">as</span> browser:
+    <span class="tok-k">async with</span> <span class="tok-f">AsyncCraxLynx</span>(os=<span class="tok-s">"macos"</span>, locale=<span class="tok-s">"en-US"</span>) <span class="tok-k">as</span> browser:
         page = <span class="tok-k">await</span> browser.<span class="tok-f">new_page</span>()
         <span class="tok-k">await</span> page.<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
         <span class="tok-f">print</span>(<span class="tok-k">await</span> page.<span class="tok-f">title</span>())
@@ -78,7 +83,7 @@ asyncio.<span class="tok-f">run</span>(<span class="tok-f">main</span>())</code>
           <tr><td><code>seed</code></td><td>Seed to reproduce the exact same fingerprint.</td></tr>
           <tr><td><code>name</code></td><td>Name for a newly created profile (default <code>py-&lt;hex&gt;</code>).</td></tr>
           <tr><td><code>headless</code></td><td><code>True</code> by default. Use <code>False</code> to see the browser window.</td></tr>
-          <tr><td><code>persist</code></td><td><code>True</code> keeps the new profile in your Proteus data directory instead of deleting it on close.</td></tr>
+          <tr><td><code>persist</code></td><td><code>True</code> keeps the new profile in your CraxLynx data directory instead of deleting it on close.</td></tr>
           <tr><td><code>executable_path</code></td><td>Chromium executable to launch (for example your own patched build).</td></tr>
           <tr><td><code>extra_args</code></td><td>Additional Chromium flags (avoid Chrome's bad-flags list).</td></tr>
           <tr><td><code>timeout</code>, <code>slow_mo</code>, <code>record_video_dir</code></td><td>Playwright launch options.</td></tr>
@@ -89,16 +94,16 @@ asyncio.<span class="tok-f">run</span>(<span class="tok-f">main</span>())</code>
     <h3>Ephemeral vs persistent profiles</h3>
     <ul>
       <li><strong>Default (ephemeral):</strong> every launch creates a fresh profile with a new fingerprint in a temporary directory. Everything is removed when the <code>with</code> block ends.</li>
-      <li><strong><code>persist=True</code>:</strong> the new profile is saved in your data directory under <code>profiles/&lt;id&gt;/</code>; reuse it later with <code>Proteus(profile=...)</code>.</li>
+      <li><strong><code>persist=True</code>:</strong> the new profile is saved in your data directory under <code>profiles/&lt;id&gt;/</code>; reuse it later with <code>CraxLynx(profile=...)</code>.</li>
       <li><strong><code>profile="tienda-es"</code>:</strong> reuses a profile created before from the CLI, the dashboard or Python. Its fingerprint and cookies stay with it.</li>
     </ul>
     <div class="code-card">
 <pre><code><span class="tok-c"># Create a persistent profile from Python and reuse it</span>
-<span class="tok-k">with</span> <span class="tok-f">Proteus</span>(os=<span class="tok-s">"windows"</span>, locale=<span class="tok-s">"es-ES"</span>, name=<span class="tok-s">"tienda-es"</span>, persist=<span class="tok-p">True</span>) <span class="tok-k">as</span> browser:
+<span class="tok-k">with</span> <span class="tok-f">CraxLynx</span>(os=<span class="tok-s">"windows"</span>, locale=<span class="tok-s">"es-ES"</span>, name=<span class="tok-s">"tienda-es"</span>, persist=<span class="tok-p">True</span>) <span class="tok-k">as</span> browser:
     profile_id = browser.profile[<span class="tok-s">"id"</span>]
     browser.<span class="tok-f">new_page</span>().<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
 
-<span class="tok-k">with</span> <span class="tok-f">Proteus</span>(profile=profile_id) <span class="tok-k">as</span> browser:
+<span class="tok-k">with</span> <span class="tok-f">CraxLynx</span>(profile=profile_id) <span class="tok-k">as</span> browser:
     page = browser.<span class="tok-f">new_page</span>()
     <span class="tok-f">print</span>(browser.fingerprint[<span class="tok-s">"os"</span>], browser.<span class="tok-k">ephemeral</span>)   <span class="tok-c"># windows False</span></code></pre>
     </div>
@@ -114,7 +119,7 @@ asyncio.<span class="tok-f">run</span>(<span class="tok-f">main</span>())</code>
 
     <h3>Without the wrapper</h3>
     <div class="code-card">
-<pre><code><span class="tok-k">from</span> proteus <span class="tok-k">import</span> launch_profile
+<pre><code><span class="tok-k">from</span> craxlynx <span class="tok-k">import</span> launch_profile
 
 run = <span class="tok-f">launch_profile</span>(<span class="tok-s">"tienda-es"</span>, headless=<span class="tok-p">False</span>, url=<span class="tok-s">"https://example.com"</span>)
 <span class="tok-k">try</span>:
@@ -124,7 +129,7 @@ run = <span class="tok-f">launch_profile</span>(<span class="tok-s">"tienda-es"<
     </div>
 
     <h2>CLI</h2>
-    <p>Every command works as <code>proteus …</code> (installed with pip) or <code>python -m proteus …</code>. A profile can be referenced by id, name (case-insensitive) or unique id prefix.</p>
+    <p>Every command works as <code>craxlynx …</code> (installed with pip) or <code>python -m craxlynx …</code>. A profile can be referenced by id, name (case-insensitive) or unique id prefix.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Command</th><th>What it does</th></tr></thead>
@@ -147,13 +152,13 @@ run = <span class="tok-f">launch_profile</span>(<span class="tok-s">"tienda-es"<
     <h3>Creating profiles</h3>
     <div class="code-card">
 <pre><code><span class="tok-c"># Windows identity, Spanish locale, a proxy with credentials</span>
-proteus profile create tienda-es --os=windows --locale=es-ES --proxy=http://user:pass@203.0.113.10:8080
+craxlynx profile create tienda-es --os=windows --locale=es-ES --proxy=http://user:pass@203.0.113.10:8080
 
 <span class="tok-c"># macOS Apple Silicon identity, US locale, reproducible seed</span>
-proteus profile create shop-us --os=macos --locale=en-US --seed=my-seed-001
+craxlynx profile create shop-us --os=macos --locale=en-US --seed=my-seed-001
 
 <span class="tok-c"># Linux identity with a SOCKS5 proxy</span>
-proteus profile create lab-linux --os=linux --locale=pt-BR --proxy=socks5://127.0.0.1:1080</code></pre>
+craxlynx profile create lab-linux --os=linux --locale=pt-BR --proxy=socks5://127.0.0.1:1080</code></pre>
     </div>
     <p>If you omit <code>--os</code> or <code>--locale</code>, they are picked from the seed. The timezone follows the locale unless you pass <code>--timezone</code>.</p>
 
@@ -161,13 +166,13 @@ proteus profile create lab-linux --os=linux --locale=pt-BR --proxy=socks5://127.
     <ul>
       <li>Formats: <code>http://user:pass@host:port</code>, <code>https://…</code>, <code>socks5://host:port</code>, <code>socks4://host:port</code> or <code>host:port</code> (HTTP by default). In Python you can also pass <code>proxy={"server": "http://host:8080", "username": "user", "password": "pass"}</code>.</li>
       <li>Credentials are meant for <strong>HTTP/HTTPS</strong> proxies; Chrome does not support SOCKS5 authentication.</li>
-      <li>When a profile has a proxy, Proteus launches Chrome with <code>--force-webrtc-ip-handling-policy=disable_non_proxied_udp</code> to stop WebRTC from revealing your real IP.</li>
-      <li>Proteus does not change locale or timezone automatically. Match them to the proxy's country, for example <code>--locale=es-MX --timezone=America/Mexico_City</code>.</li>
+      <li>When a profile has a proxy, CraxLynx launches Chrome with <code>--force-webrtc-ip-handling-policy=disable_non_proxied_udp</code> to stop WebRTC from revealing your real IP.</li>
+      <li>CraxLynx does not change locale or timezone automatically. Match them to the proxy's country, for example <code>--locale=es-MX --timezone=America/Mexico_City</code>.</li>
       <li>Proxy passwords are never returned by the dashboard API; they are shown masked.</li>
     </ul>
 
     <h2>Automation scripts</h2>
-    <p>A script passed to <code>proteus run</code> defines <code>run(ctx)</code> (plain or <code>async</code>). <code>ctx</code> carries the ready-to-use <code>page</code> and <code>context</code>, plus <code>profile</code>, <code>fingerprint</code>, <code>browser</code> and <code>log</code>. Whatever it returns is printed as JSON.</p>
+    <p>A script passed to <code>craxlynx run</code> defines <code>run(ctx)</code> (plain or <code>async</code>). <code>ctx</code> carries the ready-to-use <code>page</code> and <code>context</code>, plus <code>profile</code>, <code>fingerprint</code>, <code>browser</code> and <code>log</code>. Whatever it returns is printed as JSON.</p>
     <div class="code-card">
 <pre><code><span class="tok-c"># examples/scrape_demo.py</span>
 <span class="tok-k">def</span> <span class="tok-f">run</span>(ctx):
@@ -176,11 +181,11 @@ proteus profile create lab-linux --os=linux --locale=pt-BR --proxy=socks5://127.
     <span class="tok-k">return</span> {<span class="tok-s">"title"</span>: ctx.page.<span class="tok-f">title</span>(), <span class="tok-s">"url"</span>: ctx.page.url}</code></pre>
     </div>
     <div class="code-card">
-<pre><code>proteus run tienda-es examples/scrape_demo.py --headless</code></pre>
+<pre><code>craxlynx run tienda-es examples/scrape_demo.py --headless</code></pre>
     </div>
 
     <h2>Dashboard</h2>
-    <p>Run <code>proteus dashboard</code> and open <code>http://127.0.0.1:4310</code>. From there you can:</p>
+    <p>Run <code>craxlynx dashboard</code> and open <code>http://127.0.0.1:4310</code>. From there you can:</p>
     <ul>
       <li>Create profiles with name, OS, locale, timezone, proxy, seed and notes.</li>
       <li><strong>Abrir lab</strong> — launch the profile in a real window directly into its verification lab.</li>
@@ -188,28 +193,28 @@ proteus profile create lab-linux --os=linux --locale=pt-BR --proxy=socks5://127.
       <li><strong>Verificar</strong> — run the headless check and read the report in a dialog.</li>
       <li><strong>Editar / Eliminar</strong> — rename, change notes or proxy, or delete the profile and its data.</li>
     </ul>
-    <p>The server only listens on localhost. Profiles live under <code>data/profiles/&lt;id&gt;/</code> (or <code>~/.proteus</code> when installed as a package).</p>
+    <p>The server only listens on localhost. Profiles live under <code>data/profiles/&lt;id&gt;/</code> (or <code>~/.craxlynx</code> when installed as a package).</p>
 
     <h2>Using your own browser build</h2>
-    <p>Point Proteus to any Chromium executable — including your own engine-level build once you have it:</p>
+    <p>Point CraxLynx to any Chromium executable — including your own engine-level build once you have it:</p>
     <div class="code-card">
 <pre><code><span class="tok-c"># per launch</span>
-<span class="tok-k">with</span> <span class="tok-f">Proteus</span>(os=<span class="tok-s">"windows"</span>, executable_path=<span class="tok-s">"C:/builds/chrome.exe"</span>) <span class="tok-k">as</span> browser:
+<span class="tok-k">with</span> <span class="tok-f">CraxLynx</span>(os=<span class="tok-s">"windows"</span>, executable_path=<span class="tok-s">"C:/builds/chrome.exe"</span>) <span class="tok-k">as</span> browser:
     ...
 
 <span class="tok-c"># or globally</span>
-$env:PROTEUS_BROWSER_PATH = <span class="tok-s">"C:/builds/chrome.exe"</span></code></pre>
+$env:CRAXLYNX_BROWSER_PATH = <span class="tok-s">"C:/builds/chrome.exe"</span></code></pre>
     </div>
 
     <nav class="doc-next">
       <a href="installation.html"><span>← Previous</span>Installation</a>
-      <a class="right" href="fingerprint.html"><span>Next</span>Fingerprint &amp; verification →</a>
+      <a class="right" href="stealth.html"><span>Next</span>Stealth Overview →</a>
     </nav>
   </article>
 </div>
 
 <footer class="footer">
-  <div class="wrap"><small style="color:#6f789c">© 2026 Proteus contributors · MIT License · Not affiliated with Google, Chromium, Mozilla or Firefox.</small></div>
+  <div class="wrap"><small style="color:#6f789c">© 2026 CraxLynx contributors · MIT License · Not affiliated with Google, Chromium, Mozilla or Firefox.</small></div>
 </footer>
 <script src="../assets/site.js"></script>
 </body>
