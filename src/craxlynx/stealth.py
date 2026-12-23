@@ -286,14 +286,24 @@ function stealthInit(fp) {
     let h = (canvasSeed ^ Math.imul(width | 0, 0x9e3779b1) ^ Math.imul(height | 0, 0x85ebca6b)) >>> 0;
     h = hashBytes(data, h);
     const rand = mulberry32(h);
-    const count = Math.min(pixels, 8 + Math.floor(rand() * 12));
-    for (let n = 0; n < count; n += 1) {
+    const count = Math.min(pixels * 3, 8 + Math.floor(rand() * 12));
+    // Cada celda (píxel, canal) se perturba como máximo una vez: el delta siempre es ±1,
+    // nunca ±2 por colisión de dos elecciones aleatorias sobre el mismo canal.
+    const used = new Set();
+    let applied = 0;
+    let guard = 0;
+    while (applied < count && guard < count * 8) {
+      guard += 1;
       const px = Math.floor(rand() * pixels);
-      const off = px * 4;
       const channel = Math.floor(rand() * 3);
+      const key = px * 3 + channel;
+      if (used.has(key)) continue;
+      used.add(key);
       const delta = rand() < 0.5 ? -1 : 1;
-      const value = data[off + channel] + delta;
-      data[off + channel] = value < 0 ? 0 : value > 255 ? 255 : value;
+      const off = px * 4 + channel;
+      const value = data[off] + delta;
+      data[off] = value < 0 ? 0 : value > 255 ? 255 : value;
+      applied += 1;
     }
   };
 
