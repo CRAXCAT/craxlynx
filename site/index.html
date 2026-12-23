@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proteus · Anti-detect automation browser for Playwright</title>
+  <meta name="description" content="Proteus gives every Playwright launch its own isolated profile and a coherent device identity: OS, locale, timezone, screen, GPU, canvas and network headers. Open source, MIT.">
+  <meta property="og:title" content="Proteus · Anti-detect automation browser for Playwright">
+  <meta property="og:description" content="Isolated profiles, coherent fingerprints and a verification lab for Playwright. Open source. Engine-level build in progress.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt=""> Proteus</a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="#features">Features</a>
+      <a href="docs/index.html">Docs</a>
+      <a href="#surfaces">Coverage</a>
+      <a href="#roadmap">Roadmap</a>
+      <a class="nav-cta" href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================================================================ hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Open source · MIT · v0.1</span>
+        <h1>Anti-detect automation,<br><em>built from the launcher up.</em></h1>
+        <p class="lead">
+          Proteus gives every Playwright launch its own isolated profile and a coherent device
+          identity — OS, locale, timezone, screen, GPU, canvas and network headers — plus a lab
+          that proves it, check by check.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="docs/index.html">Read the docs</a>
+          <a class="btn btn-ghost" href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+        </div>
+        <p class="hero-note">Current engine: Chrome/Chromium with a stealth layer. Engine-level C++ builds are next on the roadmap.</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ridge" x1="40" y1="40" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#bfb0ff"/>
+              <stop offset="0.5" stop-color="#7c5cff"/>
+              <stop offset="1" stop-color="#22d3ee"/>
+            </linearGradient>
+            <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#7c5cff" stop-opacity="0.45"/>
+              <stop offset="0.55" stop-color="#7c5cff" stop-opacity="0.12"/>
+              <stop offset="1" stop-color="#7c5cff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="220" cy="220" r="215" fill="url(#halo)"/>
+          <g stroke="url(#ridge)" stroke-linecap="round" fill="none" opacity="0.95">
+            <g class="ring">
+              <circle cx="220" cy="220" r="204" stroke-width="1.2" stroke-dasharray="46 22 8 30" opacity="0.5"/>
+              <circle cx="220" cy="220" r="186" stroke-width="2.4" stroke-dasharray="120 34 40 26 70 40" opacity="0.7"/>
+              <circle cx="220" cy="220" r="168" stroke-width="1.4" stroke-dasharray="24 18 90 30 30 44" opacity="0.55"/>
+              <circle cx="220" cy="220" r="150" stroke-width="2.8" stroke-dasharray="70 26 130 42 20 30" opacity="0.8"/>
+            </g>
+            <g class="ring-rev">
+              <circle cx="220" cy="220" r="132" stroke-width="1.6" stroke-dasharray="180 40 20 34" opacity="0.65"/>
+              <circle cx="220" cy="220" r="115" stroke-width="2.6" stroke-dasharray="40 28 90 34 60 30" opacity="0.85"/>
+              <circle cx="220" cy="220" r="98" stroke-width="1.4" stroke-dasharray="14 16 110 30 30 26" opacity="0.55"/>
+              <circle cx="220" cy="220" r="82" stroke-width="2.4" stroke-dasharray="70 24 30 22 46 32" opacity="0.85"/>
+            </g>
+            <circle cx="220" cy="220" r="66" stroke-width="1.6" stroke-dasharray="120 26 30 22" opacity="0.7"/>
+            <circle cx="220" cy="220" r="50" stroke-width="2.6" stroke-dasharray="36 18 20 22" opacity="0.9"/>
+            <circle cx="220" cy="220" r="34" stroke-width="1.6" stroke-dasharray="50 16 24 20" opacity="0.7"/>
+            <circle cx="220" cy="220" r="19" stroke-width="2.6" stroke-dasharray="22 10 16 14" opacity="0.9"/>
+          </g>
+          <circle cx="220" cy="220" r="7" fill="#22d3ee"/>
+          <circle cx="220" cy="220" r="16" stroke="#22d3ee" stroke-width="1.2" opacity="0.5"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================== stats -->
+  <section class="section">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><strong>3</strong><span>OS identities: Windows, macOS, Linux</span></div>
+        <div class="stat"><strong>16</strong><span>locales with matching timezone &amp; languages</span></div>
+        <div class="stat"><strong>41</strong><span>signals checked by the verification lab</span></div>
+        <div class="stat"><strong>13</strong><span>automated unit &amp; integration tests</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ features -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Features</div>
+        <h2>Everything a profile needs, in one launch.</h2>
+        <p>No SaaS account, no cloud dashboard. Your profiles, cookies and fingerprints stay on your machine.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature">
+          <span class="tag">isolation</span>
+          <h3>One profile, one world</h3>
+          <p>Each profile owns its user-data directory: cookies, localStorage, IndexedDB, cache and history never mix between accounts.</p>
+        </div>
+        <div class="feature">
+          <span class="tag">fingerprint</span>
+          <h3>Seeded, coherent identities</h3>
+          <p>UA, Client Hints, platform, languages, timezone, hardware, screen and GPU are generated together from a seed, and stay stable across launches.</p>
+        </div>
+        <div class="feature">
+          <span class="tag">graphics</span>
+          <h3>Deterministic canvas &amp; audio</h3>
+          <p>Tiny content-bound noise on canvas and audio reads: different from a stock browser, identical every time inside the same profile.</p>
+        </div>
+        <div class="feature">
+          <span class="tag">network</span>
+          <h3>Proxy per profile</h3>
+          <p>HTTP, HTTPS, SOCKS5 or SOCKS4 with credentials for HTTP proxies. WebRTC is stopped from leaking your real IP when a proxy is active.</p>
+        </div>
+        <div class="feature">
+          <span class="tag">playwright</span>
+          <h3>Playwright-native API</h3>
+          <p><code>launchProfile()</code> returns a regular persistent BrowserContext. Use pages, locators, downloads and expect exactly as you already do.</p>
+        </div>
+        <div class="feature">
+          <span class="tag">verify</span>
+          <h3>Lab &amp; headless checks</h3>
+          <p>Compare what the browser exposes — JS, Client Hints, navigation headers, screen, WebGL, canvas, audio — against the expected profile. In a window or in CI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== quickstart -->
+  <section class="section" id="quickstart">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Quick start</div>
+        <h2>One launch, one device.</h2>
+        <p>Clone the repository, install Playwright's lightweight core and launch a profile. You only need Node.js 20+ and Chrome, Chromium or Edge.</p>
+      </div>
+
+      <div class="code-card" data-tabs>
+        <div class="code-tabs">
+          <button type="button" data-tab="terminal">Terminal</button>
+          <button type="button" data-tab="js">JavaScript</button>
+          <button type="button" data-tab="cli">CLI</button>
+        </div>
+
+        <div class="code-pane" data-pane="terminal">
+<pre><code><span class="tok-c"># Clone and start the local dashboard</span>
+git clone https://github.com/CRAXCAT/proteus-browser.git
+cd proteus-browser
+npm install
+npm run dashboard        <span class="tok-c"># → http://127.0.0.1:4310</span>
+
+<span class="tok-c"># Or create a profile from the CLI and verify it headless</span>
+node src/cli.js profile create tienda-es --os=windows --locale=es-ES
+node src/cli.js check tienda-es</code></pre>
+        </div>
+
+        <div class="code-pane" data-pane="js">
+<pre><code><span class="tok-k">import</span> { launchProfile } <span class="tok-k">from</span> <span class="tok-s">'./src/index.js'</span>;
+
+<span class="tok-k">const</span> { page, fingerprint, close } = <span class="tok-k">await</span> <span class="tok-f">launchProfile</span>(<span class="tok-s">'tienda-es'</span>, {
+  headless: <span class="tok-p">false</span>,
+  url: <span class="tok-s">'https://example.com'</span>,
+});
+
+console.<span class="tok-f">log</span>(fingerprint.os, <span class="tok-k">await</span> page.<span class="tok-f">title</span>());
+<span class="tok-k">await</span> <span class="tok-f">close</span>();</code></pre>
+        </div>
+
+        <div class="code-pane" data-pane="cli">
+<pre><code><span class="tok-c"># Profiles</span>
+proteus profile create mi-perfil --os=macos --locale=en-US
+proteus profile list
+proteus profile update mi-perfil --proxy=socks5://host:1080
+
+<span class="tok-c"># Browse and verify</span>
+proteus launch mi-perfil --url=https://example.com
+proteus lab mi-perfil
+proteus check mi-perfil --json
+
+<span class="tok-c"># Automate with any Playwright script</span>
+proteus run mi-perfil examples/scrape-demo.js --headless</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ surfaces -->
+  <section class="section" id="surfaces">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Coverage</div>
+        <h2>What it hides — and what it doesn't.</h2>
+        <p>Honest status of every surface. “Partial” and “Not yet” items are exactly what the engine-level build is meant to solve.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Surface</th><th>Status</th><th>How</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>navigator.webdriver &amp; automation flags</td><td><span class="pill pill-yes">Yes</span></td><td>Init script in every frame; no blacklisted Chrome flags, so no “unsupported flag” infobar.</td></tr>
+            <tr><td>User-Agent &amp; Client Hints</td><td><span class="pill pill-yes">Yes</span></td><td>CDP <code>Network.setUserAgentOverride</code> for headers plus matching <code>navigator.userAgentData</code>.</td></tr>
+            <tr><td>Platform, languages, timezone, locale</td><td><span class="pill pill-yes">Yes</span></td><td>Playwright locale/timezone overrides + <code>Intl</code> + <code>Accept-Language</code> header.</td></tr>
+            <tr><td>Screen, window &amp; devicePixelRatio</td><td><span class="pill pill-yes">Yes</span></td><td>Emulated viewport + patched screen, outer window size and orientation.</td></tr>
+            <tr><td>WebGL vendor / renderer</td><td><span class="pill pill-yes">Yes</span></td><td>Masked and unmasked <code>getParameter</code> values per OS/GPU.</td></tr>
+            <tr><td>Canvas &amp; Audio</td><td><span class="pill pill-yes">Yes</span></td><td>Deterministic, content-bound ±1 noise on canvas reads; tiny seeded noise on audio buffers.</td></tr>
+            <tr><td>Plugins, MIME types, media devices</td><td><span class="pill pill-yes">Yes</span></td><td>Realistic PDF viewer plugin list and stable fake device IDs.</td></tr>
+            <tr><td>WebRTC IP leak</td><td><span class="pill pill-partial">Partial</span></td><td>Non-proxied UDP blocked while a proxy is active. Full candidate filtering needs the engine build.</td></tr>
+            <tr><td>Fonts</td><td><span class="pill pill-no">Not yet</span></td><td>Host fonts are still visible to font fingerprinting. Requires native font manager patches.</td></tr>
+            <tr><td>Web Workers &amp; popups</td><td><span class="pill pill-partial">Partial</span></td><td>Worker network headers are overridden; JS patches do not run inside workers yet.</td></tr>
+            <tr><td>TLS / HTTP/2 fingerprint</td><td><span class="pill pill-partial">Real engine</span></td><td>Genuine Chrome network stack, running on the host OS. No mobile identities yet.</td></tr>
+            <tr><td>Advanced CDP / timing detection</td><td><span class="pill pill-partial">Partial</span></td><td>Playwright still drives the browser over CDP. Not aimed at bypassing CAPTCHAs or anti-bot suites.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= roadmap -->
+  <section class="section" id="roadmap">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Roadmap</div>
+        <h2>From launcher to engine-level browser.</h2>
+        <p>Transparent about where the project is today. Each phase ships on its own and is useful on its own.</p>
+      </div>
+
+      <div class="roadmap">
+        <div class="phase">
+          <div class="num">PHASE 01</div>
+          <div>
+            <h3>Launcher &amp; stealth layer</h3>
+            <p>Persistent profiles, seeded fingerprints for 3 OS identities, per-profile proxies, canvas/audio noise, verification lab, local dashboard and 13 automated tests.</p>
+          </div>
+          <span class="pill pill-yes">Done · v0.1</span>
+        </div>
+        <div class="phase">
+          <div class="num">PHASE 02</div>
+          <div>
+            <h3>Distribution</h3>
+            <p>Public npm package, documentation site, English README, CI on Windows and Linux, and a Python interface mirroring the JavaScript API.</p>
+          </div>
+          <span class="pill pill-partial">In progress</span>
+        </div>
+        <div class="phase">
+          <div class="num">PHASE 03</div>
+          <div>
+            <h3>Engine-level builds</h3>
+            <p>Compile a patched Chromium where UA, Client Hints, screen, WebGL, canvas, audio and fonts are set in C++ and apply inside workers too. Signed builds per version.</p>
+          </div>
+          <span class="pill pill-no">Planned</span>
+        </div>
+        <div class="phase">
+          <div class="num">PHASE 04</div>
+          <div>
+            <h3>Pro (optional)</h3>
+            <p>Managed cloud profiles, proxy partners and priority builds on top of the free, open-source core. The launcher stays MIT and free.</p>
+          </div>
+          <span class="pill pill-no">Planned</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ docs -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Documentation</div>
+        <h2>Read, install, automate.</h2>
+      </div>
+      <div class="grid-3">
+        <a class="card" href="docs/index.html" style="color:inherit;text-decoration:none">
+          <div class="ico">◈</div>
+          <h3>Introduction</h3>
+          <p>What Proteus is, how the layers fit together and what “engine-level” means for this project.</p>
+        </a>
+        <a class="card" href="docs/installation.html" style="color:inherit;text-decoration:none">
+          <div class="ico">↓</div>
+          <h3>Installation</h3>
+          <p>Requirements, quick start, environment variables and how to run the test suite.</p>
+        </a>
+        <a class="card" href="docs/usage.html" style="color:inherit;text-decoration:none">
+          <div class="ico">▶</div>
+          <h3>Usage</h3>
+          <p>CLI commands, the JavaScript API, automation scripts, proxies and the dashboard.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ cta band -->
+  <section class="section" style="border-bottom:0">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Free and open source.<br>Bring your own Playwright.</h2>
+          <p>Proteus is MIT-licensed and runs locally. Clone it, create a profile and open the lab to see exactly what a site sees.</p>
+        </div>
+        <div class="code-card">
+<pre><code><span class="tok-c"># Try it in under a minute</span>
+git clone https://github.com/CRAXCAT/proteus-browser.git
+cd proteus-browser &amp;&amp; npm install
+node src/cli.js profile create demo --os=windows --locale=es-ES
+node src/cli.js check demo</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt=""> Proteus</a>
+      <small>
+        Proteus is an independent open-source project, not affiliated with Google, Chromium, Mozilla or Firefox.
+        Use it only with accounts and sites you are authorised to automate, and follow their terms and applicable law.
+      </small>
+    </div>
+    <div class="footer-links">
+      <a href="docs/index.html">Docs</a>
+      <a href="docs/installation.html">Installation</a>
+      <a href="docs/usage.html">Usage</a>
+      <a href="docs/fingerprint.html">Fingerprint</a>
+      <a href="docs/roadmap.html">Roadmap</a>
+      <a href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="wrap"><small style="display:block;margin-top:22px;color:#6f789c">© 2026 Proteus contributors · MIT License</small></div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

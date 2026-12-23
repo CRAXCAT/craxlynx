@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # En runners de Linux el sandbox de Chrome no está disponible; los tests
+      # de integración usan PROTEUS_NO_SANDBOX=1 (ver src/browser/launcher.js).
+      - name: Run tests
+        run: npm test
+        env:
+          PROTEUS_NO_SANDBOX: '1'
+          NO_COLOR: '1'

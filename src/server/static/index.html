@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proteus · Navegador anti-detección para Playwright</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c5cff'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">P</div>
+      <div>
+        <h1>Proteus</h1>
+        <p>Navegador anti-detección para Playwright</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span id="browser-badge" class="badge badge-muted">Detectando navegador…</span>
+      <label class="switch" title="Lanzar perfiles sin ventana visible">
+        <input type="checkbox" id="headless-toggle">
+        <span>Headless</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card form-card">
+      <h2>Nuevo perfil</h2>
+      <p class="muted">Cada perfil guarda sus propias cookies, almacenamiento, proxy e idioma, y mantiene una huella coherente entre sesiones.</p>
+
+      <form id="create-form" autocomplete="off">
+        <label>Nombre
+          <input name="name" required maxlength="60" placeholder="p. ej. tienda-es-01">
+        </label>
+
+        <div class="row">
+          <label>Sistema operativo
+            <select name="os">
+              <option value="">Aleatorio</option>
+              <option value="windows">Windows</option>
+              <option value="macos">macOS</option>
+              <option value="linux">Linux</option>
+            </select>
+          </label>
+          <label>Idioma / región
+            <select name="locale" id="locale-select">
+              <option value="">Aleatorio</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Zona horaria
+          <input name="timezone" placeholder="Automática según el idioma (p. ej. Europe/Madrid)">
+        </label>
+
+        <label>Proxy (opcional)
+          <input name="proxy" placeholder="http://usuario:clave@host:8080 · socks5://host:1080">
+        </label>
+
+        <div class="row">
+          <label>Semilla (opcional)
+            <input name="seed" maxlength="128" placeholder="Aleatoria">
+          </label>
+          <label>Notas
+            <input name="notes" maxlength="500" placeholder="Opcional">
+          </label>
+        </div>
+
+        <p class="form-error" id="create-error" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="create-btn">Crear perfil</button>
+      </form>
+    </section>
+
+    <section class="profiles-section">
+      <div class="section-head">
+        <div>
+          <h2>Tus perfiles</h2>
+          <p class="muted" id="profiles-count">Cargando…</p>
+        </div>
+        <button class="btn btn-ghost" id="refresh-btn" type="button">↻ Actualizar</button>
+      </div>
+
+      <div id="profiles-grid" class="profiles-grid"></div>
+
+      <div id="empty-state" class="empty" hidden>
+        <div class="empty-icon">◈</div>
+        <h3>Aún no hay perfiles</h3>
+        <p class="muted">Crea tu primer perfil a la izquierda. Después podrás abrirlo en el laboratorio para comprobar su huella o controlarlo con Playwright.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="cli-hints">
+      <span class="hint-title">Línea de comandos</span>
+      <code>node src/cli.js profile create mi-perfil --os=windows --locale=es-ES</code>
+      <code>node src/cli.js launch mi-perfil</code>
+      <code>node src/cli.js check mi-perfil</code>
+      <code>node src/cli.js run mi-perfil examples/scrape-demo.js</code>
+    </div>
+  </footer>
+
+  <dialog id="edit-dialog" class="dialog">
+    <form id="edit-form" method="dialog" autocomplete="off">
+      <h2>Editar perfil</h2>
+      <p class="muted" id="edit-subtitle"></p>
+      <label>Nombre
+        <input name="name" required maxlength="60">
+      </label>
+      <label>Notas
+        <input name="notes" maxlength="500">
+      </label>
+      <label>Proxy
+        <input name="proxy" placeholder="http://usuario:clave@host:8080">
+      </label>
+      <label class="checkbox" id="clear-proxy-wrap" hidden>
+        <input type="checkbox" name="clearProxy">
+        <span>Quitar el proxy actual</span>
+      </label>
+      <p class="form-error" id="edit-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="edit-cancel">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="edit-save">Guardar cambios</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="verify-dialog" class="dialog dialog-wide">
+    <div class="verify-head">
+      <div>
+        <h2>Informe de verificación</h2>
+        <p class="muted" id="verify-subtitle"></p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="verify-close">Cerrar</button>
+    </div>
+    <div id="verify-summary" class="verify-summary"></div>
+    <div id="verify-body" class="verify-body"></div>
+    <details class="raw-details">
+      <summary>Datos en bruto</summary>
+      <pre id="verify-raw"></pre>
+    </details>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap · Proteus Docs</title>
+  <meta name="description" content="Proteus roadmap: from a Playwright stealth launcher to engine-level patched Chromium builds.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""> Proteus</a>
+    <nav class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#features">Features</a>
+      <a href="index.html" class="active">Docs</a>
+      <a href="../index.html#surfaces">Coverage</a>
+      <a href="../index.html#roadmap">Roadmap</a>
+      <a class="nav-cta" href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-layout">
+  <aside class="sidebar">
+    <span class="group">Documentation</span>
+    <a href="index.html">Introduction</a>
+    <a href="installation.html">Installation</a>
+    <a href="usage.html">Usage</a>
+    <a href="fingerprint.html">Fingerprint &amp; verification</a>
+    <a href="roadmap.html" class="active">Roadmap</a>
+    <div class="sep"></div>
+    <a href="../index.html">← Back to site</a>
+    <a href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
+  </aside>
+
+  <article class="doc">
+    <h1>Roadmap</h1>
+    <p class="doc-lead">How Proteus goes from a Playwright stealth launcher to an engine-level anti-detect browser — without skipping steps.</p>
+
+    <h2>Phase 01 · Launcher &amp; stealth layer <span class="pill pill-yes" style="margin-left:8px">Done · v0.1</span></h2>
+    <ul>
+      <li>Persistent profiles with isolated cookies, storage and cache.</li>
+      <li>Deterministic fingerprint generator for Windows, macOS and Linux identities (16 locales).</li>
+      <li>Playwright launcher with CDP User-Agent override, init script patches, proxy and WebRTC policy.</li>
+      <li>Verification lab, headless <code>check</code>, local dashboard and automated test suite.</li>
+    </ul>
+
+    <h2>Phase 02 · Distribution <span class="pill pill-partial" style="margin-left:8px">In progress</span></h2>
+    <ul>
+      <li>Public documentation site (this site) and English documentation.</li>
+      <li>npm package with a global <code>proteus</code> CLI — install with <code>npm install -g proteus-browser</code>.</li>
+      <li>Continuous integration on Windows and Linux.</li>
+      <li>A Python interface mirroring the JavaScript API, for teams that automate with Playwright Python.</li>
+      <li>Publish reproducible benchmark results against the verification lab.</li>
+    </ul>
+
+    <h2>Phase 03 · Engine-level builds <span class="pill pill-no" style="margin-left:8px">Planned</span></h2>
+    <p>
+      This is the step that turns Proteus into a true engine-level browser, comparable to a patched
+      Firefox/Chromium anti-detect project. Fingerprint values are applied in C++ inside the engine,
+      reading the profile configuration, instead of from CDP and injected JavaScript.
+    </p>
+    <ul>
+      <li><strong>Native identity</strong> — UA, Client Hints, platform, languages and timezone set in the browser and network stack, so headers and JavaScript always agree.</li>
+      <li><strong>Native graphics</strong> — screen, WebGL vendor/renderer, canvas and audio noise inside Blink, covering all readback paths and workers.</li>
+      <li><strong>Native fonts</strong> — filter host font families and expose the font set of the claimed OS.</li>
+      <li><strong>Native devices &amp; WebRTC</strong> — media device list and candidate filtering in the browser process.</li>
+      <li><strong>Signed builds per version</strong> — automated build pipeline, checksums and a downloader used by the launcher.</li>
+    </ul>
+    <p>The repository includes an implementation guide (<code>docs/CHROMIUM.md</code>, in Spanish) with requirements, build commands and the Chromium source locations for each patch.</p>
+
+    <h2>Phase 04 · Pro (optional) <span class="pill pill-no" style="margin-left:8px">Planned</span></h2>
+    <ul>
+      <li>Managed cloud profiles and team sync.</li>
+      <li>Proxy partner integrations and IP health checks.</li>
+      <li>Priority engine builds for sponsors.</li>
+    </ul>
+    <p>The launcher, fingerprint generator and lab remain MIT-licensed and free.</p>
+
+    <h2>How to help</h2>
+    <ul>
+      <li>Try a profile and open the lab; report any check that fails or any signal that is still missing.</li>
+      <li>Add a new locale, GPU template or screen preset in <code>src/profiles/generator.js</code>.</li>
+      <li>Improve documentation, translations or the website.</li>
+      <li>If you have a machine with enough disk, RAM and Visual Studio, help with the first engine-level Chromium build.</li>
+    </ul>
+
+    <nav class="doc-next">
+      <a href="fingerprint.html"><span>← Previous</span>Fingerprint &amp; verification</a>
+      <a class="right" href="../index.html"><span>Home</span>Back to site →</a>
+    </nav>
+  </article>
+</div>
+
+<footer class="footer">
+  <div class="wrap"><small style="color:#6f789c">© 2026 Proteus contributors · MIT License · Not affiliated with Google, Chromium, Mozilla or Firefox.</small></div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

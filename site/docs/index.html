@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introduction · Proteus Docs</title>
+  <meta name="description" content="What Proteus is, how the launcher, profiles, fingerprint engine and verification lab fit together.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""> Proteus</a>
+    <nav class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#features">Features</a>
+      <a href="index.html" class="active">Docs</a>
+      <a href="../index.html#surfaces">Coverage</a>
+      <a href="../index.html#roadmap">Roadmap</a>
+      <a class="nav-cta" href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-layout">
+  <aside class="sidebar">
+    <span class="group">Documentation</span>
+    <a href="index.html" class="active">Introduction</a>
+    <a href="installation.html">Installation</a>
+    <a href="usage.html">Usage</a>
+    <a href="fingerprint.html">Fingerprint &amp; verification</a>
+    <a href="roadmap.html">Roadmap</a>
+    <div class="sep"></div>
+    <a href="../index.html">← Back to site</a>
+    <a href="https://github.com/CRAXCAT/proteus-browser" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
+  </aside>
+
+  <article class="doc">
+    <h1>Introduction</h1>
+    <p class="doc-lead">
+      Proteus is an open-source anti-detect browser for automation: it gives every Playwright launch
+      its own isolated profile and a coherent device identity, and ships a lab to verify it.
+    </p>
+
+    <h2>What it is</h2>
+    <p>
+      Anti-detect browsers such as the commercial “multi-account” suites let you run many isolated
+      browser profiles, each looking like a different, consistent real device. Proteus brings that
+      model to Playwright, fully local and MIT-licensed.
+    </p>
+    <p>It is built in two layers:</p>
+    <ul>
+      <li><strong>Launcher layer (available today).</strong> A Node.js CLI, local dashboard and JavaScript API that launch Chrome/Chromium/Edge through <code>playwright-core</code> with persistent profiles, proxies and a stealth layer made of Playwright context options, CDP overrides and an init script.</li>
+      <li><strong>Engine layer (planned).</strong> A patched Chromium compiled from source where the same values are set in C++ inside the engine. This removes the gaps of any JavaScript layer: fonts, workers, popups and header/JS timing mismatches.</li>
+    </ul>
+
+    <div class="callout">
+      <div>◈</div>
+      <div><strong>Be honest about the status.</strong> Today Proteus hides a large set of JavaScript and network signals, but it is not an engine-level fork yet. The <a href="fingerprint.html">Fingerprint &amp; verification</a> page lists exactly what is covered and what is not.</div>
+    </div>
+
+    <h2>How a launch works</h2>
+    <ol>
+      <li><strong>Profile.</strong> A JSON file plus a private <code>user-data</code> directory hold cookies, storage and cache.</li>
+      <li><strong>Fingerprint.</strong> A deterministic generator derives OS identity, UA, Client Hints, locale, timezone, screen, hardware, GPU, canvas and audio seeds from the profile seed.</li>
+      <li><strong>Launch.</strong> Playwright starts a persistent context with the matching locale, timezone, viewport, screen, device scale factor and proxy.</li>
+      <li><strong>Native headers.</strong> A CDP session applies <code>Network.setUserAgentOverride</code> before navigation, so <code>Sec-CH-UA*</code>, <code>Accept-Language</code> and <code>navigator.platform</code> are set natively.</li>
+      <li><strong>Stealth script.</strong> <code>addInitScript</code> runs in every frame before page scripts and fills the remaining surfaces: WebGL, screen/outer window, plugins, canvas and audio noise, media devices, permissions.</li>
+      <li><strong>Verification.</strong> The built-in lab compares what the browser exposes against the profile — in a real window or headless in CI.</li>
+    </ol>
+
+    <h2>Try it in 30 seconds</h2>
+    <div class="code-card">
+<pre><code>git clone https://github.com/CRAXCAT/proteus-browser.git
+cd proteus-browser
+npm install
+node src/cli.js profile create demo --os=windows --locale=es-ES
+node src/cli.js check demo</code></pre>
+    </div>
+    <p>
+      The <code>check</code> command launches the profile headless, serves the lab on a local port,
+      waits for the browser to run every check and prints a report. Exit code is <code>2</code> when
+      any check fails.
+    </p>
+
+    <h2>Design principles</h2>
+    <ul>
+      <li><strong>Local first.</strong> Profiles never leave your machine; the dashboard only listens on <code>127.0.0.1</code>.</li>
+      <li><strong>Coherence over randomness.</strong> A random value is easy; a set of values that agree with each other (UA ↔ Client Hints ↔ platform ↔ GPU ↔ screen) is what survives scrutiny.</li>
+      <li><strong>Deterministic.</strong> The same seed always produces the same identity, so a profile keeps its fingerprint across sessions.</li>
+      <li><strong>Verifiable.</strong> Every claim should be reproducible with <code>proteus check</code>.</li>
+      <li><strong>No false promises.</strong> No CAPTCHA solving, no “100 % undetectable” marketing. Advanced anti-bot vendors may still detect Playwright/CDP.</li>
+    </ul>
+
+    <div class="callout warn">
+      <div>⚖</div>
+      <div>Use Proteus only with accounts and sites you are authorised to automate, respecting their terms of service and applicable privacy and data-protection law.</div>
+    </div>
+
+    <nav class="doc-next">
+      <span></span>
+      <a class="right" href="installation.html"><span>Next</span>Installation →</a>
+    </nav>
+  </article>
+</div>
+
+<footer class="footer">
+  <div class="wrap"><small style="color:#6f789c">© 2026 Proteus contributors · MIT License · Not affiliated with Google, Chromium, Mozilla or Firefox.</small></div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

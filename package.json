@@ -1,0 +1,50 @@
+{
+  "name": "proteus-browser",
+  "version": "0.1.0",
+  "description": "Anti-detect automation browser for Playwright: isolated profiles, coherent fingerprints, per-profile proxies and a verification lab.",
+  "license": "MIT",
+  "type": "module",
+  "private": false,
+  "bin": {
+    "proteus": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "examples",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "playwright",
+    "anti-detect",
+    "stealth",
+    "browser",
+    "scraping",
+    "automation",
+    "fingerprint",
+    "privacy",
+    "chromium"
+  ],
+  "homepage": "https://github.com/CRAXCAT/proteus-browser#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CRAXCAT/proteus-browser.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CRAXCAT/proteus-browser/issues"
+  },
+  "scripts": {
+    "dashboard": "node src/cli.js dashboard",
+    "lab": "node src/cli.js lab",
+    "test": "node --test",
+    "example:scrape": "node src/cli.js run demo examples/scrape-demo.js --headless",
+    "site": "node scripts/serve-site.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
