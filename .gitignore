@@ -1,4 +1,17 @@
-node_modules/
+# Datos locales (perfiles, cookies, user-data)
 data/
 *.log
 .DS_Store
+
+# Node (implementación antigua en legacy/node)
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/

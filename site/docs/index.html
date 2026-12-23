@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Introduction · Proteus Docs</title>
-  <meta name="description" content="What Proteus is, how the launcher, profiles, fingerprint engine and verification lab fit together.">
+  <meta name="description" content="What Proteus is, how the Python API, profiles, fingerprint engine and verification lab fit together.">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -40,19 +40,19 @@
   <article class="doc">
     <h1>Introduction</h1>
     <p class="doc-lead">
-      Proteus is an open-source anti-detect browser for automation: it gives every Playwright launch
-      its own isolated profile and a coherent device identity, and ships a lab to verify it.
+      Proteus is an open-source anti-detect browser for automation, written in Python: it gives every
+      Playwright launch its own isolated profile and a coherent device identity, and ships a lab to verify it.
     </p>
 
     <h2>What it is</h2>
     <p>
       Anti-detect browsers such as the commercial “multi-account” suites let you run many isolated
       browser profiles, each looking like a different, consistent real device. Proteus brings that
-      model to Playwright, fully local and MIT-licensed.
+      model to Playwright Python, fully local, pure Python and MIT-licensed.
     </p>
     <p>It is built in two layers:</p>
     <ul>
-      <li><strong>Launcher layer (available today).</strong> A Node.js CLI, local dashboard and JavaScript API that launch Chrome/Chromium/Edge through <code>playwright-core</code> with persistent profiles, proxies and a stealth layer made of Playwright context options, CDP overrides and an init script.</li>
+      <li><strong>Launcher layer (available today).</strong> A pure-Python package with sync and async APIs, a CLI and a local dashboard that launch Chrome/Chromium/Edge through Playwright Python with persistent profiles, proxies and a stealth layer made of Playwright context options, CDP overrides and an init script.</li>
       <li><strong>Engine layer (planned).</strong> A patched Chromium compiled from source where the same values are set in C++ inside the engine. This removes the gaps of any JavaScript layer: fonts, workers, popups and header/JS timing mismatches.</li>
     </ul>
 
@@ -65,19 +65,25 @@
     <ol>
       <li><strong>Profile.</strong> A JSON file plus a private <code>user-data</code> directory hold cookies, storage and cache.</li>
       <li><strong>Fingerprint.</strong> A deterministic generator derives OS identity, UA, Client Hints, locale, timezone, screen, hardware, GPU, canvas and audio seeds from the profile seed.</li>
-      <li><strong>Launch.</strong> Playwright starts a persistent context with the matching locale, timezone, viewport, screen, device scale factor and proxy.</li>
+      <li><strong>Launch.</strong> Playwright Python starts a persistent context with the matching locale, timezone, viewport, screen, device scale factor and proxy.</li>
       <li><strong>Native headers.</strong> A CDP session applies <code>Network.setUserAgentOverride</code> before navigation, so <code>Sec-CH-UA*</code>, <code>Accept-Language</code> and <code>navigator.platform</code> are set natively.</li>
-      <li><strong>Stealth script.</strong> <code>addInitScript</code> runs in every frame before page scripts and fills the remaining surfaces: WebGL, screen/outer window, plugins, canvas and audio noise, media devices, permissions.</li>
+      <li><strong>Stealth script.</strong> <code>add_init_script</code> runs in every frame before page scripts and fills the remaining surfaces: WebGL, screen/outer window, plugins, canvas and audio noise, media devices, permissions.</li>
       <li><strong>Verification.</strong> The built-in lab compares what the browser exposes against the profile — in a real window or headless in CI.</li>
     </ol>
 
     <h2>Try it in 30 seconds</h2>
     <div class="code-card">
-<pre><code>git clone https://github.com/CRAXCAT/proteus-browser.git
-cd proteus-browser
-npm install
-node src/cli.js profile create demo --os=windows --locale=es-ES
-node src/cli.js check demo</code></pre>
+<pre><code><span class="tok-c"># Python (pip install proteus-browser, or pip install -e . from the repo)</span>
+<span class="tok-k">from</span> proteus.sync_api <span class="tok-k">import</span> Proteus
+
+<span class="tok-k">with</span> <span class="tok-f">Proteus</span>(os=<span class="tok-s">"windows"</span>, locale=<span class="tok-s">"es-ES"</span>) <span class="tok-k">as</span> browser:
+    page = browser.<span class="tok-f">new_page</span>()
+    page.<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
+    <span class="tok-f">print</span>(page.<span class="tok-f">title</span>())
+
+<span class="tok-c"># Or with the CLI</span>
+proteus profile create demo --os=windows --locale=es-ES
+proteus check demo</code></pre>
     </div>
     <p>
       The <code>check</code> command launches the profile headless, serves the lab on a local port,
@@ -91,6 +97,7 @@ node src/cli.js check demo</code></pre>
       <li><strong>Coherence over randomness.</strong> A random value is easy; a set of values that agree with each other (UA ↔ Client Hints ↔ platform ↔ GPU ↔ screen) is what survives scrutiny.</li>
       <li><strong>Deterministic.</strong> The same seed always produces the same identity, so a profile keeps its fingerprint across sessions.</li>
       <li><strong>Verifiable.</strong> Every claim should be reproducible with <code>proteus check</code>.</li>
+      <li><strong>Python-native.</strong> No Node.js, no external services. <code>pip install</code> and Playwright Python are all you need.</li>
       <li><strong>No false promises.</strong> No CAPTCHA solving, no “100 % undetectable” marketing. Advanced anti-bot vendors may still detect Playwright/CDP.</li>
     </ul>
 

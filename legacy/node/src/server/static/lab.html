@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proteus Lab · Verificación de huella</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script>
+    window.__EXPECTED__ = /*__EXPECTED__*/null;
+    window.__NAV_HEADERS__ = /*__NAV_HEADERS__*/null;
+  </script>
+</head>
+<body class="lab-page">
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="lab-header">
+    <div class="brand">
+      <div class="logo">P</div>
+      <div>
+        <h1>Proteus Lab</h1>
+        <p id="lab-subtitle">Analizando la huella del navegador…</p>
+      </div>
+    </div>
+    <div id="lab-verdict" class="lab-verdict"></div>
+  </header>
+
+  <main class="lab-main">
+    <div id="lab-summary" class="verify-summary"></div>
+    <div id="lab-body" class="verify-body lab-body"></div>
+    <details class="raw-details">
+      <summary>Datos en bruto (JSON)</summary>
+      <pre id="lab-raw">Cargando…</pre>
+    </details>
+    <p class="muted lab-note">
+      El laboratorio compara lo que expone el navegador con la huella esperada del perfil.
+      Un fallo aquí indica una incoherencia que un sistema anti-bot podría detectar.
+    </p>
+  </main>
+
+  <script src="/static/lab.js"></script>
+</body>
+</html>

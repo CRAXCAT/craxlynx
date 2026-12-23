@@ -32,12 +32,12 @@
   <section class="hero">
     <div class="hero-inner">
       <div>
-        <span class="eyebrow"><span class="dot"></span> Open source · MIT · v0.1</span>
-        <h1>Anti-detect automation,<br><em>built from the launcher up.</em></h1>
+        <span class="eyebrow"><span class="dot"></span> Open source · MIT · v0.3 · Python</span>
+        <h1>Anti-detect automation,<br><em>built in Python.</em></h1>
         <p class="lead">
           Proteus gives every Playwright launch its own isolated profile and a coherent device
           identity — OS, locale, timezone, screen, GPU, canvas and network headers — plus a lab
-          that proves it, check by check.
+          that proves it, check by check. Pure Python, sync or async.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="docs/index.html">Read the docs</a>
@@ -93,7 +93,7 @@
         <div class="stat"><strong>3</strong><span>OS identities: Windows, macOS, Linux</span></div>
         <div class="stat"><strong>16</strong><span>locales with matching timezone &amp; languages</span></div>
         <div class="stat"><strong>41</strong><span>signals checked by the verification lab</span></div>
-        <div class="stat"><strong>13</strong><span>automated unit &amp; integration tests</span></div>
+        <div class="stat"><strong>22</strong><span>automated Python tests, sync + async</span></div>
       </div>
     </div>
   </section>
@@ -129,9 +129,9 @@
           <p>HTTP, HTTPS, SOCKS5 or SOCKS4 with credentials for HTTP proxies. WebRTC is stopped from leaking your real IP when a proxy is active.</p>
         </div>
         <div class="feature">
-          <span class="tag">playwright</span>
-          <h3>Playwright-native API</h3>
-          <p><code>launchProfile()</code> returns a regular persistent BrowserContext. Use pages, locators, downloads and expect exactly as you already do.</p>
+          <span class="tag">python</span>
+          <h3>Python-native API</h3>
+          <p><code>with Proteus(os="windows") as browser:</code> gives you real Playwright Python pages. Sync and async, locators, downloads and expect exactly as you already do.</p>
         </div>
         <div class="feature">
           <span class="tag">verify</span>
@@ -148,53 +148,41 @@
       <div class="section-head">
         <div class="section-kicker">Quick start</div>
         <h2>One launch, one device.</h2>
-        <p>Clone the repository, install Playwright's lightweight core and launch a profile. You only need Node.js 20+ and Chrome, Chromium or Edge.</p>
+        <p>Install the package and launch a profile from Python. You only need Python 3.9+, Playwright Python (installed automatically) and Chrome, Chromium or Edge. No Node.js required.</p>
       </div>
 
       <div class="code-card" data-tabs>
         <div class="code-tabs">
-          <button type="button" data-tab="terminal">Terminal</button>
-          <button type="button" data-tab="js">JavaScript</button>
+          <button type="button" data-tab="python">Python</button>
           <button type="button" data-tab="cli">CLI</button>
+          <button type="button" data-tab="source">From source</button>
         </div>
 
-        <div class="code-pane" data-pane="terminal">
-<pre><code><span class="tok-c"># Clone and start the local dashboard</span>
-git clone https://github.com/CRAXCAT/proteus-browser.git
-cd proteus-browser
-npm install
-npm run dashboard        <span class="tok-c"># → http://127.0.0.1:4310</span>
+        <div class="code-pane" data-pane="python">
+<pre><code><span class="tok-k">from</span> proteus.sync_api <span class="tok-k">import</span> Proteus
 
-<span class="tok-c"># Or create a profile from the CLI and verify it headless</span>
-node src/cli.js profile create tienda-es --os=windows --locale=es-ES
-node src/cli.js check tienda-es</code></pre>
-        </div>
-
-        <div class="code-pane" data-pane="js">
-<pre><code><span class="tok-k">import</span> { launchProfile } <span class="tok-k">from</span> <span class="tok-s">'./src/index.js'</span>;
-
-<span class="tok-k">const</span> { page, fingerprint, close } = <span class="tok-k">await</span> <span class="tok-f">launchProfile</span>(<span class="tok-s">'tienda-es'</span>, {
-  headless: <span class="tok-p">false</span>,
-  url: <span class="tok-s">'https://example.com'</span>,
-});
-
-console.<span class="tok-f">log</span>(fingerprint.os, <span class="tok-k">await</span> page.<span class="tok-f">title</span>());
-<span class="tok-k">await</span> <span class="tok-f">close</span>();</code></pre>
+<span class="tok-k">with</span> <span class="tok-f">Proteus</span>(os=<span class="tok-s">"windows"</span>, locale=<span class="tok-s">"es-ES"</span>) <span class="tok-k">as</span> browser:
+    page = browser.<span class="tok-f">new_page</span>()
+    page.<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
+    <span class="tok-f">print</span>(page.<span class="tok-f">title</span>())</code></pre>
         </div>
 
         <div class="code-pane" data-pane="cli">
-<pre><code><span class="tok-c"># Profiles</span>
-proteus profile create mi-perfil --os=macos --locale=en-US
-proteus profile list
-proteus profile update mi-perfil --proxy=socks5://host:1080
+<pre><code><span class="tok-c"># Package + CLI (the `proteus` command is installed with pip)</span>
+pip install proteus-browser
 
-<span class="tok-c"># Browse and verify</span>
-proteus launch mi-perfil --url=https://example.com
-proteus lab mi-perfil
-proteus check mi-perfil --json
+proteus profile create tienda-es --os=windows --locale=es-ES
+proteus lab tienda-es
+proteus check tienda-es --json
+proteus dashboard        <span class="tok-c"># → http://127.0.0.1:4310</span></code></pre>
+        </div>
 
-<span class="tok-c"># Automate with any Playwright script</span>
-proteus run mi-perfil examples/scrape-demo.js --headless</code></pre>
+        <div class="code-pane" data-pane="source">
+<pre><code>git clone https://github.com/CRAXCAT/proteus-browser.git
+cd proteus-browser
+pip install -e .
+python -m unittest discover -s tests -v   <span class="tok-c"># 22 tests</span>
+proteus dashboard                         <span class="tok-c"># → http://127.0.0.1:4310</span></code></pre>
         </div>
       </div>
     </div>
@@ -246,16 +234,16 @@ proteus run mi-perfil examples/scrape-demo.js --headless</code></pre>
         <div class="phase">
           <div class="num">PHASE 01</div>
           <div>
-            <h3>Launcher &amp; stealth layer</h3>
-            <p>Persistent profiles, seeded fingerprints for 3 OS identities, per-profile proxies, canvas/audio noise, verification lab, local dashboard and 13 automated tests.</p>
+            <h3>Python launcher &amp; stealth layer</h3>
+            <p>Pure-Python package with sync <code>Proteus</code> and async <code>AsyncProteus</code>: persistent or ephemeral profiles, seeded fingerprints for 3 OS identities, per-profile proxies, canvas/audio noise, verification lab, local dashboard and 22 automated tests.</p>
           </div>
-          <span class="pill pill-yes">Done · v0.1</span>
+          <span class="pill pill-yes">Done · v0.3</span>
         </div>
         <div class="phase">
           <div class="num">PHASE 02</div>
           <div>
             <h3>Distribution</h3>
-            <p>Public npm package, documentation site, English README, CI on Windows and Linux, and a Python interface mirroring the JavaScript API.</p>
+            <p>Documentation site live on GitHub Pages, CI on Windows and Linux (Python 3.10–3.13), wheel/sdist build and a PyPI Trusted Publishing workflow ready to ship <code>pip install proteus-browser</code>.</p>
           </div>
           <span class="pill pill-partial">In progress</span>
         </div>
@@ -312,14 +300,13 @@ proteus run mi-perfil examples/scrape-demo.js --headless</code></pre>
       <div class="cta-band">
         <div>
           <h2>Free and open source.<br>Bring your own Playwright.</h2>
-          <p>Proteus is MIT-licensed and runs locally. Clone it, create a profile and open the lab to see exactly what a site sees.</p>
+          <p>Proteus is MIT-licensed and runs locally. Install it, create a profile and open the lab to see exactly what a site sees.</p>
         </div>
         <div class="code-card">
 <pre><code><span class="tok-c"># Try it in under a minute</span>
-git clone https://github.com/CRAXCAT/proteus-browser.git
-cd proteus-browser &amp;&amp; npm install
-node src/cli.js profile create demo --os=windows --locale=es-ES
-node src/cli.js check demo</code></pre>
+pip install proteus-browser
+proteus profile create demo --os=windows --locale=es-ES
+proteus check demo</code></pre>
         </div>
       </div>
     </div>

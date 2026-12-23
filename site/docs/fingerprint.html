@@ -49,15 +49,15 @@
       produce the same fingerprint.
     </p>
     <div class="code-card">
-<pre><code><span class="tok-k">import</span> { generateFingerprint } <span class="tok-k">from</span> <span class="tok-s">'./src/index.js'</span>;
+<pre><code><span class="tok-k">from</span> proteus <span class="tok-k">import</span> generate_fingerprint
 
-<span class="tok-k">const</span> fp = <span class="tok-f">generateFingerprint</span>({
-  seed: <span class="tok-s">'my-seed-001'</span>,
-  os: <span class="tok-s">'macos'</span>,
-  locale: <span class="tok-s">'en-US'</span>,
-});
+fp = <span class="tok-f">generate_fingerprint</span>(
+    seed=<span class="tok-s">"my-seed-001"</span>,
+    os=<span class="tok-s">"macos"</span>,
+    locale=<span class="tok-s">"en-US"</span>,
+)
 
-fp.userAgent;  <span class="tok-c">// consistent with fp.uaCH, fp.platform and fp.webgl</span></code></pre>
+fp[<span class="tok-s">"userAgent"</span>]  <span class="tok-c"># consistent with fp["uaCH"], fp["platform"] and fp["webgl"]</span></code></pre>
     </div>
 
     <h2>What the generator decides</h2>
@@ -77,9 +77,9 @@ fp.userAgent;  <span class="tok-c">// consistent with fp.uaCH, fp.platform and f
         <thead><tr><th>Layer</th><th>Mechanism</th><th>Surfaces</th></tr></thead>
         <tbody>
           <tr>
-            <td>Playwright context</td>
+            <td>Playwright Python context</td>
             <td>Persistent context options</td>
-            <td>User-Agent, locale, timezone, viewport, screen, device scale factor, proxy, geolocation, WebRTC policy flag.</td>
+            <td>User-Agent, locale, timezone, viewport, screen, device scale factor, proxy, geolocation, WebRTC policy flag, native sandbox.</td>
           </tr>
           <tr>
             <td>CDP</td>
@@ -88,7 +88,7 @@ fp.userAgent;  <span class="tok-c">// consistent with fp.uaCH, fp.platform and f
           </tr>
           <tr>
             <td>Init script</td>
-            <td><code>addInitScript</code> in every frame before page scripts</td>
+            <td><code>add_init_script</code> (<code>src/proteus/stealth.py</code>) in every frame before page scripts</td>
             <td><code>navigator.webdriver</code>, plugins/MIME, WebGL, screen &amp; outer window, canvas, audio, media devices, notification permissions, fallback for every navigator value.</td>
           </tr>
         </tbody>
@@ -114,7 +114,7 @@ fp.userAgent;  <span class="tok-c">// consistent with fp.uaCH, fp.platform and f
       <li><strong>Fonts</strong> — host fonts remain visible to font fingerprinting. Solving this properly requires patching the font manager in C++ or shipping per-OS font sets.</li>
       <li><strong>Workers</strong> — Playwright init scripts do not run inside dedicated workers. Network headers in workers use the overridden UA, but JavaScript patches do not apply there.</li>
       <li><strong>First request of popups</strong> — a window opened with <code>window.open</code> can start loading before CDP attaches; the init script still applies to its DOM.</li>
-      <li><strong>CDP / automation behaviour</strong> — Playwright still drives the browser via CDP. Advanced anti-bot systems may detect that. Proteus does not solve CAPTCHAs or claim a pass rate against anti-bot vendors.</li>
+      <li><strong>CDP / automation behaviour</strong> — Playwright Python still drives the browser via CDP. Advanced anti-bot systems may detect that. Proteus does not solve CAPTCHAs or claim a pass rate against anti-bot vendors.</li>
       <li><strong>TCP/TLS vs claimed OS</strong> — the network stack is genuine Chrome on your host OS, not the claimed one.</li>
     </ul>
 

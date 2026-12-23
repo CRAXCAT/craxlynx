@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Usage · Proteus Docs</title>
-  <meta name="description" content="CLI reference, JavaScript API, proxies, dashboard and automation scripts for Proteus.">
+  <meta name="description" content="Python API (sync and async), CLI reference, proxies, dashboard and automation scripts for Proteus.">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -39,10 +39,92 @@
 
   <article class="doc">
     <h1>Usage</h1>
-    <p class="doc-lead">Profiles from the CLI or dashboard, and the same profiles from your own Playwright code.</p>
+    <p class="doc-lead">One import, one browser. Then the same profiles from the CLI, the dashboard or your own Playwright code.</p>
+
+    <h2>Python API</h2>
+    <p>Synchronous, the shortest path:</p>
+    <div class="code-card">
+<pre><code><span class="tok-k">from</span> proteus.sync_api <span class="tok-k">import</span> Proteus
+
+<span class="tok-k">with</span> <span class="tok-f">Proteus</span>(os=<span class="tok-s">"windows"</span>, locale=<span class="tok-s">"es-ES"</span>) <span class="tok-k">as</span> browser:
+    page = browser.<span class="tok-f">new_page</span>()
+    page.<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
+    <span class="tok-f">print</span>(page.<span class="tok-f">title</span>())</code></pre>
+    </div>
+    <p>Asynchronous, with the same options:</p>
+    <div class="code-card">
+<pre><code><span class="tok-k">import</span> asyncio
+<span class="tok-k">from</span> proteus.async_api <span class="tok-k">import</span> AsyncProteus
+
+<span class="tok-k">async def</span> <span class="tok-f">main</span>():
+    <span class="tok-k">async with</span> <span class="tok-f">AsyncProteus</span>(os=<span class="tok-s">"macos"</span>, locale=<span class="tok-s">"en-US"</span>) <span class="tok-k">as</span> browser:
+        page = <span class="tok-k">await</span> browser.<span class="tok-f">new_page</span>()
+        <span class="tok-k">await</span> page.<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
+        <span class="tok-f">print</span>(<span class="tok-k">await</span> page.<span class="tok-f">title</span>())
+
+asyncio.<span class="tok-f">run</span>(<span class="tok-f">main</span>())</code></pre>
+    </div>
+
+    <h3>Constructor parameters</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Parameter</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>profile</code></td><td>Existing profile id or name to reuse (cookies, storage and fingerprint persist). Cannot be combined with the new-profile options.</td></tr>
+          <tr><td><code>os</code></td><td><code>"windows"</code>, <code>"macos"</code> or <code>"linux"</code> (<code>win</code>, <code>mac</code>, <code>darwin</code> aliases accepted). Random from the seed if omitted.</td></tr>
+          <tr><td><code>locale</code></td><td>BCP 47 locale, e.g. <code>"es-ES"</code>, <code>"en-US"</code>, <code>"pt-BR"</code>.</td></tr>
+          <tr><td><code>timezone</code></td><td>IANA timezone; defaults to the locale's timezone.</td></tr>
+          <tr><td><code>proxy</code></td><td>URL string or Playwright-style dict (<code>server</code>, <code>username</code>, <code>password</code>).</td></tr>
+          <tr><td><code>seed</code></td><td>Seed to reproduce the exact same fingerprint.</td></tr>
+          <tr><td><code>name</code></td><td>Name for a newly created profile (default <code>py-&lt;hex&gt;</code>).</td></tr>
+          <tr><td><code>headless</code></td><td><code>True</code> by default. Use <code>False</code> to see the browser window.</td></tr>
+          <tr><td><code>persist</code></td><td><code>True</code> keeps the new profile in your Proteus data directory instead of deleting it on close.</td></tr>
+          <tr><td><code>executable_path</code></td><td>Chromium executable to launch (for example your own patched build).</td></tr>
+          <tr><td><code>extra_args</code></td><td>Additional Chromium flags (avoid Chrome's bad-flags list).</td></tr>
+          <tr><td><code>timeout</code>, <code>slow_mo</code>, <code>record_video_dir</code></td><td>Playwright launch options.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Ephemeral vs persistent profiles</h3>
+    <ul>
+      <li><strong>Default (ephemeral):</strong> every launch creates a fresh profile with a new fingerprint in a temporary directory. Everything is removed when the <code>with</code> block ends.</li>
+      <li><strong><code>persist=True</code>:</strong> the new profile is saved in your data directory under <code>profiles/&lt;id&gt;/</code>; reuse it later with <code>Proteus(profile=...)</code>.</li>
+      <li><strong><code>profile="tienda-es"</code>:</strong> reuses a profile created before from the CLI, the dashboard or Python. Its fingerprint and cookies stay with it.</li>
+    </ul>
+    <div class="code-card">
+<pre><code><span class="tok-c"># Create a persistent profile from Python and reuse it</span>
+<span class="tok-k">with</span> <span class="tok-f">Proteus</span>(os=<span class="tok-s">"windows"</span>, locale=<span class="tok-s">"es-ES"</span>, name=<span class="tok-s">"tienda-es"</span>, persist=<span class="tok-p">True</span>) <span class="tok-k">as</span> browser:
+    profile_id = browser.profile[<span class="tok-s">"id"</span>]
+    browser.<span class="tok-f">new_page</span>().<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
+
+<span class="tok-k">with</span> <span class="tok-f">Proteus</span>(profile=profile_id) <span class="tok-k">as</span> browser:
+    page = browser.<span class="tok-f">new_page</span>()
+    <span class="tok-f">print</span>(browser.fingerprint[<span class="tok-s">"os"</span>], browser.<span class="tok-k">ephemeral</span>)   <span class="tok-c"># windows False</span></code></pre>
+    </div>
+
+    <h3>The browser object</h3>
+    <ul>
+      <li><code>browser.new_page()</code> — returns a regular Playwright <code>Page</code> (locators, <code>expect</code>, downloads, network…).</li>
+      <li><code>browser.pages</code>, <code>browser.context</code>, <code>browser.browser</code>, <code>browser.close()</code>.</li>
+      <li><code>browser.profile</code>, <code>browser.fingerprint</code>, <code>browser.browser_info</code>, <code>browser.ephemeral</code>.</li>
+      <li>Context methods are delegated: <code>browser.add_cookies(...)</code>, <code>browser.cookies()</code>, <code>browser.add_init_script(...)</code>, <code>browser.set_extra_http_headers(...)</code>…</li>
+      <li>Use <code>browser.context</code> directly whenever you need the full Playwright <code>BrowserContext</code> API.</li>
+    </ul>
+
+    <h3>Without the wrapper</h3>
+    <div class="code-card">
+<pre><code><span class="tok-k">from</span> proteus <span class="tok-k">import</span> launch_profile
+
+run = <span class="tok-f">launch_profile</span>(<span class="tok-s">"tienda-es"</span>, headless=<span class="tok-p">False</span>, url=<span class="tok-s">"https://example.com"</span>)
+<span class="tok-k">try</span>:
+    <span class="tok-f">print</span>(run.page.<span class="tok-f">title</span>(), run.fingerprint[<span class="tok-s">"os"</span>])
+<span class="tok-k">finally</span>:
+    run.<span class="tok-f">close</span>()</code></pre>
+    </div>
 
     <h2>CLI</h2>
-    <p>Every command works with <code>node src/cli.js …</code> from the repo, or <code>proteus …</code> if installed globally. A profile can be referenced by id, name (case-insensitive) or unique id prefix.</p>
+    <p>Every command works as <code>proteus …</code> (installed with pip) or <code>python -m proteus …</code>. A profile can be referenced by id, name (case-insensitive) or unique id prefix.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Command</th><th>What it does</th></tr></thead>
@@ -55,74 +137,50 @@
           <tr><td><code>launch &lt;ref&gt;</code></td><td>Opens the profile in a real browser window (or <code>--headless</code>), optionally with <code>--url</code>.</td></tr>
           <tr><td><code>lab &lt;ref&gt;</code></td><td>Serves the fingerprint lab locally and opens it inside the launched profile.</td></tr>
           <tr><td><code>check &lt;ref&gt;</code></td><td>Headless verification with a console report; <code>--json</code> for machines. Exit code <code>2</code> on failures.</td></tr>
-          <tr><td><code>run &lt;ref&gt; &lt;script.js&gt;</code></td><td>Runs your automation script with the launched profile.</td></tr>
+          <tr><td><code>run &lt;ref&gt; &lt;script.py&gt;</code></td><td>Runs your automation script with the launched profile.</td></tr>
           <tr><td><code>dashboard</code></td><td>Starts the local web UI and API on <code>127.0.0.1:4310</code>.</td></tr>
-          <tr><td><code>info</code></td><td>Shows detected browser, version, data directory and profile count.</td></tr>
+          <tr><td><code>info</code></td><td>Shows detected browser, version, data directory, Python and Playwright versions.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Creating profiles</h2>
+    <h3>Creating profiles</h3>
     <div class="code-card">
 <pre><code><span class="tok-c"># Windows identity, Spanish locale, a proxy with credentials</span>
-node src/cli.js profile create tienda-es \
-  --os=windows --locale=es-ES --proxy=http://user:pass@203.0.113.10:8080
+proteus profile create tienda-es --os=windows --locale=es-ES --proxy=http://user:pass@203.0.113.10:8080
 
 <span class="tok-c"># macOS Apple Silicon identity, US locale, reproducible seed</span>
-node src/cli.js profile create shop-us --os=macos --locale=en-US --seed=my-seed-001
+proteus profile create shop-us --os=macos --locale=en-US --seed=my-seed-001
 
 <span class="tok-c"># Linux identity with a SOCKS5 proxy</span>
-node src/cli.js profile create lab-linux --os=linux --locale=pt-BR --proxy=socks5://127.0.0.1:1080</code></pre>
+proteus profile create lab-linux --os=linux --locale=pt-BR --proxy=socks5://127.0.0.1:1080</code></pre>
     </div>
     <p>If you omit <code>--os</code> or <code>--locale</code>, they are picked from the seed. The timezone follows the locale unless you pass <code>--timezone</code>.</p>
 
     <h2>Proxies</h2>
     <ul>
-      <li>Formats: <code>http://user:pass@host:port</code>, <code>https://…</code>, <code>socks5://host:port</code>, <code>socks4://host:port</code> or <code>host:port</code> (HTTP by default).</li>
+      <li>Formats: <code>http://user:pass@host:port</code>, <code>https://…</code>, <code>socks5://host:port</code>, <code>socks4://host:port</code> or <code>host:port</code> (HTTP by default). In Python you can also pass <code>proxy={"server": "http://host:8080", "username": "user", "password": "pass"}</code>.</li>
       <li>Credentials are meant for <strong>HTTP/HTTPS</strong> proxies; Chrome does not support SOCKS5 authentication.</li>
       <li>When a profile has a proxy, Proteus launches Chrome with <code>--force-webrtc-ip-handling-policy=disable_non_proxied_udp</code> to stop WebRTC from revealing your real IP.</li>
       <li>Proteus does not change locale or timezone automatically. Match them to the proxy's country, for example <code>--locale=es-MX --timezone=America/Mexico_City</code>.</li>
       <li>Proxy passwords are never returned by the dashboard API; they are shown masked.</li>
     </ul>
 
-    <h2>JavaScript API</h2>
-    <div class="code-card">
-<pre><code><span class="tok-k">import</span> { launchProfile, createProfile, getProfile } <span class="tok-k">from</span> <span class="tok-s">'./src/index.js'</span>;
-
-<span class="tok-c">// Optional: create from code</span>
-<span class="tok-k">const</span> profile = <span class="tok-f">createProfile</span>({ name: <span class="tok-s">'mi-cuenta'</span>, os: <span class="tok-s">'windows'</span>, locale: <span class="tok-s">'es-ES'</span> });
-
-<span class="tok-k">const</span> { context, page, fingerprint, browser, close } = <span class="tok-k">await</span> <span class="tok-f">launchProfile</span>(profile.id, {
-  headless: <span class="tok-p">false</span>,
-  url: <span class="tok-s">'https://example.com'</span>,
-});
-
-<span class="tok-k">try</span> {
-  <span class="tok-c">// Regular Playwright API — locators, network, downloads, multiple pages…</span>
-  <span class="tok-k">await</span> page.<span class="tok-f">click</span>(<span class="tok-s">'#login'</span>);
-  <span class="tok-k">const</span> second = <span class="tok-k">await</span> context.<span class="tok-f">newPage</span>();
-} <span class="tok-k">finally</span> {
-  <span class="tok-k">await</span> <span class="tok-f">close</span>();
-}</code></pre>
-    </div>
-    <p><code>launchProfile()</code> accepts <code>headless</code>, <code>url</code>, <code>executablePath</code>, <code>extraArgs</code>, <code>timeout</code>, <code>slowMo</code> and <code>recordVideoDir</code>. It returns the persistent <code>BrowserContext</code>, the first page, the profile, the applied fingerprint, browser info and a <code>close()</code> helper.</p>
-
     <h2>Automation scripts</h2>
-    <p>A script passed to <code>proteus run</code> default-exports an async function. It receives the ready-to-use context and page, and whatever it returns is printed as JSON.</p>
+    <p>A script passed to <code>proteus run</code> defines <code>run(ctx)</code> (plain or <code>async</code>). <code>ctx</code> carries the ready-to-use <code>page</code> and <code>context</code>, plus <code>profile</code>, <code>fingerprint</code>, <code>browser</code> and <code>log</code>. Whatever it returns is printed as JSON.</p>
     <div class="code-card">
-<pre><code><span class="tok-c">// examples/scrape-demo.js</span>
-<span class="tok-k">export default async function</span> <span class="tok-f">run</span>({ page, context, fingerprint, log }) {
-  <span class="tok-k">await</span> page.<span class="tok-f">goto</span>(<span class="tok-s">'https://example.com'</span>);
-  log(<span class="tok-s">'Expected identity:'</span>, fingerprint.os, fingerprint.locale);
-  <span class="tok-k">return</span> { title: <span class="tok-k">await</span> page.<span class="tok-f">title</span>(), url: page.<span class="tok-f">url</span>() };
-}</code></pre>
+<pre><code><span class="tok-c"># examples/scrape_demo.py</span>
+<span class="tok-k">def</span> <span class="tok-f">run</span>(ctx):
+    ctx.page.<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
+    ctx.<span class="tok-f">log</span>(<span class="tok-s">"Expected identity:"</span>, ctx.fingerprint[<span class="tok-s">"os"</span>], ctx.fingerprint[<span class="tok-s">"locale"</span>])
+    <span class="tok-k">return</span> {<span class="tok-s">"title"</span>: ctx.page.<span class="tok-f">title</span>(), <span class="tok-s">"url"</span>: ctx.page.url}</code></pre>
     </div>
     <div class="code-card">
-<pre><code>node src/cli.js run tienda-es examples/scrape-demo.js --headless</code></pre>
+<pre><code>proteus run tienda-es examples/scrape_demo.py --headless</code></pre>
     </div>
 
     <h2>Dashboard</h2>
-    <p>Run <code>npm run dashboard</code> and open <code>http://127.0.0.1:4310</code>. From there you can:</p>
+    <p>Run <code>proteus dashboard</code> and open <code>http://127.0.0.1:4310</code>. From there you can:</p>
     <ul>
       <li>Create profiles with name, OS, locale, timezone, proxy, seed and notes.</li>
       <li><strong>Abrir lab</strong> — launch the profile in a real window directly into its verification lab.</li>
@@ -130,13 +188,14 @@ node src/cli.js profile create lab-linux --os=linux --locale=pt-BR --proxy=socks
       <li><strong>Verificar</strong> — run the headless check and read the report in a dialog.</li>
       <li><strong>Editar / Eliminar</strong> — rename, change notes or proxy, or delete the profile and its data.</li>
     </ul>
-    <p>The server only listens on localhost. Profiles live under <code>data/profiles/&lt;id&gt;/</code> (or <code>~/.proteus</code> when installed globally).</p>
+    <p>The server only listens on localhost. Profiles live under <code>data/profiles/&lt;id&gt;/</code> (or <code>~/.proteus</code> when installed as a package).</p>
 
     <h2>Using your own browser build</h2>
     <p>Point Proteus to any Chromium executable — including your own engine-level build once you have it:</p>
     <div class="code-card">
 <pre><code><span class="tok-c"># per launch</span>
-<span class="tok-k">await</span> <span class="tok-f">launchProfile</span>(<span class="tok-s">'tienda-es'</span>, { executablePath: <span class="tok-s">'C:/builds/chrome.exe'</span> });
+<span class="tok-k">with</span> <span class="tok-f">Proteus</span>(os=<span class="tok-s">"windows"</span>, executable_path=<span class="tok-s">"C:/builds/chrome.exe"</span>) <span class="tok-k">as</span> browser:
+    ...
 
 <span class="tok-c"># or globally</span>
 $env:PROTEUS_BROWSER_PATH = <span class="tok-s">"C:/builds/chrome.exe"</span></code></pre>

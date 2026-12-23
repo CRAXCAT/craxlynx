@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Installation · Proteus Docs</title>
-  <meta name="description" content="Requirements, installation and troubleshooting for Proteus.">
+  <meta name="description" content="Requirements, installation and troubleshooting for Proteus (Python).">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -39,64 +39,71 @@
 
   <article class="doc">
     <h1>Installation</h1>
-    <p class="doc-lead">Getting started takes about a minute. You need Node.js and a Chromium-based browser already installed.</p>
+    <p class="doc-lead">Getting started takes about a minute. You need Python and a Chromium-based browser already installed — no Node.js.</p>
 
     <h2>Requirements</h2>
     <ul>
-      <li><strong>Node.js 20 or newer</strong> (tested on Node 24).</li>
+      <li><strong>Python 3.9 or newer</strong> (tested on 3.10, 3.12 and 3.13).</li>
       <li><strong>Google Chrome</strong> recommended; Chromium or Microsoft Edge also work. On Windows, Chrome is detected automatically in <code>Program Files</code>; on macOS and Linux in the standard locations.</li>
+      <li><strong>Playwright for Python</strong> — installed automatically as a dependency of <code>proteus-browser</code>. You do not need to download Playwright's bundled browsers: Proteus drives your installed Chrome.</li>
       <li>Any desktop OS (Windows, macOS, Linux). The browser runs on your host OS while the profile can claim Windows, macOS or Linux.</li>
     </ul>
 
-    <h2>From source (recommended today)</h2>
+    <h2>From PyPI</h2>
+    <div class="code-card">
+<pre><code>pip install --upgrade proteus-browser
+
+proteus info
+proteus profile create demo --os=windows --locale=es-ES
+proteus check demo</code></pre>
+    </div>
+    <p>Using a virtual environment is recommended: <code>python -m venv .venv</code> and activate it before installing.</p>
+
+    <h2>From source (latest changes)</h2>
     <div class="code-card">
 <pre><code>git clone https://github.com/CRAXCAT/proteus-browser.git
 cd proteus-browser
-npm install
+pip install -e .
 
 <span class="tok-c"># check what was detected</span>
-node src/cli.js info
+proteus info
+
+<span class="tok-c"># run the test suite (22 tests)</span>
+python -m unittest discover -s tests -v
 
 <span class="tok-c"># start the local dashboard</span>
-npm run dashboard        <span class="tok-c"># → http://127.0.0.1:4310</span></code></pre>
+proteus dashboard        <span class="tok-c"># → http://127.0.0.1:4310</span></code></pre>
     </div>
 
-    <h2>As a global npm package</h2>
-    <p>Once the package is published to npm (see <code>docs/PUBLICAR.md</code> in the repository), you can install the CLI globally:</p>
-    <div class="code-card">
-<pre><code>npm install -g proteus-browser
-proteus info
-proteus profile create demo --os=windows --locale=es-ES
-proteus lab demo</code></pre>
-    </div>
-    <p>
-      When installed inside <code>node_modules</code>, profiles are stored in <code>~/.proteus</code>
-      (on Windows <code>%USERPROFILE%\.proteus</code>). Running from the repository stores them in
-      <code>./data</code> instead.
-    </p>
+    <h2>Where your data lives</h2>
+    <ul>
+      <li>Running from the repository: <code>./data</code> (profiles in <code>data/profiles/&lt;id&gt;/</code>).</li>
+      <li>Installed as a package: <code>~/.proteus</code> (on Windows <code>%USERPROFILE%\.proteus</code>).</li>
+      <li>Override either with <code>PROTEUS_DATA_DIR</code>.</li>
+    </ul>
 
     <h2>Environment variables</h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
         <tbody>
-          <tr><td><code>PROTEUS_DATA_DIR</code></td><td>Directory for profiles and user-data. Defaults to <code>./data</code> in the repo or <code>~/.proteus</code> when installed as a package.</td></tr>
+          <tr><td><code>PROTEUS_DATA_DIR</code></td><td>Directory for profiles and user-data.</td></tr>
           <tr><td><code>PROTEUS_BROWSER_PATH</code></td><td>Path to the Chromium executable to use (for example your own engine-level build).</td></tr>
           <tr><td><code>PROTEUS_PORT</code></td><td>Dashboard port. Default <code>4310</code>.</td></tr>
           <tr><td><code>PROTEUS_NO_SANDBOX=1</code></td><td>Launches without the Chromium sandbox, for containers/CI where the sandbox is unavailable. Chrome will show an “unsupported flag” infobar.</td></tr>
           <tr><td><code>NO_COLOR</code></td><td>Disables ANSI colours in CLI output.</td></tr>
-          <tr><td><code>PROTEUS_DEBUG=1</code></td><td>Prints stack traces for unexpected CLI errors.</td></tr>
+          <tr><td><code>PROTEUS_DEBUG=1</code></td><td>Prints stack traces and server logs for troubleshooting.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Run the tests</h2>
+    <h2>Verify the installation</h2>
     <div class="code-card">
-<pre><code>npm test</code></pre>
+<pre><code>python -m unittest discover -s tests -v</code></pre>
     </div>
     <p>
-      10 unit tests and 3 integration tests run against your real Chrome in headless mode. If no
-      Chromium browser is found, integration tests are skipped instead of failing.
+      15 unit tests and 7 integration tests run against your real Chrome in headless mode (sync and
+      async APIs, profiles, lab). If no Chromium browser is found, integration tests are skipped instead of failing.
     </p>
 
     <h2>Troubleshooting</h2>
@@ -105,20 +112,23 @@ proteus lab demo</code></pre>
     <div class="code-card">
 <pre><code><span class="tok-c"># PowerShell</span>
 $env:PROTEUS_BROWSER_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-node src/cli.js info
+proteus info
 
 <span class="tok-c"># bash</span>
-PROTEUS_BROWSER_PATH=/usr/bin/google-chrome node src/cli.js info</code></pre>
+PROTEUS_BROWSER_PATH=/usr/bin/google-chrome proteus info</code></pre>
     </div>
 
     <h3>The browser does not start in Docker or CI</h3>
     <p>Use <code>PROTEUS_NO_SANDBOX=1</code>. The browser will show a warning infobar about <code>--no-sandbox</code>; that is expected in those environments.</p>
 
     <h3>Port 4310 is already in use</h3>
-    <p>Start the dashboard on another port: <code>node src/cli.js dashboard --port=4311</code>.</p>
+    <p>Start the dashboard on another port: <code>proteus dashboard --port 4311</code>.</p>
 
     <h3>Chrome showed a “command line flag is not supported” infobar</h3>
-    <p>That happens when blacklisted flags such as <code>--no-sandbox</code> or <code>--disable-blink-features</code> reach Chrome. Proteus avoids them by default; if you add your own flags through <code>launch.extraArgs</code> in a profile, do not use flags from Chrome's bad-flags list.</p>
+    <p>That happens when blacklisted flags such as <code>--no-sandbox</code> or <code>--disable-blink-features</code> reach Chrome. Proteus avoids them by default; if you add your own flags through <code>Proteus(extra_args=[...])</code> or <code>launch.extraArgs</code> in a profile, do not use flags from Chrome's bad-flags list.</p>
+
+    <h3>“No module named proteus”</h3>
+    <p>Make sure you installed the package in the same Python environment you are running: <code>python -m pip install -e .</code> (or <code>pip install proteus-browser</code>).</p>
 
     <nav class="doc-next">
       <a href="index.html"><span>← Previous</span>Introduction</a>

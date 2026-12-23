@@ -428,6 +428,14 @@ function cmdInfo() {
 
 // -------------------------------------------------------------------- main
 async function main(argv) {
+  // Subcomando interno usado por la interfaz Python (python/src/proteus):
+  // los argumentos se pasan tal cual al puente.
+  if (argv[0] === 'bridge') {
+    const { runBridge } = await import('./bridge.js');
+    await runBridge(argv.slice(1));
+    return;
+  }
+
   const { positionals, flags } = parseArgs(argv);
   if (flags.help && positionals.length === 0) {
     console.log(HELP);

@@ -76,7 +76,7 @@ El launcher ya permite añadir argumentos por perfil: edita `data/profiles/<id>/
 "launch": { "extraArgs": ["--proteus-profile=C:/ruta/profile.json"] }
 ```
 
-o amplía `buildLaunchArgs()` en `src/browser/launcher.js`.
+o amplía `build_launch_args()` en `src/proteus/launcher.py` (en Python también puedes pasar `Proteus(extra_args=[...])`).
 
 ### 4.2. Mapa de parches por característica
 
@@ -98,7 +98,7 @@ o amplía `buildLaunchArgs()` en `src/browser/launcher.js`.
 | `enumerateDevices` | `third_party/blink/renderer/modules/mediastream/media_devices.cc`, `content/browser/media/media_device_service_impl.cc` | Dispositivos e IDs estables por perfil. |
 | Fuentes | `third_party/blink/renderer/platform/fonts/`, `SkFontMgr`/`font_accessor` del SO, `content/browser/font_access/` (Local Font Access API) | Lo más complejo: filtrar familias del host y simular las del SO del perfil, o inyectar un paquete de fuentes por SO. |
 | WebRTC | `content/browser/renderer_host/p2p/`, `services/network/p2p/`, política `webrtc.ip_handling_policy` | Forzar `disable_non_proxied_udp` con proxy y filtrar candidatos. |
-| `window.chrome`, detalles varios | Blink / `chrome/renderer/` | Lo que ya simula `stealth-script.js` deja de ser necesario cuando está en C++. |
+| `window.chrome`, detalles varios | Blink / `chrome/renderer/` | Lo que ya simula `STEALTH_FUNCTION` (`src/proteus/stealth.py`) deja de ser necesario cuando está en C++. |
 
 Consejo: crea una carpeta `proteus/` dentro de `src/` con la lógica propia (carga de perfil, generador de ruido, helpers) y deja en los archivos de Chromium solo *hooks* pequeños. Así puedes rebasar tus parches a cada nueva versión de Chromium con menos dolor. Guarda los cambios como serie de commits o `git format-patch` por milestone.
 
@@ -107,8 +107,8 @@ Consejo: crea una carpeta `proteus/` dentro de `src/` con la lógica propia (car
 - Los parches aplican también en **Web Workers, Worklets y iframes** sin arrancar init scripts.
 - Las cabeceras y `navigator.*` salen del mismo sitio (sin desincronizaciones entre CDP y JS).
 - Puedes simular **fuentes** y detalles de plataforma que desde JS son inviables.
-- No dependes de `--disable-blink-features=AutomationControlled` ni de init scripts detectable-ish.
-- Tus perfiles pueden apuntar a `executablePath` = tu build.
+- No dependes de init scripts (parches en JavaScript) ni de overrides por CDP.
+- Tus perfiles pueden apuntar a `executable_path` = tu build.
 
 ---
 
@@ -116,8 +116,8 @@ Consejo: crea una carpeta `proteus/` dentro de `src/` con la lógica propia (car
 
 1. Compila una vez por versión de Chromium (por ejemplo `159.0.8154.x`).
 2. Comprime la carpeta de salida (`chrome.exe`, DLLs, `locales/`, recursos) y publícala en tu servidor/almacenamiento interno.
-3. El launcher descarga/actualiza el build y lo pasa como `executablePath` (o `PROTEUS_BROWSER_PATH`).
-4. **Compatibilidad con Playwright:** Playwright habla CDP con el navegador. No elimines ni rompas el soporte de DevTools. Lo más seguro es partir de una revisión de Chromium cercana a la que soporta tu versión de `playwright-core` (o usar `channel: 'chrome'` con builds basados en Chrome estable) y validar con `node src/cli.js check <perfil>` tras cada compilación.
+3. El launcher descarga/actualiza el build y lo pasa como `executable_path` (o `PROTEUS_BROWSER_PATH`).
+4. **Compatibilidad con Playwright:** Playwright habla CDP con el navegador. No elimines ni rompas el soporte de DevTools. Lo más seguro es partir de una revisión de Chromium cercana a la que soporta tu versión de Playwright Python (o usar builds basados en Chrome estable) y validar con `proteus check <perfil>` tras cada compilación.
 5. Firma el ejecutable y distribúyelo por HTTPS; un navegador sin firmar levanta sospechas en Windows SmartScreen.
 
 ---
@@ -126,8 +126,8 @@ Consejo: crea una carpeta `proteus/` dentro de `src/` con la lógica propia (car
 
 El código actual ya está preparado para cambiar de motor:
 
-- `node src/cli.js profile show <perfil> --json` → añade `browser.executablePath` apuntando a tu `chrome.exe` (o exporta `PROTEUS_BROWSER_PATH`).
-- `launchProfile(ref, { executablePath })` usa ese binario y el resto (perfil, proxy, args, CDP, init scripts) sigue funcionando.
+- `proteus profile show <perfil> --json` → añade `browser.executablePath` apuntando a tu `chrome.exe` (o exporta `PROTEUS_BROWSER_PATH`).
+- `Proteus(executable_path="C:/ruta/chrome.exe")` (o `launch_profile(ref, executable_path=...)`) usa ese binario y el resto (perfil, proxy, args, CDP, init scripts) sigue funcionando.
 - Cuando lleves los parches a C++, puedes desactivar la capa JS por perfil (por ejemplo con un flag `fingerprint.nativePatches: true` en el perfil) para no parchear dos veces.
 - `lab`/`check` miden exactamente las mismas señales, así que te sirven de test de regresión al actualizar tu build.
 
