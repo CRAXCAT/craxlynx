@@ -4,7 +4,7 @@ CraxLynx es un navegador anti-detección open source (MIT) escrito **100 % en Py
 
 > **Web y docs:** https://craxcat.github.io/craxlynx/
 > **Repositorio:** https://github.com/CRAXCAT/craxlynx
-> **Estado:** v0.4 · 23 tests automáticos (16 unitarios + 7 de integración) · laboratorio con 38 comprobaciones OK · Python 3.9+ · Playwright Python.
+> **Estado:** v0.4.1 · 24 tests automáticos (16 unitarios + 8 de integración) · laboratorio con 38 comprobaciones OK · Python 3.9+ · Playwright Python.
 > **Motor actual:** Chrome/Chromium/Edge instalado + capa stealth. El plan para compilar tu propio Chromium parcheado en C++ está en [docs/CHROMIUM.md](docs/CHROMIUM.md). La implementación anterior en Node.js se conserva en [`legacy/node/`](legacy/node/) solo como referencia.
 
 ---
@@ -220,6 +220,7 @@ craxlynx profile update tienda-es --no-proxy
 - Las credenciales están pensadas para proxies **HTTP/HTTPS**; Chrome no soporta autenticación SOCKS5.
 - Con proxy activo se añade `--force-webrtc-ip-handling-policy=disable_non_proxied_udp` para que WebRTC no revele tu IP real.
 - La contraseña nunca se devuelve en la API del dashboard (se muestra enmascarada).
+- Requiere **Playwright Python >= 1.66.1** (lo instala `pip install -e .`). Con versiones antiguas (p. ej. 1.62) y Chrome 159 la navegación a través del proxy puede fallar con `ERR_BLOCKED_BY_CLIENT`; solución: `pip install -U "playwright>=1.66.1"`.
 - **Coherencia geográfica**: el proxy no cambia automáticamente locale ni zona horaria. Crea el perfil con `--locale` y `--timezone` acordes al país de la IP (p. ej. `--locale=es-MX --timezone=America/Mexico_City`).
 
 ---
@@ -261,7 +262,7 @@ BROWSER/
 │  └─ utils.py                 PRNG determinista, hashes, fechas
 ├─ tests/
 │  ├─ test_unit.py             16 tests unitarios
-│  └─ test_integration.py      7 tests con Chrome real (headless)
+│  └─ test_integration.py      8 tests con Chrome real (headless)
 ├─ legacy/node/                Implementación anterior en Node.js (referencia, no mantenida)
 └─ data/                       (gitignored) perfiles y user-data
 ```
@@ -275,7 +276,7 @@ python -m unittest discover -s tests -v
 ```
 
 - **Unitarios** (16): determinismo de huellas y regresión de valores conocidos, coherencia UA/UA-CH/plataforma por SO, locales/zonas horarias, Grease brands, proxies, sincronización de versión y almacén de perfiles.
-- **Integración** (7, se saltan si no hay Chrome/Chromium): perfil Windows verificando JS + cabeceras + canvas/audio + dispositivos; perfil macOS sobre host Windows con persistencia de cookies/localStorage; laboratorio completo sin fallos; API Python síncrona (perfil efímero que se limpia y perfil persistente que conserva cookies/huella); API asíncrona; validaciones.
+- **Integración** (8, se saltan si no hay Chrome/Chromium): perfil Windows verificando JS + cabeceras + canvas/audio + dispositivos; perfil macOS sobre host Windows con persistencia de cookies/localStorage; laboratorio completo sin fallos; API Python síncrona (perfil efímero que se limpia y perfil persistente que conserva cookies/huella); API asíncrona; proxy HTTP con autenticación; validaciones.
 
 ---
 

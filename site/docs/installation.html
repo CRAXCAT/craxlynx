@@ -73,7 +73,7 @@ pip install -e .
 <span class="tok-c"># check what was detected</span>
 craxlynx info
 
-<span class="tok-c"># run the test suite (23 tests)</span>
+<span class="tok-c"># run the test suite (24 tests)</span>
 python -m unittest discover -s tests -v
 
 <span class="tok-c"># start the local dashboard</span>
@@ -107,7 +107,7 @@ craxlynx dashboard        <span class="tok-c"># → http://127.0.0.1:4310</span>
 <pre><code>python -m unittest discover -s tests -v</code></pre>
     </div>
     <p>
-      16 unit tests and 7 integration tests run against your real Chrome in headless mode (sync and
+      16 unit tests and 8 integration tests run against your real Chrome in headless mode (sync and
       async APIs, profiles, lab). If no Chromium browser is found, integration tests are skipped instead of failing.
     </p>
 
@@ -131,6 +131,9 @@ CRAXLYNX_BROWSER_PATH=/usr/bin/google-chrome craxlynx info</code></pre>
 
     <h3>Chrome showed a “command line flag is not supported” infobar</h3>
     <p>That happens when blacklisted flags such as <code>--no-sandbox</code> or <code>--disable-blink-features</code> reach Chrome. CraxLynx avoids them by default; if you add your own flags through <code>CraxLynx(extra_args=[...])</code> or <code>launch.extraArgs</code> in a profile, do not use flags from Chrome's bad-flags list.</p>
+
+    <h3>Proxy navigation fails with “ERR_BLOCKED_BY_CLIENT”</h3>
+    <p>Update Playwright Python: <code>pip install -U "playwright&gt;=1.66.1"</code>. Older versions (for example 1.62) can fail to navigate through a proxy when paired with Chrome 159.</p>
 
     <h3>“No module named craxlynx”</h3>
     <p>Make sure you installed the package in the same Python environment you are running: <code>python -m pip install -e .</code> (or <code>pip install craxlynx</code>).</p>

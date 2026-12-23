@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "craxlynx"
-version = "0.4.0"
+version = "0.4.1"
 description = "Anti-detect automation browser for Playwright: isolated profiles, coherent fingerprints, per-profile proxies and a verification lab. Pure Python."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -19,7 +19,9 @@ classifiers = [
   "Topic :: Software Development :: Testing",
 ]
 dependencies = [
-  "playwright>=1.40",
+  # 1.66.1+ requerido para que el proxy funcione con Chrome/Chromium recientes
+  # (con Playwright Python 1.62 + Chrome 159 la navegación por proxy falla con ERR_BLOCKED_BY_CLIENT).
+  "playwright>=1.66.1",
   "tzdata>=2024.1; sys_platform == 'win32'",
 ]
 

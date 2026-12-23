@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Optional
 
 APP_NAME = "CraxLynx"
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 ROOT_DIR = Path(__file__).resolve().parents[2]
 PACKAGE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = PACKAGE_DIR / "server" / "static"

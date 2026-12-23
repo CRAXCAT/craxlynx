@@ -170,7 +170,8 @@ craxlynx profile create lab-linux --os=linux --locale=pt-BR --proxy=socks5://127
     <h2>Proxies</h2>
     <ul>
       <li>Formats: <code>http://user:pass@host:port</code>, <code>https://…</code>, <code>socks5://host:port</code>, <code>socks4://host:port</code> or <code>host:port</code> (HTTP by default). In Python you can also pass <code>proxy={"server": "http://host:8080", "username": "user", "password": "pass"}</code>.</li>
-      <li>Credentials are meant for <strong>HTTP/HTTPS</strong> proxies; Chrome does not support SOCKS5 authentication.</li>
+      <li>Credentials are meant for <strong>HTTP/HTTPS</strong> proxies; Chrome does not support SOCKS5 authentication. Use the dict form if the password has special characters (<code>@</code>, <code>:</code>, <code>#</code>…).</li>
+      <li>Requires Playwright Python &gt;= 1.66.1. If proxy navigation fails with <code>ERR_BLOCKED_BY_CLIENT</code>, run <code>pip install -U "playwright&gt;=1.66.1"</code>.</li>
       <li>When a profile has a proxy, CraxLynx launches Chrome with <code>--force-webrtc-ip-handling-policy=disable_non_proxied_udp</code> to stop WebRTC from revealing your real IP.</li>
       <li>CraxLynx does not change locale or timezone automatically. Match them to the proxy's country, for example <code>--locale=es-MX --timezone=America/Mexico_City</code>.</li>
       <li>Proxy passwords are never returned by the dashboard API; they are shown masked.</li>

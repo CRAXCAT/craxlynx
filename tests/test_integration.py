@@ -6,6 +6,7 @@ Se saltan automáticamente si no hay ningún navegador Chromium instalado.
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import os
 import shutil
@@ -13,6 +14,7 @@ import tempfile
 import threading
 import time
 import unittest
+import urllib.request
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -399,6 +401,51 @@ class IntegrationTests(unittest.TestCase):
                     delete_profile(profile_id)
                 except ProfileError:
                     pass
+
+    def test_http_proxy_with_auth_is_used(self):
+        hits = []
+        expected_auth = "Basic " + base64.b64encode(b"alice:s3cret").decode()
+
+        class TestProxy(BaseHTTPRequestHandler):
+            def do_GET(self):  # noqa: N802
+                hits.append((self.path, self.headers.get("Proxy-Authorization") == expected_auth))
+                if self.headers.get("Proxy-Authorization") != expected_auth:
+                    self.send_response(407)
+                    self.send_header("Proxy-Authenticate", 'Basic realm="test"')
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                try:
+                    with urllib.request.urlopen(self.path, timeout=15) as upstream:
+                        data = upstream.read()
+                        self.send_response(upstream.status)
+                        self.send_header("Content-Type", upstream.headers.get("content-type", "text/html"))
+                        self.send_header("Content-Length", str(len(data)))
+                        self.end_headers()
+                        self.wfile.write(data)
+                except Exception:  # noqa: BLE001
+                    self.send_response(502)
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+
+            def log_message(self, *args):  # noqa: D401
+                pass
+
+        proxy = ThreadingHTTPServer(("127.0.0.1", 0), TestProxy)
+        threading.Thread(target=proxy.serve_forever, daemon=True).start()
+        proxy_port = proxy.server_address[1]
+        try:
+            proxy_url = f"http://alice:s3cret@127.0.0.1:{proxy_port}"
+            with CraxLynx(os="windows", locale="en-US", proxy=proxy_url, headless=True) as browser:
+                page = browser.page
+                page.goto(f"{self.base}/via-proxy", wait_until="domcontentloaded")
+                self.assertEqual(page.title(), "CraxLynx Test")
+                self.assertEqual(page.evaluate("() => location.pathname"), "/via-proxy")
+            authed = [path for path, ok in hits if ok and path.startswith("http://127.0.0.1:") and path.endswith("/via-proxy")]
+            self.assertTrue(authed, f"La petición no pasó por el proxy con credenciales: {hits}")
+        finally:
+            proxy.shutdown()
+            proxy.server_close()
 
     def test_python_api_validation_errors(self):
         with self.assertRaises(ValueError):
