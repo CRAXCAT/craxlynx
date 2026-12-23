@@ -56,6 +56,10 @@
     page.<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
     <span class="tok-f">print</span>(page.<span class="tok-f">title</span>())</code></pre>
     </div>
+    <div class="callout">
+      <div>◈</div>
+      <div><strong>The window opens visible by default</strong> (<code>headless=False</code>) and closes when the <code>with</code> block ends. Add <code>page.wait_for_timeout(5000)</code> or <code>input("Press Enter…")</code> before leaving the block to inspect it. Use <code>headless=True</code> on servers, CI or background automation.</div>
+    </div>
     <p>Asynchronous, with the same options:</p>
     <div class="code-card">
 <pre><code><span class="tok-k">import</span> asyncio
@@ -82,7 +86,7 @@ asyncio.<span class="tok-f">run</span>(<span class="tok-f">main</span>())</code>
           <tr><td><code>proxy</code></td><td>URL string or Playwright-style dict (<code>server</code>, <code>username</code>, <code>password</code>).</td></tr>
           <tr><td><code>seed</code></td><td>Seed to reproduce the exact same fingerprint.</td></tr>
           <tr><td><code>name</code></td><td>Name for a newly created profile (default <code>py-&lt;hex&gt;</code>).</td></tr>
-          <tr><td><code>headless</code></td><td><code>True</code> by default. Use <code>False</code> to see the browser window.</td></tr>
+          <tr><td><code>headless</code></td><td><code>False</code> by default: a visible browser window opens. Use <code>True</code> for servers, CI or background automation.</td></tr>
           <tr><td><code>persist</code></td><td><code>True</code> keeps the new profile in your CraxLynx data directory instead of deleting it on close.</td></tr>
           <tr><td><code>executable_path</code></td><td>Chromium executable to launch (for example your own patched build).</td></tr>
           <tr><td><code>extra_args</code></td><td>Additional Chromium flags (avoid Chrome's bad-flags list).</td></tr>

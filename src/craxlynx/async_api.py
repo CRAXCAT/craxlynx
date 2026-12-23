@@ -35,7 +35,7 @@ class AsyncCraxLynx:
         proxy: Any = None,
         seed: Optional[str] = None,
         name: Optional[str] = None,
-        headless: bool = True,
+        headless: bool = False,
         persist: bool = False,
         executable_path: Optional[str] = None,
         extra_args: Optional[Sequence[str]] = None,

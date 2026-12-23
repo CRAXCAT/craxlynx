@@ -27,6 +27,8 @@ class CraxLynx:
     - Con ``profile="mi-perfil"`` reutiliza un perfil existente (cookies y huella persistentes).
     - Sin ``profile``, crea un perfil efímero con los parámetros indicados y lo borra al cerrar.
     - Con ``persist=True`` el perfil nuevo se guarda en el directorio de datos de CraxLynx.
+    - Por defecto ``headless=False``: se abre una ventana visible (como Camoucat). Usa
+      ``headless=True`` en servidores, CI o automatización en segundo plano.
     """
 
     def __init__(
@@ -39,7 +41,7 @@ class CraxLynx:
         proxy: Any = None,
         seed: Optional[str] = None,
         name: Optional[str] = None,
-        headless: bool = True,
+        headless: bool = False,
         persist: bool = False,
         executable_path: Optional[str] = None,
         extra_args: Optional[Sequence[str]] = None,

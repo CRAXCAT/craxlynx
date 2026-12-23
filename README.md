@@ -41,6 +41,8 @@ with CraxLynx(os="windows", locale="es-ES") as browser:
     print(page.title())
 ```
 
+> **La ventana se abre visible por defecto** (`headless=False`), pero se cierra al salir del bloque `with`. Si quieres inspeccionarla, añade `page.wait_for_timeout(5000)` o `input("Pulsa Enter para cerrar…")` antes de salir. En servidores, CI o ejecución en segundo plano usa `headless=True`.
+
 ### Asíncrono
 
 ```python
@@ -86,7 +88,7 @@ with CraxLynx(profile=profile_id) as browser:
 | `proxy` | URL (`"http://user:pass@host:8080"`, `"socks5://host:1080"`) o dict estilo Playwright (`{"server", "username", "password"}`). |
 | `seed` | Semilla para reproducir exactamente la misma huella. |
 | `name` | Nombre del perfil nuevo (por defecto `py-<hex>`). |
-| `headless` | `True` por defecto. Usa `headless=False` para ver la ventana. |
+| `headless` | `False` por defecto: se abre una ventana visible. Usa `headless=True` en servidores, CI o para automatizar en segundo plano. |
 | `persist` | `True` guarda el perfil nuevo en tu directorio de datos en vez de borrarlo al cerrar. |
 | `executable_path` | Ruta a un Chrome/Chromium concreto (por ejemplo tu build parcheado). |
 | `extra_args` | Argumentos adicionales para Chromium (evita los de la lista negra de Chrome). |

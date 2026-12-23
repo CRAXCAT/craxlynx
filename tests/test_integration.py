@@ -305,7 +305,7 @@ class IntegrationTests(unittest.TestCase):
 
     # ------------------------------------------------------------------ API síncrona
     def test_sync_api_ephemeral_profile_is_removed(self):
-        with CraxLynx(os="macos", locale="en-US", timezone="America/New_York") as browser:
+        with CraxLynx(os="macos", locale="en-US", timezone="America/New_York", headless=True) as browser:
             fp = browser.fingerprint
             self.assertTrue(browser.ephemeral)
             self.assertEqual(fp["os"], "macos")
@@ -362,7 +362,7 @@ class IntegrationTests(unittest.TestCase):
         name = f"py-test-{uuid.uuid4().hex[:8]}"
         profile_id = None
         try:
-            with CraxLynx(os="windows", locale="es-ES", name=name, persist=True) as browser:
+            with CraxLynx(os="windows", locale="es-ES", name=name, persist=True, headless=True) as browser:
                 profile_id = browser.profile["id"]
                 fp1 = browser.fingerprint
                 self.assertFalse(browser.ephemeral)
@@ -377,7 +377,7 @@ class IntegrationTests(unittest.TestCase):
 
             self.assertTrue((config.data_dir() / "profiles" / profile_id / "profile.json").is_file())
 
-            with CraxLynx(profile=profile_id) as browser2:
+            with CraxLynx(profile=profile_id, headless=True) as browser2:
                 self.assertEqual(browser2.profile["id"], profile_id)
                 self.assertEqual(browser2.fingerprint["userAgent"], fp1["userAgent"])
                 self.assertEqual(browser2.fingerprint["seed"], fp1["seed"])
@@ -407,7 +407,7 @@ class IntegrationTests(unittest.TestCase):
     # ------------------------------------------------------------------ API asíncrona
     def test_async_api_linux_identity(self):
         async def scenario():
-            async with AsyncCraxLynx(os="linux", locale="pt-BR") as browser:
+            async with AsyncCraxLynx(os="linux", locale="pt-BR", headless=True) as browser:
                 fp = browser.fingerprint
                 self.assertEqual(fp["platform"], "Linux x86_64")
                 self.assertTrue(browser.ephemeral)
