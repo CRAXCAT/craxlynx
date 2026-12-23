@@ -68,7 +68,7 @@
 <pre><code><span class="tok-k">from</span> craxlynx.sync_api <span class="tok-k">import</span> CraxLynx
 
 <span class="tok-k">with</span> <span class="tok-f">CraxLynx</span>(os=<span class="tok-s">"windows"</span>, locale=<span class="tok-s">"es-ES"</span>) <span class="tok-k">as</span> browser:
-    page = browser.<span class="tok-f">new_page</span>()
+    page = browser.page          <span class="tok-c"># pestaña inicial (sin about:blank extra)</span>
     page.<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
     <span class="tok-f">print</span>(page.<span class="tok-f">title</span>())</code></pre>
     </div>

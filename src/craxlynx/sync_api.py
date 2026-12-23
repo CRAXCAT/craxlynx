@@ -172,6 +172,18 @@ class CraxLynx:
         return list(self._context.pages) if self._context is not None else []
 
     @property
+    def page(self) -> Any:
+        """Primera pestaña del contexto: la que se abre al lanzar el navegador (about:blank).
+
+        Úsala en lugar de ``new_page()`` en la primera navegación para no dejar una
+        pestaña about:blank extra. ``new_page()`` sigue creando pestañas adicionales.
+        """
+        if self._context is None:
+            return None
+        pages = self._context.pages
+        return pages[0] if pages else None
+
+    @property
     def context(self) -> Any:
         """BrowserContext de Playwright del perfil (para usar la API de Playwright directamente)."""
         return self._context

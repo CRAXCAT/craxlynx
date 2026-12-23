@@ -18,3 +18,6 @@ build/
 
 # Script local de pruebas (no forma parte del repo)
 /bot.py
+
+# Archivos locales del usuario (no forman parte del repo)
+/correos_usados.txt

@@ -36,10 +36,12 @@ craxlynx info
 from craxlynx.sync_api import CraxLynx
 
 with CraxLynx(os="windows", locale="es-ES") as browser:
-    page = browser.new_page()
+    page = browser.page          # pestaña inicial del navegador
     page.goto("https://example.com")
     print(page.title())
 ```
+
+> **¿`browser.page` o `browser.new_page()`?** Al lanzar el navegador se abre una pestaña inicial (`about:blank`) que puedes usar directamente con `browser.page`. Si llamas a `browser.new_page()` se abre una pestaña adicional y la inicial queda al lado como `about:blank`. Usa `new_page()` solo cuando quieras una pestaña extra.
 
 > **La ventana se abre visible por defecto** (`headless=False`), pero se cierra al salir del bloque `with`. Si quieres inspeccionarla, añade `page.wait_for_timeout(5000)` o `input("Pulsa Enter para cerrar…")` antes de salir. En servidores, CI o ejecución en segundo plano usa `headless=True`.
 
@@ -51,7 +53,7 @@ from craxlynx.async_api import AsyncCraxLynx
 
 async def main():
     async with AsyncCraxLynx(os="macos", locale="en-US") as browser:
-        page = await browser.new_page()
+        page = browser.page
         await page.goto("https://example.com")
         print(await page.title())
 
@@ -96,7 +98,8 @@ with CraxLynx(profile=profile_id) as browser:
 
 ### Objeto `browser`
 
-- `browser.new_page()` → devuelve una `Page` normal de Playwright (locators, `expect`, descargas, etc.).
+- `browser.page` → la pestaña inicial que ya está abierta al lanzar (about:blank). Úsala para la primera navegación y evita una pestaña en blanco extra.
+- `browser.new_page()` → abre una pestaña nueva y devuelve una `Page` normal de Playwright (locators, `expect`, descargas, etc.).
 - `browser.pages`, `browser.context`, `browser.browser`, `browser.close()`.
 - `browser.profile`, `browser.fingerprint`, `browser.browser_info`, `browser.ephemeral`.
 - Los métodos del contexto se delegan: `browser.add_cookies(...)`, `browser.add_init_script(...)`, `browser.set_extra_http_headers(...)`, `browser.cookies()`, etc.

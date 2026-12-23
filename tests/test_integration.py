@@ -317,7 +317,12 @@ class IntegrationTests(unittest.TestCase):
             self.assertTrue((Path(ephemeral_root) / "profiles" / pid / "profile.json").is_file())
             self.assertFalse((config.data_dir() / "profiles" / pid).exists())
 
+            # La pestaña inicial se expone como browser.page (evita un about:blank extra)
+            self.assertIs(browser.page, browser.pages[0])
+            self.assertEqual(len(browser.pages), 1)
             page = browser.new_page()
+            self.assertEqual(len(browser.pages), 2)
+
             page.goto(self.base + "/", wait_until="domcontentloaded")
             self.assertEqual(page.title(), "CraxLynx Test")
 
@@ -411,6 +416,7 @@ class IntegrationTests(unittest.TestCase):
                 fp = browser.fingerprint
                 self.assertEqual(fp["platform"], "Linux x86_64")
                 self.assertTrue(browser.ephemeral)
+                self.assertIs(browser.page, browser.pages[0])
                 page = await browser.new_page()
                 await page.goto(self.base + "/", wait_until="domcontentloaded")
                 self.assertEqual(await page.title(), "CraxLynx Test")

@@ -52,7 +52,7 @@
 <pre><code><span class="tok-k">from</span> craxlynx.sync_api <span class="tok-k">import</span> CraxLynx
 
 <span class="tok-k">with</span> <span class="tok-f">CraxLynx</span>(os=<span class="tok-s">"windows"</span>, locale=<span class="tok-s">"es-ES"</span>) <span class="tok-k">as</span> browser:
-    page = browser.<span class="tok-f">new_page</span>()
+    page = browser.page          <span class="tok-c"># pestaña inicial (evita un about:blank extra)</span>
     page.<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
     <span class="tok-f">print</span>(page.<span class="tok-f">title</span>())</code></pre>
     </div>
@@ -67,7 +67,7 @@
 
 <span class="tok-k">async def</span> <span class="tok-f">main</span>():
     <span class="tok-k">async with</span> <span class="tok-f">AsyncCraxLynx</span>(os=<span class="tok-s">"macos"</span>, locale=<span class="tok-s">"en-US"</span>) <span class="tok-k">as</span> browser:
-        page = <span class="tok-k">await</span> browser.<span class="tok-f">new_page</span>()
+        page = browser.page
         <span class="tok-k">await</span> page.<span class="tok-f">goto</span>(<span class="tok-s">"https://example.com"</span>)
         <span class="tok-f">print</span>(<span class="tok-k">await</span> page.<span class="tok-f">title</span>())
 
@@ -114,7 +114,8 @@ asyncio.<span class="tok-f">run</span>(<span class="tok-f">main</span>())</code>
 
     <h3>The browser object</h3>
     <ul>
-      <li><code>browser.new_page()</code> — returns a regular Playwright <code>Page</code> (locators, <code>expect</code>, downloads, network…).</li>
+      <li><code>browser.page</code> — the initial tab that is already open at launch (<code>about:blank</code>). Use it for the first navigation so no extra blank tab is left behind.</li>
+      <li><code>browser.new_page()</code> — opens an additional tab and returns a regular Playwright <code>Page</code> (locators, <code>expect</code>, downloads, network…).</li>
       <li><code>browser.pages</code>, <code>browser.context</code>, <code>browser.browser</code>, <code>browser.close()</code>.</li>
       <li><code>browser.profile</code>, <code>browser.fingerprint</code>, <code>browser.browser_info</code>, <code>browser.ephemeral</code>.</li>
       <li>Context methods are delegated: <code>browser.add_cookies(...)</code>, <code>browser.cookies()</code>, <code>browser.add_init_script(...)</code>, <code>browser.set_extra_http_headers(...)</code>…</li>
