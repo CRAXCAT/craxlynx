@@ -4,7 +4,7 @@ CraxLynx es un navegador anti-detección open source (MIT) escrito **100 % en Py
 
 > **Web y docs:** https://craxcat.github.io/craxlynx/
 > **Repositorio:** https://github.com/CRAXCAT/craxlynx
-> **Estado:** v0.4 · 22 tests automáticos (15 unitarios + 7 de integración) · laboratorio con 38 comprobaciones OK · Python 3.9+ · Playwright Python.
+> **Estado:** v0.4 · 23 tests automáticos (16 unitarios + 7 de integración) · laboratorio con 38 comprobaciones OK · Python 3.9+ · Playwright Python.
 > **Motor actual:** Chrome/Chromium/Edge instalado + capa stealth. El plan para compilar tu propio Chromium parcheado en C++ está en [docs/CHROMIUM.md](docs/CHROMIUM.md). La implementación anterior en Node.js se conserva en [`legacy/node/`](legacy/node/) solo como referencia.
 
 ---
@@ -260,7 +260,7 @@ BROWSER/
 │  ├─ config.py                Rutas, puertos, variables de entorno
 │  └─ utils.py                 PRNG determinista, hashes, fechas
 ├─ tests/
-│  ├─ test_unit.py             15 tests unitarios
+│  ├─ test_unit.py             16 tests unitarios
 │  └─ test_integration.py      7 tests con Chrome real (headless)
 ├─ legacy/node/                Implementación anterior en Node.js (referencia, no mantenida)
 └─ data/                       (gitignored) perfiles y user-data
@@ -274,7 +274,7 @@ BROWSER/
 python -m unittest discover -s tests -v
 ```
 
-- **Unitarios** (15): determinismo de huellas y regresión de valores conocidos, coherencia UA/UA-CH/plataforma por SO, locales/zonas horarias, Grease brands, proxies, sincronización de versión y almacén de perfiles.
+- **Unitarios** (16): determinismo de huellas y regresión de valores conocidos, coherencia UA/UA-CH/plataforma por SO, locales/zonas horarias, Grease brands, proxies, sincronización de versión y almacén de perfiles.
 - **Integración** (7, se saltan si no hay Chrome/Chromium): perfil Windows verificando JS + cabeceras + canvas/audio + dispositivos; perfil macOS sobre host Windows con persistencia de cookies/localStorage; laboratorio completo sin fallos; API Python síncrona (perfil efímero que se limpia y perfil persistente que conserva cookies/huella); API asíncrona; validaciones.
 
 ---

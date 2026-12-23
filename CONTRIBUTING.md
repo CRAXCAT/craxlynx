@@ -9,7 +9,7 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate   ·   Linux/macOS: source .venv/bin/activate
 pip install -e ".[dev]"
 
-python -m unittest discover -s tests -v   # 15 unitarios + 7 de integración con Chrome real
+python -m unittest discover -s tests -v   # 16 unitarios + 7 de integración con Chrome real
 craxlynx dashboard                         # http://127.0.0.1:4310
 python -m http.server 4320 --directory site   # previsualizar la web pública
 ```

@@ -9,7 +9,9 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from craxlynx.api_common import normalize_os
+import time
+
+from craxlynx.api_common import cleanup_stale_ephemeral, normalize_os
 from craxlynx.generator import (
     LOCALES,
     OS_LIST,
@@ -175,6 +177,22 @@ class ProxyAndApiCommonTests(unittest.TestCase):
         )
         parsed = parse_proxy({"server": "host:8080", "username": "u", "password": "p"})
         self.assertEqual(parsed, {"server": "http://host:8080", "username": "u", "password": "p"})
+
+    def test_cleanup_stale_ephemeral(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            old = root / "craxlynx-py-old"
+            fresh = root / "craxlynx-py-new"
+            other = root / "otra-cosa"
+            for d in (old, fresh, other):
+                d.mkdir()
+                (d / "file.txt").write_text("x", encoding="utf-8")
+            old_time = time.time() - 48 * 3600
+            os.utime(old, (old_time, old_time))
+            cleanup_stale_ephemeral(temp_root=str(root), max_age_hours=24)
+            self.assertFalse(old.exists())
+            self.assertTrue(fresh.exists())
+            self.assertTrue(other.exists())
 
     def test_normalize_os(self):
         self.assertEqual(normalize_os("win"), "windows")
