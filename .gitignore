@@ -15,3 +15,6 @@ __pycache__/
 venv/
 dist/
 build/
+
+# Script local de pruebas (no forma parte del repo)
+/bot.py
